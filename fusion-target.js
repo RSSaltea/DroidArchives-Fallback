@@ -10,11 +10,11 @@ export function fusionUpgradePath(droid,from,to,upgradeCost){
  if(!chips&&!activation&&!reroll)return null;
  return {from,to,chips,activation,reroll,activationCrystals:activation?kyberActivationCost(droid):0};
 }
-export function fusionTargetPlan({target,variant,droids,recipes,units=[],blueprints=[],scrapLevel=0,combineClasses=false,outcome,upgradeCost}){
+export function fusionTargetPlan({target,variant,droids,recipes,units=[],blueprints=[],scrapLevel=0,combineClasses=false,outcome,upgradeCost,acceptVariant=v=>v===variant}){
  const byName=new Map(droids.map(d=>[d.name,d])),recipe=recipes.find(r=>r.name===target.name),fusionNames=new Set(recipes.map(r=>r.name));
  const eligible=u=>byName.has(u.name)&&byName.get(u.name).rarity!=='ICONIC'&&!u.lockedSlot&&!u.locked&&!(['BUILD','FUSION_BUILD'].includes(u.station||u.preferred)&&!u.built);
  const stock=units.filter(eligible),count=(name,v)=>stock.filter(u=>u.name===name&&u.variant===v).length;
- const reaches=o=>o&&o.variant===variant&&(o.name?o.name===target.name:!recipe&&o.kind==='rarity'&&o.rarity===target.rarity&&(!o.requiredClass||o.requiredClass===target.type));
+ const reaches=o=>o&&acceptVariant(o.variant)&&(o.name?o.name===target.name:!recipe&&o.kind==='rarity'&&o.rarity===target.rarity&&(!o.requiredClass||o.requiredClass===target.type));
  const result={iconic:target.rarity==='ICONIC',recipe,owned:stock.filter(u=>u.name===target.name&&u.variant===variant).length,ready:[],upgrades:[],farm:null,parts:[],scrapVariant:variants[Math.min(5,Math.max(0,scrapLevel))-1]||null};
  if(result.iconic)return result;
  result.upgrades=stock.filter(u=>u.name===target.name).map(unit=>({unit,path:fusionUpgradePath(target,unit.variant,variant,upgradeCost)})).filter(r=>r.path).sort((a,b)=>a.path.chips-b.path.chips).slice(0,3);
@@ -23,7 +23,7 @@ export function fusionTargetPlan({target,variant,droids,recipes,units=[],bluepri
  // including named-recipe collisions and Scourge/Kyber rules. Group by rarity for random rolls.
  const groups=new Map(),seen=new Set();for(const u of stock){const r=byName.get(u.name).rarity;if(recipe?!recipe.inputs.includes(u.name):![target.rarity,ladder[ladder.indexOf(target.rarity)-1]].includes(r))continue;const key=recipe?'recipe':r;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(u);}
  for(const group of groups.values())for(let a=0;a<group.length;a++)for(let b=a+1;b<group.length;b++)for(let c=b+1;c<group.length;c++){
-  const inputs=[group[a],group[b],group[c]].sort((x,y)=>Number(y.variant===variant)-Number(x.variant===variant)),o=outcome(inputs);const upgrade=o?.name===target.name?fusionUpgradePath(target,o.variant,variant,upgradeCost):null;if(!reaches(o)&&!upgrade)continue;
+  const inputs=[group[a],group[b],group[c]].sort((x,y)=>Number(y.variant===variant)-Number(x.variant===variant)),o=outcome(inputs);const upgrade=o?.name===target.name&&!acceptVariant(o.variant)?fusionUpgradePath(target,o.variant,variant,upgradeCost):null;if(!reaches(o)&&!upgrade)continue;
   const key=inputs.map(u=>u.name+'|'+u.variant).sort().join(';');if(seen.has(key))continue;seen.add(key);
   result.ready.push({key,inputs,guaranteed:!!o.name,requiredClass:o.requiredClass,resultVariant:o.variant,upgrade});result.ready.sort((a,b)=>Number(b.guaranteed)-Number(a.guaranteed)||(a.upgrade?.chips||0)-(b.upgrade?.chips||0)||Number(!!b.requiredClass)-Number(!!a.requiredClass)||a.inputs.filter(x=>x.trait).length-b.inputs.filter(x=>x.trait).length);if(result.ready.length>3)result.ready.length=3;
  }

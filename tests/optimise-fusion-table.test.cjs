@@ -17,7 +17,7 @@ function setup(units,batches){
   rarityLabel:rarity=>rarity,unitName:unit=>unit.name,fmt:String
  });
  vm.runInContext(source.split(/\r?\n/).find(line=>line.startsWith('const protocolFusionSpares=')),context);
- for(const name of ['optimiseFusionExcluded','optimiseFusionReserves','optimiseFusionChain','withFusionSteps'])vm.runInContext(fn(name),context);
+ for(const name of ['normaliseFusionPreferences','rebirthFusionPlan','optimiseRebirthFusionBatches','optimiseFusionExcluded','optimiseFusionReserves','optimiseFusionChain','withFusionSteps'])vm.runInContext(fn(name),context);
  const base={placed:units,overflow:[]},projected={placed:units.filter(unit=>unit.keepReason),sell:units.filter(unit=>!unit.keepReason),overflow:[]};
  const steps=projected.sell.map(unit=>({type:'sell',unit,from:{station:unit.station,slot:unit.slot},text:`Sell ${unit.name}.`}));
  const before=JSON.stringify({base,projected,steps});

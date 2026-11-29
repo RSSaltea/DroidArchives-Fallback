@@ -1,0 +1,28 @@
+.base-fusion-notice{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;margin:16px auto 24px 0;padding:16px 24px;border:1px solid var(--accent,#43df8b);border-radius:var(--radius,4px);background:var(--panel,#171c27);animation:fusion-ready-pulse 3s ease-in-out infinite}
+.base-fusion-open{display:grid;gap:8px;min-width:0;padding:0;border:0;background:none;color:var(--text,#e4e8ef);text-align:left;cursor:pointer}
+.base-fusion-open strong{color:var(--accent,#43df8b)}
+.base-fusion-open>span{font-size:12px;color:var(--muted,#97a5ba)}
+.base-fusion-open:focus-visible{outline:2px solid var(--accent,#43df8b);outline-offset:6px}
+.base-fusion-notice>.btn{flex-shrink:0;min-height:42px}
+.fusion-outlook-hint{white-space:normal;text-align:left;line-height:1.5;overflow-wrap:anywhere;padding:10px 12px;min-height:42px;border:1px solid var(--line,#30394b);border-radius:var(--radius,4px);background:var(--panel,#171c27);color:var(--accent,#43df8b);font:inherit;cursor:pointer}
+.fusion-outlook-hint:hover,.fusion-outlook-hint:focus-visible{border-color:var(--accent,#43df8b)}
+.outlook-next-grid>.outlook-fusion-entry{min-width:0}
+.outlook-fusion-entry>.outlook-next-card{height:auto;min-height:70px}
+.outlook-fusion-entry>.fusion-outlook-hint{display:block;margin:8px 0 0;width:100%;padding:10px 12px}
+.fusion-opportunity-list{display:grid;gap:16px;margin:16px 0}
+.fusion-opportunity{padding:24px;border:1px solid var(--line,#30394b);border-radius:var(--radius,4px);background:var(--panel,#171c27);min-width:0}
+.fusion-opportunity header{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line,#30394b)}
+.fusion-opportunity header>div{min-width:0}
+.fusion-opportunity header img{width:56px;height:56px;object-fit:contain;flex-shrink:0}
+.fusion-opportunity small{display:block;margin-top:8px;color:var(--muted,#97a5ba);line-height:1.5}
+.fusion-opportunity ul{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.fusion-opportunity li{display:flex;align-items:center;gap:12px;min-width:0}
+.fusion-opportunity li img{width:40px;height:40px;object-fit:contain;flex-shrink:0}
+.fusion-opportunity li>span{min-width:0;overflow-wrap:anywhere}
+.fusion-ready-modal{width:min(760px,calc(100vw - 32px));padding:24px}
+.fusion-ready-modal>h2{margin-top:0}
+.fusion-ready-modal>.modal-actions{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#30394b)}
+.fusion-ready-modal .btn{min-height:42px}
+@keyframes fusion-ready-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#43df8b) 25%,transparent)}}
+@media(max-width:600px){.base-fusion-notice{width:100%;padding:16px;gap:12px;box-sizing:border-box}.base-fusion-open{flex:1}.fusion-ready-modal,.fusion-opportunity{padding:16px}.fusion-opportunity header{align-items:flex-start}.fusion-ready-modal{width:calc(100vw - 16px)}}
+@media(prefers-reduced-motion:reduce){.base-fusion-notice{animation:none}}

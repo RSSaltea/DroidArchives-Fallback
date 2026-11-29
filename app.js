@@ -15,8 +15,11 @@ import {tradeBlockReason} from './trade-droid-picker.js?v=2026-11-08-shared';
 import {findGroupTrades,groupTradeSettings,groupCopyKey} from './group-trading.js?v=2026-11-07-group-trading';
 import {importTradeReceipts} from './trade-rules.js?v=2026-11-08-shared';
 import {installViewState} from './view-state.js?v=2026-11-08-clear-filters';
-import {mountFusionTarget} from './fusion-target.js?v=2026-11-27-fusion-guidance';
+import {mountFusionTarget} from './fusion-target.js?v=2026-11-29-fusion-outlook';
 import {mountFusionRebirth} from './fusion-rebirth.js?v=2026-11-27-fusion-guidance';
+import {planRebirthFusions} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
+import {rebirthFusionGuidance} from './fusion-opportunities.js?v=2026-11-29-fusion-outlook';
+import {fusionHintHtml,fusionRoutesHtml,fusionNoticeHtml} from './fusion-opportunities-ui.js?v=2026-11-29-fusion-outlook';
 import {tradingPage,clearTradingSession} from './trading-page.js?v=2026-11-08-shared';
 import {mountTraitPicker,traitBonusText} from './trait-picker.js?v=2026-11-08-shared';
 import {traitBadgeHtml,recordedTrait} from './trait-badges.js?v=2026-11-08-shared';
@@ -910,7 +913,7 @@ function notificationRangeText(variant,settings){
 }
 function normaliseFusionPreferences(value){
   return {goal:['balanced','rarity','variant'].includes(value?.goal)?value.goal:'balanced',
-    mythics:['variant','reroll','off'].includes(value?.mythics)?value.mythics:'variant',recipes:value?.recipes!==false,preferScourge:value?.preferScourge!==false};
+    mythics:['variant','reroll','off'].includes(value?.mythics)?value.mythics:'variant',recipes:value?.recipes!==false,preferScourge:value?.preferScourge!==false,keepRebirthFusions:value?.keepRebirthFusions===true,baseFusionAlerts:value?.baseFusionAlerts!==false};
 }
 function notificationCyclePlan(settings){
   const cycle=Number(state.cycle)||0,keys=Object.keys(state.rebirths).map(Number).filter(Number.isFinite).sort((a,b)=>a-b),index=keys.indexOf(cycle);
@@ -1093,10 +1096,13 @@ function showFusionSettings(){
     <label class="field">Mythic droids<select class="form-control" id="fusionMythics"><option value="variant" ${settings.mythics==='variant'?'selected':''}>Upgrade variants; reroll dormant Kybers</option><option value="reroll" ${settings.mythics==='reroll'?'selected':''}>Reroll for another Mythic</option><option value="off" ${settings.mythics==='off'?'selected':''}>Keep Mythics out of fusion</option></select></label>
     <label class="planning-check"><input type="checkbox" id="fusionPreferScourge" ${settings.preferScourge?'checked':''}>Prefer 1 Scourge + 2 Stellar Legendaries for a Scourge Mythic</label><p class="picker-hint">Can use working Scourge Legendaries covered by Keep for fusion rules. This may reduce current production. Rebirth reserves, locked copies and group trades stay protected.</p>
     <label class="planning-check"><input type="checkbox" id="fusionRecipes" ${settings.recipes?'checked':''}>Allow named Fusion recipes that fit the selected goal</label>
+    <label class="planning-check"><input type="checkbox" id="fusionKeepRebirth" ${settings.keepRebirthFusions?'checked':''}>Keep ingredients for rebirth fusions</label>
+    <p class="picker-hint">Keep recipe quantities until their last rebirth use. Prioritise safe rebirth fusions to free two spaces, including working ingredients. Production may drop while the result builds. Locks, builds and trades stay protected.</p>
+    <label class="planning-check"><input type="checkbox" id="fusionBaseAlerts" ${settings.baseFusionAlerts?'checked':''}>Show the pulsing Fusion ready notice on Base</label>
     <p class="picker-hint">Three identical droids upgrade their variant and keep their identity. Mixed-name Mythics at the same variant also upgrade, but the resulting droid is random. Dormant Kyber Mythics reroll at dormant Kyber. If no suitable batch exists, no fusion is recommended. Use Keep for fusion rules to save spare inputs until then.</p>
     <div class="modal-actions"><button class="btn" id="saveFusionSettings">Save settings</button><button class="btn secondary" id="cancelFusionSettings">Cancel</button></div></section></div>`;
   root.querySelector('#saveFusionSettings').onclick=()=>{
-    state.fusionPreferences=normaliseFusionPreferences({goal:root.querySelector('#fusionGoal').value,mythics:root.querySelector('#fusionMythics').value,recipes:root.querySelector('#fusionRecipes').checked,preferScourge:root.querySelector('#fusionPreferScourge').checked});save();closePlanningSettings(root);
+    state.fusionPreferences=normaliseFusionPreferences({goal:root.querySelector('#fusionGoal').value,mythics:root.querySelector('#fusionMythics').value,recipes:root.querySelector('#fusionRecipes').checked,preferScourge:root.querySelector('#fusionPreferScourge').checked,keepRebirthFusions:root.querySelector('#fusionKeepRebirth').checked,baseFusionAlerts:root.querySelector('#fusionBaseAlerts').checked});save();closePlanningSettings(root);
   };
   root.querySelector('#cancelFusionSettings').onclick=()=>closePlanningSettings(root);
   root.querySelector('.modal').onkeydown=e=>{if(e.key==='Escape')closePlanningSettings(root)};
@@ -1253,6 +1259,61 @@ function keepForFusion(unit){
   const d=state.droids.find(d=>d.name===unit.name);if(!d||isIconic(d))return false;
   return normaliseFusionKeepRules(state.fusionKeepRules).some(rule=>rule.name?rule.name===unit.name&&rule.variant===unit.variant:RARITY_LADDER.indexOf(d.rarity)>=RARITY_LADDER.indexOf(rule.rarity)&&variantRank(unit.variant)>=variantRank(rule.variant));
 }
+function rebirthFusionPlan(baseP=null,{enabled=normaliseFusionPreferences(state.fusionPreferences).keepRebirthFusions}={}){
+  const settings=normaliseFusionPreferences(state.fusionPreferences);
+  if(!enabled)return {reservations:new Map(),plans:[]};
+  const current=new Map((baseP?.placed||[]).map(unit=>[`${unit.source}:${unit.unit}`,unit])),sold=new Set(soldInsteadOfFusion());
+  return planRebirthFusions({enabled:true,units:expandedOwned().map(unit=>current.get(`${unit.source}:${unit.unit}`)||unit),recipes:fusionRecipes(),requirements:futureRequirements(),outcome:fusionOutcome,coveredNames:rebirthNames,
+    eligible:unit=>!state.groupTradeProtection?.[`${unit.source}:${unit.unit}`]&&!sold.has(`${unit.source}:${unit.unit}`)&&!fusionReservedForUpgrade(unit),canFuse:unit=>!unit.lockedSlot&&!isBuilding(unit)&&(settings.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC')});
+}
+function rebirthFusionKeepDetail(plan){
+  const uses=[...new Set(plan.uses.map(req=>`R${req.at}`))].join(', ');
+  const missing=plan.missing.map(part=>`${part.count} x ${part.name}`).join(' + ');
+  return `Kept for ${plan.name} fusion (${uses})${missing?` - still need ${missing}`:plan.safe?' - recipe ingredients collected':' - improve input variants before fusing'}`;
+}
+let fusionGuidanceCache=null;
+function fusionGuidanceContext(){
+  const stamp=JSON.stringify([state.owned,state.rebirth,state.cycle,rebirthGoal(),state.novaUpgrades,state.fusionPreferences,state.fusionKeepRules,state.groupTradeProtection,soldInsteadOfFusion()]);
+  if(fusionGuidanceCache?.stamp===stamp&&fusionGuidanceCache.droids===state.droids&&fusionGuidanceCache.fusion===state.fusion)return fusionGuidanceCache;
+  const base=placements(),blocked=new Set([...Object.keys(state.groupTradeProtection||{}),...soldInsteadOfFusion()]);
+  const units=[...base.placed,...base.overflow].filter(unit=>!blocked.has(`${unit.source}:${unit.unit}`));
+  const outcomes=new Map(),outcome=inputs=>{const key=inputs.map(unit=>`${unit.name}|${unit.variant}`).join(';');if(!outcomes.has(key))outcomes.set(key,fusionOutcome(inputs));return outcomes.get(key);};
+  return fusionGuidanceCache={stamp,droids:state.droids,fusion:state.fusion,base,units,outcome,guides:new Map(),notices:null};
+}
+function fusionGuidanceFor(req){
+  const context=fusionGuidanceContext(),key=JSON.stringify(req);
+  if(!context.guides.has(key))context.guides.set(key,rebirthFusionGuidance({req,droids:state.droids,recipes:fusionRecipes(),units:context.units.filter(unit=>!fusionReservedForUpgrade(unit)),requirements:[...futureRequirements(),req],outcome:context.outcome,upgradeCost:chipsToVariant,coveredNames:rebirthNames}));
+  return context.guides.get(key);
+}
+function fusionRouteUiContext(){return {droid:fusionDroid,picture,locationLabel:unit=>unit.station?slotLabel(unit):'Unplaced'};}
+function baseFusionOpportunities(){
+  if(!isSlotUnlocked('FUSION',0))return [];
+  const context=fusionGuidanceContext();if(context.notices)return context.notices;
+  const rebirthPlan=rebirthFusionPlan(context.base,{enabled:true});
+  const notices=rebirthPlan.plans.filter(plan=>plan.ready).map(plan=>({name:plan.name,resultVariant:plan.result.variant,guaranteed:true,inputs:plan.inputs,uses:[...new Set(plan.uses.map(req=>`R${req.at}`))].join(', ')}));
+  const requirements=futureRequirements(),reserved=rebirthPlan.reservations;
+  const spares=context.units.filter(unit=>!unit.lockedSlot&&!isBuilding(unit)&&!isIconic(fusionDroid(unit.name))&&!reserved.has(`${unit.source}:${unit.unit}`)&&!requirements.some(req=>rebirthNames(unit.name).includes(req.droidName)));
+  const available=[...spares];
+  for(const step of fusionChainFromSpares(spares,context.base.placed).filter(step=>!step.after?.length)){
+    const inputs=[];
+    for(const part of step.spend)for(let count=0;count<part.count;count++){const index=available.findIndex(unit=>unit.name===part.name&&unit.variant===part.variant);if(index>=0)inputs.push(available.splice(index,1)[0]);}
+    if(inputs.length===3)notices.push({name:step.out?.name||`${rarityLabel(step.rarity)} droid`,resultVariant:step.out?.variant||step.variant,guaranteed:step.sure,inputs});
+  }
+  return context.notices=notices;
+}
+function baseFusionNoticeHtml(){return normaliseFusionPreferences(state.fusionPreferences).baseFusionAlerts?fusionNoticeHtml(baseFusionOpportunities().length):'';}
+function showBaseFusionReady(){
+  const root=document.querySelector('#modalRoot'),rows=baseFusionOpportunities(),focus=document.activeElement;
+  const tanks=stationSlotIndices('FUSION_BUILD').some(slot=>!placements().placed.some(unit=>unit.station==='FUSION_BUILD'&&unit.slot===slot));
+  root.innerHTML=`<div class="modal-backdrop"><section class="modal fusion-ready-modal" role="dialog" aria-modal="true" aria-labelledby="baseFusionTitle"><h2 id="baseFusionTitle">Fusions available in your Base</h2><p>Use these copies at the Fusion table. Finish the result before using it for a rebirth. Fusing consumes the inputs and their traits.${tanks?'':' Free a Fusion Build tank before starting.'}</p>${rows.length?fusionRoutesHtml(rows,fusionRouteUiContext()):'<p>No complete, eligible fusion batches are available right now.</p>'}<div class="modal-actions"><button class="btn secondary" type="button" data-fusion-settings>Fusion settings</button><button class="btn" type="button" data-close-base-fusions>Close</button></div></section></div>`;
+  const controller=new AbortController(),close=()=>{controller.abort();root.innerHTML='';focus?.focus();};
+  root.querySelector('[data-close-base-fusions]').onclick=close;
+  root.querySelector('[data-fusion-settings]').addEventListener('click',()=>controller.abort());
+  root.querySelector('.modal-backdrop').onclick=event=>{if(event.target.classList.contains('modal-backdrop'))close();};
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')close();if(event.key==='Tab'){const stops=[...root.querySelectorAll('button:not(:disabled),a')];if(event.shiftKey&&document.activeElement===stops[0]){event.preventDefault();stops.at(-1).focus();}else if(!event.shiftKey&&document.activeElement===stops.at(-1)){event.preventDefault();stops[0].focus();}}},{signal:controller.signal});
+  root.querySelector('[data-close-base-fusions]').focus();
+}
+document.addEventListener('click',event=>{if(event.target.closest?.('[data-base-fusion-ready]'))showBaseFusionReady();});
 function fusionBuildSection(html){return html.replace(/<header>[\s\S]*?<\/header>/,header=>{const count=header.match(/<small>([\s\S]*?)<\/small>/)?.[1]||'';return `<div class="upper-level-divider protocol-divider fusion-build-divider" title="${escapeAttr(count)}"><span>Fusion Build</span></div>`;});}
 function fusionKeepSettings(){return `<button class="btn secondary" type="button" data-fusion-keep-settings>Keep for fusion (${normaliseFusionKeepRules(state.fusionKeepRules).length} rules)</button>`;}
 function showAstromechSettings(){
@@ -2777,12 +2838,13 @@ function rebirthFusionRecipeInputs(recipe,quality,scourge=false){
   return choices.sort((a,b)=>a.missing-b.missing||a.scourges-b.scourges)[0]?.parts||count(recipe.inputs.map(name=>({name,variant:'SCOURGE'})));
 }
 function rebirthFusionHelp(req,expanded=false,mode='regular'){
-  if(!isSlotUnlocked('FUSION',0)||hasRequirement(req))return '';
+  if(!isSlotUnlocked('FUSION',0))return '';
+  const guide=fusionGuidanceFor(req);
+  if(!expanded)return fusionHintHtml(req,guide,{showMissing:!hasRequirement(req)});
   const recipes=fusionRecipes().filter(r=>r.name===req.droidName||r.inputs.includes(req.droidName));
-  if(!recipes.length)return '';
-  if(!expanded)return `<button class="rebirth-fusion-help" type="button" data-fusion-help="${escapeAttr(JSON.stringify(req))}">Make it with fusion &rarr;</button>`;
+  if(!recipes.length)return `<div class="rebirth-fusion-content">${fusionRoutesHtml(guide.routes,fusionRouteUiContext())}</div>`;
   const scourge=mode==='scourge'||req.variant==='SCOURGE',quality=scourge?'SCOURGE':req.variant==='KYBER'?'KYBER_GREEN':req.variant;
-  return `<div class="rebirth-fusion-content"><div class="rebirth-fusion-modes" role="group" aria-label="Fusion route"><button type="button" data-fusion-mode="regular" aria-pressed="${!scourge}" ${req.variant==='SCOURGE'?'disabled':''}>Regular</button><button type="button" data-fusion-mode="scourge" aria-pressed="${scourge}">Scourge</button></div><p>Each result below counts for ${escapeAttr(req.droidName)}. ${scourge?'Scourge can be harder to find, but one Scourge ingredient plus two Stellar ingredients can make the Scourge result. The combinations below favour your recorded copies. Put a Scourge ingredient in Fusion slot 1; put Stellar ingredients after it.':`Ingredients are counted at ${variantText(quality)}.`} Finish the fusion build before rebirthing.</p>${recipes.map(r=>{const parts=rebirthFusionRecipeInputs(r,quality,scourge);return `<div class="rebirth-fusion-recipe"><a href="#/droid/${slug(r.name)}">${picture(fusionDroid(r.name),quality)}<strong>${escapeAttr(r.name)}</strong><small>${variantText(quality)}</small></a><span aria-hidden="true">&larr;</span>${parts.map(({name,variant,need,have})=>`<span data-fusion-ingredient data-variant="${variant}">${picture(fusionDroid(name),variant)}<strong>${escapeAttr(name)} x${need}</strong><small>${variantText(variant)}</small><small>${have>=need?'Ready':`Missing ${need-have}`} &middot; ${Math.min(have,need)}/${need} recorded</small></span>`).join('')}</div>`;}).join('')}<a href="#/fusion-lab">Open Fusion Lab</a></div>`;
+  return `<div class="rebirth-fusion-content">${guide.routes.length?fusionRoutesHtml(guide.routes,fusionRouteUiContext()):'<p>No complete, eligible recipe is available from your recorded copies. Check the missing ingredients below.</p>'}<div class="rebirth-fusion-modes" role="group" aria-label="Fusion route"><button type="button" data-fusion-mode="regular" aria-pressed="${!scourge}" ${req.variant==='SCOURGE'?'disabled':''}>Regular</button><button type="button" data-fusion-mode="scourge" aria-pressed="${scourge}">Scourge</button></div><p>Each result below counts for ${escapeAttr(req.droidName)}. ${scourge?'Scourge can be harder to find, but one Scourge ingredient plus two Stellar ingredients can make the Scourge result. The combinations below favour your recorded copies. Put a Scourge ingredient in Fusion slot 1; put Stellar ingredients after it.':`Ingredients are counted at ${variantText(quality)}.`} Finish the fusion build before rebirthing.</p>${recipes.map(r=>{const parts=rebirthFusionRecipeInputs(r,quality,scourge);return `<div class="rebirth-fusion-recipe"><a href="#/droid/${slug(r.name)}">${picture(fusionDroid(r.name),quality)}<strong>${escapeAttr(r.name)}</strong><small>${variantText(quality)}</small></a><span aria-hidden="true">&larr;</span>${parts.map(({name,variant,need,have})=>`<span data-fusion-ingredient data-variant="${variant}">${picture(fusionDroid(name),variant)}<strong>${escapeAttr(name)} x${need}</strong><small>${variantText(variant)}</small><small>${have>=need?'Ready':`Missing ${need-have}`} &middot; ${Math.min(have,need)}/${need} recorded</small></span>`).join('')}</div>`;}).join('')}<a href="#/fusion-lab">Open Fusion Lab</a></div>`;
 }
 function groupRequirementOwners(req){
  if(!cloudConnected())return [];
@@ -2952,7 +3014,7 @@ function rebirthRewardHtml(rebirth){
   if(reward.critAmountPercent)perks.push(`+${reward.critAmountPercent}% crit amount`);
   return `<span class="rebirth-reward"><span class="rebirth-reward-mult">Rebirth +${Number(state.progression?.rebirthCreditBonuses?.[rebirth-1]||0).toFixed(2)}x credits</span>${reward.regularNovaCrystals?`<span class="rebirth-nova-reward regular">On rebirth ${novaAmount(reward.regularNovaCrystals)}</span>`:''}<span class="rebirth-nova-reward super">On Super Rebirth ${novaAmount(reward.novaCrystals)}</span>${reward.creditMultPercent!=null?`<span class="rebirth-reward-mult">SRB +${novaCount(reward.creditMultPercent)}% credits</span>`:''}<span class="rebirth-nova-reward cumulative" title="All regular Nova earned from the start of this cycle through this rank">Collected by this rank ${novaAmount(cumulative.regularTotal)}</span><span class="rebirth-nova-reward cumulative" title="Regular Nova total plus one Super Rebirth payout at this rank">Including Super Rebirth ${novaAmount(cumulative.totalNovaCrystals)}</span>${perks.map(text=>`<span class="rebirth-reward-perk">${text}</span>`).join('')}</span>`;
 }
-function baseRebirthSummaryHtml(){const summary=fullCycleRebirthSummary({respectGoal:true}),cycle=state.rebirths[state.cycle]||[],goal=rebirthGoal(),nextRebirth=cycle.find(r=>r.to===state.rebirth+1&&r.to<=goal),nextReady=summary.ready.find(n=>n>state.rebirth),rarityOrder=['COMMON','RARE','EPIC','LEGENDARY','MYTHIC'],groups=new Map();for(const item of summary.missing){const rarity=item.droid?.rarity,variant=item.variant;if(!rarity||!variant)continue;const current=groups.get(rarity);if(!current||variantRank(variant)<variantRank(current))groups.set(rarity,variant)}const watchChips=[...groups.entries()].sort((a,b)=>rarityOrder.indexOf(a[0])-rarityOrder.indexOf(b[0])).map(([rarity,variant])=>`<span class="outlook-chip combined">${rarityText(rarity)}<span class="chip-plus">+</span> ${variantText(variant)}${variant==='GALACTIC'?'':'<span class="chip-plus">+</span>'}</span>`).join(''),cycleText=goal<maxRebirth()?`through your R: ${goal} goal`:'for the rest of this cycle',outlookPlaced=placements().placed,nextCards=nextRebirth?(nextRebirth.requiredDroids||[]).map(req=>{const d=state.droids.find(x=>x.name===req.droidName),where=requirementStatus(req).where,have=bestOwnedVariant(req.droidName),ready=rebirthVariantReady(have,req.variant),needsUpgrade=have&&!ready,chips=needsUpgrade?requirementStatus(req).chips:0,statusClass=ready?'ready':needsUpgrade?'upgrade':'missing',statusText=ready?'&#10003;':needsUpgrade?'':'!';return d?`<a class="outlook-next-card ${statusClass}" href="#/droid/${slug(d.name)}">${picture(d,req.variant)}<span><strong><span class="rarity-text ${rarityClass(d.rarity)}">${d.name}</span> <span class="outlook-dot">·</span> ${requirementVariantText(req.variant)}</strong>${needsUpgrade?`<em>${requirementNote(requirementStatus(req))}</em>`:''}${where?`<em class="outlook-where">${where}</em>`:''}</span>${statusText?`<b>${statusText}</b>`:''}</a>`:''}).join(''):'';return `<section class="rebirth-summary-box"><div class="rebirth-summary-copy"><p class="eyebrow">Rebirth outlook</p><strong>${nextReady?`You have all droids needed for R: ${nextReady}`:summary.missing.length?`Next goal rebirth still needs droids`:`You have every listed droid ${cycleText}`}</strong>${nextRebirth?`<div class="outlook-next"><span class="outlook-label">Next rebirth</span><div class="outlook-next-head"><div class="outlook-next-cost"><b>R: ${nextRebirth.to}</b>${creditAmount(nextRebirth.creditsCost)}</div><div class="outlook-next-rewards">${rebirthRewardHtml(nextRebirth.to)}</div></div><div class="outlook-next-grid">${nextCards}</div></div>`:''}${summary.missing.length?`<div class="outlook-watch"><span class="outlook-label">Keep an eye out for</span><div class="outlook-chip-row">${watchChips||'<span class="outlook-chip muted">No extra droid checks</span>'}</div></div>`:`<span class="outlook-clean">Nothing else is missing ${cycleText}.</span>`}</div><a class="btn secondary" href="#/rebirth">View rebirths</a></section>`}
+function baseRebirthSummaryHtml(){const summary=fullCycleRebirthSummary({respectGoal:true}),cycle=state.rebirths[state.cycle]||[],goal=rebirthGoal(),nextRebirth=cycle.find(r=>r.to===state.rebirth+1&&r.to<=goal),nextReady=summary.ready.find(n=>n>state.rebirth),rarityOrder=['COMMON','RARE','EPIC','LEGENDARY','MYTHIC'],groups=new Map();for(const item of summary.missing){const rarity=item.droid?.rarity,variant=item.variant;if(!rarity||!variant)continue;const current=groups.get(rarity);if(!current||variantRank(variant)<variantRank(current))groups.set(rarity,variant)}const watchChips=[...groups.entries()].sort((a,b)=>rarityOrder.indexOf(a[0])-rarityOrder.indexOf(b[0])).map(([rarity,variant])=>`<span class="outlook-chip combined">${rarityText(rarity)}<span class="chip-plus">+</span> ${variantText(variant)}${variant==='GALACTIC'?'':'<span class="chip-plus">+</span>'}</span>`).join(''),cycleText=goal<maxRebirth()?`through your R: ${goal} goal`:'for the rest of this cycle',outlookPlaced=placements().placed,nextCards=nextRebirth?(nextRebirth.requiredDroids||[]).map(req=>{const d=state.droids.find(x=>x.name===req.droidName),where=requirementStatus(req).where,have=bestOwnedVariant(req.droidName),ready=rebirthVariantReady(have,req.variant),needsUpgrade=have&&!ready,chips=needsUpgrade?requirementStatus(req).chips:0,statusClass=ready?'ready':needsUpgrade?'upgrade':'missing',statusText=ready?'&#10003;':needsUpgrade?'':'!';return d?`<div class="outlook-fusion-entry"><a class="outlook-next-card ${statusClass}" href="#/droid/${slug(d.name)}">${picture(d,req.variant)}<span><strong><span class="rarity-text ${rarityClass(d.rarity)}">${d.name}</span> <span class="outlook-dot">·</span> ${requirementVariantText(req.variant)}</strong>${needsUpgrade?`<em>${requirementNote(requirementStatus(req))}</em>`:''}${where?`<em class="outlook-where">${where}</em>`:''}</span>${statusText?`<b>${statusText}</b>`:''}</a>${rebirthFusionHelp({...req,at:nextRebirth.to})}</div>`:''}).join(''):'';return `<section class="rebirth-summary-box"><div class="rebirth-summary-copy"><p class="eyebrow">Rebirth outlook</p><strong>${nextReady?`You have all droids needed for R: ${nextReady}`:summary.missing.length?`Next goal rebirth still needs droids`:`You have every listed droid ${cycleText}`}</strong>${nextRebirth?`<div class="outlook-next"><span class="outlook-label">Next rebirth</span><div class="outlook-next-head"><div class="outlook-next-cost"><b>R: ${nextRebirth.to}</b>${creditAmount(nextRebirth.creditsCost)}</div><div class="outlook-next-rewards">${rebirthRewardHtml(nextRebirth.to)}</div></div><div class="outlook-next-grid">${nextCards}</div></div>`:''}${summary.missing.length?`<div class="outlook-watch"><span class="outlook-label">Keep an eye out for</span><div class="outlook-chip-row">${watchChips||'<span class="outlook-chip muted">No extra droid checks</span>'}</div></div>`:`<span class="outlook-clean">Nothing else is missing ${cycleText}.</span>`}</div><a class="btn secondary" href="#/rebirth">View rebirths</a></section>`}
 function attachOutlookVariantControls(){const locations=new Map(placements().placed.map(unit=>[`${unit.source}:${unit.unit}`,unit])),best=new Map();for(const unit of expandedOwned()){const d=state.droids.find(x=>x.name===unit.name);if(!d||isIconic(d))continue;const located=locations.get(`${unit.source}:${unit.unit}`),candidate={...unit,...(located||{})},current=best.get(unit.name),candidateRank=variantRank(unit.variant),currentRank=variantRank(current?.variant);if(!current||candidateRank>currentRank||candidateRank===currentRank&&located&&!current.station)best.set(unit.name,candidate)}for(const card of document.querySelectorAll('.outlook-next-card')){if(card.closest('.outlook-next-wrap'))continue;const d=state.droids.find(x=>`#/droid/${slug(x.name)}`===card.getAttribute('href')),unit=d&&best.get(d.name);if(!unit)continue;const wrap=document.createElement('div'),button=document.createElement('button');wrap.className='outlook-next-wrap';card.replaceWith(wrap);wrap.append(card);button.type='button';button.className='slot-variant outlook-variant';button.dataset.source=unit.source;button.dataset.name=d.name;button.dataset.variant=unit.variant;button.dataset.station=unit.station||'';button.dataset.slot=Number.isInteger(unit.slot)?unit.slot:'';button.title=`Change ${d.name} quality (currently ${unit.variant.toLowerCase()})`;button.setAttribute('aria-label',button.title);button.textContent='◆';wrap.append(button)}}
 function requirementState(name){const req=futureRequirements().find(x=>x.droidName===name);if(!req)return null;return{...req,enough:hasRequirement(req)}}
 function luckyEligible(d){return d&&!isIconic(d)&&luckyChance(d)>0}
@@ -3581,6 +3643,7 @@ function basePageV2(){
   const needed=[...new Set(future.map(x=>x.at))].map(rebirth=>{const rebirthInfo=(state.rebirths[state.cycle]||[]).find(r=>r.to===rebirth);return `<section class="rebirth-group" data-rebirth="${rebirth}"><h3><span>Rebirth: ${rebirth}</span><span class="rebirth-group-rewards">${rebirthRewardHtml(rebirth)}${rebirthInfo?creditAmount(rebirthInfo.creditsCost):''}</span></h3><div class="needed-grid">${future.filter(x=>x.at===rebirth).map(req=>neededCardHtml(req,{located,units,rebirth})).join('')}</div></section>`}).join('');
   const blueprintTotal=Math.max(state.novaShop?.upgrades.find(x=>x.id==='blueprint-storage')?.levels.length||3,capacity('BLUEPRINT_STORAGE')),blueprintSlots=Array.from({length:blueprintTotal},(_,i)=>{const bp=state.blueprints.find(x=>Number(x.slot)===i),locked=i>=capacity('BLUEPRINT_STORAGE');if(bp){const d=state.droids.find(x=>x.name===bp.name),index=state.blueprints.indexOf(bp);return `<div class="base-slot occupied blueprint-card ${locked?'locked-blueprint':''}"><a href="#/droid/${slug(d.name)}"><div>${picture(d,bp.variant)}</div><strong>${d.name}</strong><small>${variantText(bp.variant)} blueprint</small></a><button class="slot-swap craft-blueprint" data-blueprint="${index}" title="Craft into Build" aria-label="Craft ${d.name} into Build">⚒</button><button class="slot-delete delete-blueprint" data-blueprint="${index}" title="Remove blueprint" aria-label="Remove ${d.name} blueprint">×</button></div>`}return `<button class="base-slot ${locked?'locked':'open'} blueprint-open" ${locked?'disabled':''} data-blueprint-slot="${i}"><span class="slot-icon">${stationIcon('BLUEPRINT_STORAGE')}</span><small>${locked?`Unlock Blueprint Storage ${i+1} in Nova Shop`:'Add blueprint'}</small>${locked?`<small>${slotPriceLabel('BLUEPRINT_STORAGE',i)}</small>`:''}</button>`}).join('');
   app.innerHTML=`<div class="breadcrumbs"><a href="#/">Homepage</a> / Base</div>${baseTraitSummary(p.placed)}<div class="base-heading"><div><p class="eyebrow">${state.sharedView?'Shared base':'Personal base'}</p><h1>${state.sharedView?`${escapeAttr(state.sharedView.ownerName)} · ${escapeAttr(state.sharedView.profileName)}`:'Base'}</h1></div><div class="base-actions"><button class="btn secondary base-panel-toggle" id="toggleScrapPanel">Hide Scrap</button><button class="btn secondary base-panel-toggle" id="toggleReplacementPanel">Hide Replacements</button><button class="btn secondary base-panel-toggle" id="toggleOutlookPanel">Hide Outlook</button><button class="btn secondary" id="fusionMine">My fusions</button><button class="btn secondary" id="transferBase" title="Import or export Base" aria-label="Import or export Base"><span class="btn-label">Import / Export</span></button></div></div><div class="base-top"><div class="stat"><small>Credits / second</small><strong>${fmt(income)}</strong></div><div class="stat"><small>Credits / minute</small><strong>${fmt(income*60)}</strong></div><div class="stat"><small>Credits / hour</small><strong>${fmt(income*3600)}</strong></div><div class="stat"><small>Droids owned</small><strong>${state.owned.reduce((s,x)=>s+x.qty,0)}</strong></div></div>${partyControlsHtml()}${baseHealthCheckHtml(p)}${scrapCalculatorHtml(p.placed)}${incomeBreakdownHtml(p.placed)}${chipSellCalculatorHtml(p)}${replacementCalculatorHtml(p)}${baseRebirthSummaryHtml()}${protocolSummaryHtml(p.placed)}${craftingSummaryHtml(p.placed)}<details class="trait-guide"><summary>Missions, offline earnings and Chip Finder</summary><div id="baseMissionTools"></div></details>${unallocatedTradesHtml(p)}<div class="base-layout-v2"><div class="typed-stations">${['WORKER','ASTROMECH','BATTLE'].map(region=>'<div class="region-stations">'+station(region)+'</div>').join('')}</div><div class="build-side">${station('BUILD')}</div><section class="roster-wide"><header><div><strong>Roster</strong><span>${state.owned.reduce((s,x)=>s+x.qty,0)} droids${p.overflow.length?` · ${p.overflow.length} over capacity`:''}</span></div><input id="rosterSearch" class="form-control" placeholder="Search roster…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></header><div id="rosterCards">${roster||'<p class="roster-empty">No droids yet. Click any empty slot to add one.</p>'}</div></section></div><div class="needed-heading"><h2>Needed later in this cycle</h2></div>${outstandingDroidsHtml(p)}<div class="needed-search" style="max-width:none;display:flex;gap:8px;flex-wrap:wrap"><input id="neededSearch" class="form-control" style="flex:1;min-width:180px" aria-label="Search rebirth requirements below" placeholder="Search droid names..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"><button class="btn secondary" id="clearNeededSearch" type="button">Clear</button><select id="neededRarity" class="form-control" style="width:auto" aria-label="Filter needed droids by rarity"><option value="">All rarities</option>${['COMMON','RARE','EPIC','LEGENDARY','MYTHIC','ICONIC'].map(r=>`<option value="${r}">${rarityText(r)}</option>`).join('')}</select><select id="neededVariant" class="form-control" style="width:auto" aria-label="Filter needed droids by required variant"><option value="">All required variants</option>${[...new Set(futureRequirements({respectGoal:false}).map(r=>r.variant))].map(v=>`<option value="${v}">${requirementVariantText(v)}</option>`).join('')}</select></div><div id="neededGroups">${needed||'<div class="empty">Nothing else is required in this cycle.</div>'}</div><p id="neededEmpty" class="empty" hidden>No requirements match that search.</p>`;
+  document.querySelector('.base-heading')?.insertAdjacentHTML('afterend',baseFusionNoticeHtml());
   document.querySelector('.build-side').insertAdjacentHTML('afterend',`<div class="blueprint-side"><section class="station station-blueprint"><header><span>${stationIcon('BLUEPRINT_STORAGE')}<strong>Blueprint Storage</strong></span><small>${state.blueprints.length}/${capacity('BLUEPRINT_STORAGE')} slots</small></header><div class="slot-grid">${blueprintSlots}</div></section></div><div class="special-stations">${station('LOUNGE')}${station('COMPANION')}${station('UPGRADE_CHIP')}<div class="fusion-panel">${station('FUSION')}${fusionBuildSection(station('FUSION_BUILD'))}</div></div>`);attachCollapsiblePanels();attachReplacementCalculator(render);renderBaseSidebar(render);attachSlotDragAndDrop(p,render);attachNeededCardHandlers(render);attachRebirthQuickBar(render);document.querySelectorAll('[data-station]').forEach(b=>b.onclick=()=>showSlotPicker(b.dataset.station,render,Number(b.dataset.slotIndex)));document.querySelectorAll('[data-blueprint-slot]').forEach(b=>b.onclick=()=>showBlueprintPicker(Number(b.dataset.blueprintSlot),render));document.querySelectorAll('.craft-blueprint').forEach(b=>b.onclick=()=>craftBlueprint(Number(b.dataset.blueprint),render));mountMissionTools(document.querySelector('#baseMissionTools'),missionToolsContext(p.placed));document.querySelectorAll('.delete-blueprint').forEach(b=>b.onclick=()=>{state.blueprints.splice(Number(b.dataset.blueprint),1);save();render()});document.querySelectorAll('.slot-delete:not(.delete-blueprint)').forEach(b=>b.onclick=()=>{removeOwnedUnit(Number(b.dataset.source));render()});document.querySelectorAll('.slot-variant').forEach(b=>b.onclick=()=>showCardVariantModal({source:Number(b.dataset.source),name:b.dataset.name,variant:b.dataset.variant,station:b.dataset.station,slot:Number(b.dataset.slot)},render));document.querySelectorAll('.slot-replacement-target').forEach(b=>b.onclick=()=>{localStorage.setItem('droid-archive-replacement-target',b.dataset.replacementKey);localStorage.setItem('droid-archive-replacement-collapsed','0');render();requestAnimationFrame(()=>document.querySelector('.replacement-calculator')?.scrollIntoView({behavior:'smooth',block:'start'}))});document.querySelectorAll('.slot-no-sell').forEach(b=>b.onclick=()=>{toggleSaleProtection(Number(b.dataset.source),Number(b.dataset.unit));render()});document.querySelectorAll('.slot-lock').forEach(b=>b.onclick=()=>{toggleSlotLock(Number(b.dataset.source),Number(b.dataset.unit));render()});document.querySelectorAll('.slot-complete').forEach(b=>b.onclick=()=>{completeBuild(Number(b.dataset.completeSource),Number(b.dataset.completeUnit));render()});document.querySelector('#runFusion')?.addEventListener('click',()=>runFusion(render));document.querySelector('#toggleBaseMap')?.addEventListener('click',()=>{localStorage.setItem('droid-archive-map-hidden',baseViewIsMap()?'1':'0');render()});document.querySelectorAll('.slot-swap:not(.craft-blueprint)').forEach(b=>b.onclick=()=>showSwapModal({source:Number(b.dataset.source),unit:Number(b.dataset.unit)},render));document.querySelectorAll('.roster-remove').forEach(b=>b.onclick=()=>{removeOwnedUnit(Number(b.dataset.i));render()});document.querySelector('#rosterSearch').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.roster-card').forEach(c=>c.hidden=!c.dataset.rosterName.includes(q))};const filterNeeded=()=>{const input=document.querySelector('#neededSearch'),rarity=document.querySelector('#neededRarity'),variant=document.querySelector('#neededVariant'),q=input.value.trim().toLowerCase();sessionStorage.setItem('base-needed-filters',JSON.stringify([input.value,rarity.value,variant.value]));let shown=0;document.querySelectorAll('#neededGroups .rebirth-group').forEach(group=>{let count=0;group.querySelectorAll('.needed-card').forEach(card=>{const text=card.dataset.neededName.toLowerCase(),match=q.split(/\s+/).every(t=>text.includes(t))&&(!rarity.value||rarity.value===card.dataset.neededRarity)&&(!variant.value||variant.value===card.dataset.neededVariant);card.hidden=!match;if(match){shown++;count++}});group.hidden=!count});document.querySelector('#neededEmpty').hidden=shown!==0};try{const saved=JSON.parse(sessionStorage.getItem('base-needed-filters')||'[]');['neededSearch','neededRarity','neededVariant'].forEach((id,i)=>{const el=document.getElementById(id);el.value=saved[i]||'';el.oninput=filterNeeded;});}catch{}filterNeeded();const clearNeeded=()=>{const input=document.querySelector('#neededSearch');input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()};document.querySelector('#clearNeededSearch').onclick=clearNeeded;document.querySelector('#neededSearch').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();clearNeeded()}});document.querySelector('#outstandingSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll('#outstandingPanel .outstanding-body>section').forEach(section=>{let matches=0;section.querySelectorAll('.outstanding-card').forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)matches++});section.hidden=Boolean(q)&&matches===0;shown+=matches});document.querySelector('#outstandingEmpty').hidden=!q||shown>0});document.querySelector('#outstandingPanel')?.addEventListener('toggle',e=>localStorage.setItem('droid-archive-outstanding-open',e.target.open?'1':'0'));document.querySelector('#transferBase').onclick=()=>showTransferModal(render);document.querySelector('#fusionMine').onclick=showFusionMineModal
   document.querySelectorAll('[data-purchase-station]').forEach(button=>button.onclick=()=>purchaseRebirthSlot(button.dataset.purchaseStation,Number(button.dataset.purchaseSlot),render));
   {
@@ -3699,6 +3762,7 @@ function fusionConsumesAll(baseP,projected,consumed){
   return [...consumed].every(key=>used.has(key));
 }
 function optimisedPlacementsPass(baseP,plan,consumed=new Set(),{tanks=false}={}){
+  const rebirthFusionReserves=rebirthFusionPlan(baseP).reservations;
   const assigned=new Map((plan.assignments||[]).map(x=>[x.key,x])),current=new Map(baseP.placed.map(x=>[`${x.source}:${x.unit}`,x])),occupied=Object.fromEntries(Object.keys(SLOT_RULES).map(type=>[type,new Set()])),placed=[],overflow=[],sell=[],units=expandedOwned().filter(x=>!consumed.has(`${x.source}:${x.unit}`));
   // The droids a fusion takes: off the base for placing, and named for the walk.
   const fusing=expandedOwned().filter(x=>consumed.has(`${x.source}:${x.unit}`)).map(x=>({...x,keepReason:'fusion'}));
@@ -3787,10 +3851,10 @@ function optimisedPlacementsPass(baseP,plan,consumed=new Set(),{tanks=false}={})
     const key=`${unit.source}:${unit.unit}`;
     if(assigned.has(key)||lockedKeys.has(key)||chipPicks.has(key)||companionPicks.has(key)||missionPicks.has(key))continue;
     const d=state.droids.find(x=>x.name===unit.name),cycleStatus=d?droidCycleStatus(d,unit.variant,bestFuture.get(unit.name)?.key===key):{kind:'unused'};
-    if(keepForFusion(unit)){
+    if(keepForFusion(unit)||rebirthFusionReserves.has(key)){
       // Matching rules forbid selling even when this copy is also needed for a
       // rebirth. Keep that purpose separate from spare fusion ingredients.
-      const keepReason=cycleStatus.kind==='unused'?'fusion':'rebirth';
+      const keepReason=rebirthFusionReserves.has(key)||cycleStatus.kind==='unused'?'fusion':'rebirth';
       candidates.push({unit:{...unit,keepReason},fallbacks:loungeLikeStations(),old:current.get(key),betterStorageOpen:false,kept:false,spared:true,keepReason});continue;
     }
     if(state.groupTradeProtection?.[key]||(cycleStatus.kind==='unused'&&!isIconic(d))){
@@ -3883,9 +3947,9 @@ function optimisedPlacementsPass(baseP,plan,consumed=new Set(),{tanks=false}={})
     // Why a droid is being kept, so the plan can say Rebirth or Droidex rather
     // than leaving you to guess.
     const companionDetail=companionKept.get(key)||missionKept.get(key)||(x.companionActivity?`Companion · ${COMPANION_ACTIVITIES[companionActivity()]?.label.toLowerCase()||'activity'}`:undefined),handDetail=keptByHand.get(key),keepDetail=droidexKeptKeys.get(key);
-    const reason=x.keepReason==='fusion'?{keepReason:'fusion',keepDetail:'Kept for fusion - waiting for a matching batch'}:companionDetail?{keepReason:'companion',keepDetail:companionDetail}:handDetail?{keepReason:'manual',keepDetail:handDetail}:keepDetail?{keepReason:'droidex',keepDetail}:producing||status.kind!=='unused'?{keepReason:'rebirth',keepDetail:status.label}:{};
+    const reason=rebirthFusionReserves.has(key)?{keepReason:'fusion',keepDetail:rebirthFusionKeepDetail(rebirthFusionReserves.get(key))}:x.keepReason==='fusion'?{keepReason:'fusion',keepDetail:'Kept for fusion - waiting for a matching batch'}:companionDetail?{keepReason:'companion',keepDetail:companionDetail}:handDetail?{keepReason:'manual',keepDetail:handDetail}:keepDetail?{keepReason:'droidex',keepDetail}:producing||status.kind!=='unused'?{keepReason:'rebirth',keepDetail:status.label}:{};
     const keep={...x,...reason,...(isBuilding(x)?{keepReason:'building',keepDetail:'Still being built · cannot be moved yet'}:{})};
-    if(!producing&&status.kind==='unused'&&!isIconic(d)&&!x.lockedSlot&&!x.noSell&&!spared.includes(key)&&!keepDetail&&!companionDetail&&!handDetail&&x.keepReason!=='fusion'&&!keepForFusion(x)&&!isBuilding(x))finalSell.push({...x,sellReason:status.label});else finalPlaced.push(keep);
+    if(!producing&&status.kind==='unused'&&!isIconic(d)&&!x.lockedSlot&&!x.noSell&&!spared.includes(key)&&!keepDetail&&!companionDetail&&!handDetail&&x.keepReason!=='fusion'&&!rebirthFusionReserves.has(key)&&!keepForFusion(x)&&!isBuilding(x))finalSell.push({...x,sellReason:status.label});else finalPlaced.push(keep);
   }
   if(keepBuildOpen&&optimiseFreeBuildMode()==='unused-income')finalSell.sort((a,b)=>{const ad=state.droids.find(d=>d.name===a.name),bd=state.droids.find(d=>d.name===b.name);return(ad?.variants[a.variant]?.income||0)-(bd?.variants[b.variant]?.income||0)});
   const rows=optimisedRows(finalPlaced,overflow);
@@ -3992,6 +4056,7 @@ function normaliseProjectedForSteps(baseP,projected){
   const keyOf=x=>`${x.source}:${x.unit}`,groupOf=x=>`${x.name}:${x.variant}`,cloneRows=rows=>(rows||[]).map(x=>({...x}));
   const placed=cloneRows(projected.placed),sell=cloneRows(projected.sell),overflow=cloneRows(projected.overflow);
   const fixed=new Set([...baseP.placed.filter(x=>x.noSell||x.lockedSlot||isBuilding(x)),...placed.filter(x=>x.noSell||x.lockedSlot||x.missionPriority||x.companionActivity||x.keepReason==='manual')].map(keyOf));
+  for(const key of rebirthFusionPlan(baseP).reservations.keys())fixed.add(key);
   for(const key of sparedFromSelling())fixed.add(key);
   const current=new Map(baseP.placed.map(x=>[keyOf(x),x]));
   for(const group of new Set(placed.map(groupOf))){
@@ -4101,7 +4166,7 @@ function optimiseFusionExcluded(baseP){
   const upgradeKeys=new Set((baseP?.placed||[]).filter(fusionReservedForUpgrade).map(x=>`${x.source}:${x.unit}`));
   // Replacing the required copy by the same droid at a higher variant is safe.
   // Only exact upgrade rules permit this; the scorer forbids all mixed uses.
-  const excluded=new Set([...Object.keys(state.groupTradeProtection||{}),...soldInsteadOfFusion(),...[...fusionRebirthProtectedKeys()].filter(key=>!upgradeKeys.has(key))]);
+  const excluded=new Set([...Object.keys(state.groupTradeProtection||{}),...soldInsteadOfFusion(),...rebirthFusionPlan(baseP).reservations.keys(),...[...fusionRebirthProtectedKeys()].filter(key=>!upgradeKeys.has(key))]);
   for(const unit of baseP?.placed||[])if(unit.variant==='SCOURGE'&&!keepForFusion(unit)||unit.lockedSlot||isBuilding(unit))excluded.add(`${unit.source}:${unit.unit}`);
   return excluded;
 }
@@ -4112,19 +4177,45 @@ function optimiseFusionChain(projected,baseP){
   const excluded=optimiseFusionExcluded(baseP);
   const pool=[...new Map([...(projected?.sell||[]),...optimiseFusionReserves(projected,baseP)].map(unit=>[`${unit.source}:${unit.unit}`,unit])).values()];
   const spares=pool.filter(x=>!excluded.has(`${x.source}:${x.unit}`));
+  const rebirthBatches=optimiseRebirthFusionBatches(projected,baseP);
+  const rebirthKeys=new Set(rebirthBatches.flatMap(batch=>batch.inputKeys));
   // A kept droid on the table must be moved by the ordinary layout plan first. A
   // kept Protocol spare is the exception: it is there to be fused.
-  const sellKeys=new Set(spares.map(x=>`${x.source}:${x.unit}`));
+  const sellKeys=new Set([...spares.map(x=>`${x.source}:${x.unit}`),...rebirthKeys]);
   if((baseP?.placed||[]).some(x=>x.station==='FUSION'&&!sellKeys.has(`${x.source}:${x.unit}`)))return[];
   // Three spares already on the table are a batch the player has staged. When
   // they fuse into something, that batch goes first and uses exactly them, so the
   // chain never plans a different batch around droids that are in its way.
   const staged=(baseP?.placed||[]).filter(x=>x.station==='FUSION'&&sellKeys.has(`${x.source}:${x.unit}`));
+  // Finish a reserved recipe first only when it includes every staged input.
+  // Otherwise preserve the table instead of consuming it in an unrelated roll.
+  if(rebirthBatches.length){
+    const first=staged.length?rebirthBatches.findIndex(batch=>staged.every(unit=>batch.inputKeys.includes(`${unit.source}:${unit.unit}`))):0;
+    if(first>=0){
+      const ordered=[rebirthBatches[first],...rebirthBatches.filter((_,index)=>index!==first)];
+      const rest=fusionChainFromSpares(spares,projected?.placed);
+      return [...ordered,...rest.map(step=>({...step,after:(step.after||[]).map(index=>index+ordered.length)}))].map((step,index)=>({...step,step:index+1}));
+    }
+    if(staged.some(unit=>rebirthKeys.has(`${unit.source}:${unit.unit}`)))return [];
+  }
   const stagedBatch=staged.length===3?fusionBatchOf(staged,projected?.placed):null;
   if(!stagedBatch)return fusionChainFromSpares(spares,projected?.placed);
   const stagedKeys=new Set(staged.map(x=>`${x.source}:${x.unit}`));
   const rest=fusionChainFromSpares(spares.filter(x=>!stagedKeys.has(`${x.source}:${x.unit}`)),projected?.placed);
   return [{...stagedBatch,staged:true,step:1},...rest.map(step=>({...step,step:step.step+1,after:(step.after||[]).map(i=>i+1)}))];
+}
+function optimiseRebirthFusionBatches(projected,baseP){
+  const preferences=normaliseFusionPreferences(state.fusionPreferences);
+  if(!preferences.keepRebirthFusions||!preferences.recipes)return [];
+  const key=unit=>`${unit.source}:${unit.unit}`,placed=new Map([...(projected?.placed||[]),...(projected?.overflow||[]),...(projected?.fusing||[])].map(unit=>[key(unit),unit]));
+  return rebirthFusionPlan(baseP).plans.filter(plan=>plan.safe&&plan.inputs.every(unit=>{
+    const target=placed.get(key(unit));
+    return target&&!unit.lockedSlot&&!isBuilding(unit)&&(preferences.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC');
+  })).map(plan=>{
+    const spend=[];
+    for(const unit of plan.inputs){const part=spend.find(part=>part.name===unit.name&&part.variant===unit.variant);if(part)part.count++;else spend.push({name:unit.name,variant:unit.variant,count:1});}
+    return {kind:'recipe',out:{name:plan.name,variant:plan.result.variant},spend,sure:true,after:[],firstVariant:plan.result.variant==='SCOURGE'&&plan.inputs.some(unit=>unit.variant!=='SCOURGE')?'SCOURGE':null,inputKeys:plan.inputs.map(key),rebirthUses:[...new Set(plan.uses.map(req=>`R${req.at}`))].join(', '),income:droidIncomeAt(plan.name,plan.result.variant),gain:0};
+  });
 }
 // The fusion three given droids make, if any, judged like a chain step: how it
 // compares with the weakest droid earning, and any Protocol bonus it brings.
@@ -4144,11 +4235,12 @@ function withFusionSteps(steps,projected,baseP){
   const chain=optimiseFusionChain(projected,baseP);
   if(!chain.length)return steps;
   const excluded=optimiseFusionExcluded(baseP),available=steps.filter(s=>s.type==='sell'&&s.unit&&!excluded.has(`${s.unit.source}:${s.unit.unit}`));
+  const approvedRebirthKeys=new Set(chain.flatMap(batch=>batch.inputKeys||[]));
   // A kept Protocol spare has no sell step to turn into a fusion step, so it gets a
   // stand-in. If a fusion uses it, it is sent to Fusion; if not, it is simply kept
   // and never appears in the plan. It is fused from wherever it stands right now.
   for(const unit of optimiseFusionReserves(projected,baseP)){
-    if(excluded.has(`${unit.source}:${unit.unit}`))continue;
+    if(excluded.has(`${unit.source}:${unit.unit}`)&&!approvedRebirthKeys.has(`${unit.source}:${unit.unit}`))continue;
     if(available.some(s=>s.unit.source===unit.source&&s.unit.unit===unit.unit))continue;
     const now=(baseP?.placed||[]).find(x=>x.source===unit.source&&x.unit===unit.unit)||(unit.station?unit:null);
     available.push({type:'protocol-spare',protocolSpare:true,unit,from:now?{station:now.station,slot:now.slot}:undefined,at:now?.station||'ROSTER',
@@ -4166,7 +4258,8 @@ function withFusionSteps(steps,projected,baseP){
         // The first batch is the one the table serves, so it takes the copies that
         // are already there before any other: moving one on and an identical one
         // off is a command for nothing. A staged batch is wholly those droids.
-        const input=(fusion.staged||!batches.length?available.find(s=>!claimed.has(s)&&keyOf(s.unit)===key&&origin(s)==='FUSION'):null)||available.find(s=>!claimed.has(s)&&keyOf(s.unit)===key);
+        const matches=s=>!claimed.has(s)&&keyOf(s.unit)===key&&(!fusion.inputKeys||fusion.inputKeys.includes(`${s.unit.source}:${s.unit.unit}`));
+        const input=(fusion.staged||!batches.length?available.find(s=>matches(s)&&origin(s)==='FUSION'):null)||available.find(matches);
         if(!input)return steps; // Never offer a batch without all three inputs.
         claimed.add(input);inputs.push(input);
       }
@@ -4200,7 +4293,7 @@ function withFusionSteps(steps,projected,baseP){
     const makes=step.out?`${step.out.name} ${variantLabel(step.out.variant)}`:`${/^[aeiou]/i.test(rolled)?'an':'a'} ${rolled} droid at ${variantLabel(step.variant)}`;
     // Protocol droids roll into any type of droid, not only another Protocol one.
     const anyType=!step.sure&&!step.requiredClass&&step.spend.some(part=>fusionDroid(part.name)?.type==='PROTOCOL')?' It can be a Worker, Astromech, Battle or Protocol droid.':'';
-    const why=step.staged?' These three are already on the table.':step.fills?' It is a Droidex square you do not have.':step.protocol&&step.bonusGain>0?' It gives a stronger Protocol bonus than the weakest one in your slots.':step.gain>0?` ${step.sure?'It':'The typical result'} out-earns the weakest droid working, by about ${fmt(step.gain*3600)}/hr.`:' It advances your fusion goals and frees two spaces overall.';
+    const why=step.rebirthUses?` Keep the result for ${step.rebirthUses}; it preserves these ingredients' rebirth uses and frees two spaces. Finish building it before rebirthing.`:step.staged?' These three are already on the table.':step.fills?' It is a Droidex square you do not have.':step.protocol&&step.bonusGain>0?' It gives a stronger Protocol bonus than the weakest one in your slots.':step.gain>0?` ${step.sure?'It':'The typical result'} out-earns the weakest droid working, by about ${fmt(step.gain*3600)}/hr.`:' It advances your fusion goals and frees two spaces overall.';
     const waits=step.after.length?' Do this one after the fusion above, which makes the copy it needs.':'';
     const roll=(step.sure?'':' Which droid arrives is a roll.')+(step.firstVariant?' Keep the Scourge input in Fusion slot 1; Stellar inputs go in slots 2 and 3.':'');
     out.push({type:'fuse',kind:'fuse',at:'FUSION',visit:`fusion-${index}`,fusion:step,
@@ -4388,7 +4481,7 @@ function renderBackgroundOptimise(){
   optimiseBackgroundRender=false;optimisePage();refreshScourgeReminder();
 }
 const optimiseBackground=createOptimiseBackground({
-  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-11-27-protocol',import.meta.url),{type:'module'}),
+  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-11-29-fusion-outlook',import.meta.url),{type:'module'}),
   onStatus:status=>{optimiseBackgroundStatus=status;setTimeout(renderBackgroundOptimise,0)},
   onProgress:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp){if(message.progress)optimiseBackgroundJob.progress=message.progress;if(message.issues)optimiseBackgroundJob.issues=message.issues;renderBackgroundOptimise();}},
   onPrepared:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp)Object.assign(optimiseBackgroundJob,message.prepared);},
@@ -6428,7 +6521,8 @@ function prepareScourgeSubmissions(baseP,target){
    break;
   }
  }
- const tradeSafeBase={...baseP,placed:baseP.placed.filter(u=>!state.groupTradeProtection?.[key(u)]&&!keepForFusion(u))};
+ const rebirthFusionReserves=rebirthFusionPlan(baseP).reservations;
+ const tradeSafeBase={...baseP,placed:baseP.placed.filter(u=>!state.groupTradeProtection?.[key(u)]&&!keepForFusion(u)&&!rebirthFusionReserves.has(key(u)))};
  const submissions=scourgeSubmissionCandidates({initial:tradeSafeBase,projected:target,atGoal:state.rebirth>=rebirthGoal(),protectedKeys,isBuilding});
  const consumed=new Set(submissions.map(key));
  target.submissions=submissions;
