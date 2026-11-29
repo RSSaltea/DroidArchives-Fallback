@@ -1,0 +1,20 @@
+.fuse-first .fuse-first-list {
+  padding: 0 16px 12px;
+}
+
+.fuse-first .fuse-first-out {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fuse-first .fuse-first-out::before {
+  content: "\2192";
+}
+
+@media (max-width: 760px) {
+  .fuse-first .fuse-first-out,
+  .fuse-first .fuse-first-why {
+    grid-column: 2;
+    white-space: normal;
+  }
+}

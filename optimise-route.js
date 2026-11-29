@@ -366,14 +366,21 @@ function planOnce({ initial, target, rules, options = {} } = {}) {
   }
   // These locks reserve the final companions, while allowing their seats to
   // break movement cycles. Keep the original identities and exact seat numbers.
-  const companionLocks = new Map([...units].filter(([,unit])=>rules.allowTemporaryCompanionSwaps&&unit.lockedSlot&&unit.station==='COMPANION'&&!(goals.get(keyOf(unit))?.kind==='submit'&&rules.forceSubmit?.(unit))).map(([key,unit])=>[key,unit.slot]));
+  const companionLocks = new Map([...units].filter(([,unit])=>rules.allowTemporaryCompanionSwaps&&(unit.lockedSlot||target?.sellFuseOnly)&&unit.station==='COMPANION'&&!(goals.get(keyOf(unit))?.kind==='submit'&&rules.forceSubmit?.(unit))).map(([key,unit])=>[key,unit.slot]));
   for(const [key,slot] of companionLocks){
     const targetUnit=(target?.placed||[]).find(unit=>keyOf(unit)===key);
     if(targetUnit&&(targetUnit.station!=='COMPANION'||targetUnit.slot!==slot))issues.push(`${units.get(key).name} must return to its locked Companion slot.`);
     if(['sell','return','fusion'].includes(goals.get(key)?.kind))issues.push(`${units.get(key).name} is a reserved Companion and cannot be consumed.`);
     goals.set(key,{kind:'place',station:'COMPANION',restoreSlot:slot});
   }
-  const fixed = key => { const unit = units.get(key); return unit.lockedSlot&&!companionLocks.has(key)&&!(goals.get(key)?.kind==='submit'&&rules.forceSubmit?.(unit)) || rules.isBuilding(unit); };
+  // In sell/fuse-only mode, a survivor already at its destination is not a
+  // buffer for other jobs. Fusion inputs and a tank occupant moved to make
+  // room remain movable; temporary companions must return to their exact seat.
+  const stationary = new Set(target?.sellFuseOnly ? [...units].filter(([key,unit])=>{
+    const goal=goals.get(key);
+    return goal?.kind==='place'&&unit.station!=='COMPANION'&&goalMet(unit,goal,rules);
+  }).map(([key])=>key) : []);
+  const fixed = key => { const unit = units.get(key); return stationary.has(key) || unit.lockedSlot&&!companionLocks.has(key)&&!(goals.get(key)?.kind==='submit'&&rules.forceSubmit?.(unit)) || rules.isBuilding(unit); };
   // A seated Companion that can be swapped out is the only way into a Build
   // tank: the droid waits in the seat until the tank's finished occupant swaps
   // it in. So a tank is a target only while it holds such an occupant.

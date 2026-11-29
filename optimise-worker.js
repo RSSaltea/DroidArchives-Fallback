@@ -1,14 +1,14 @@
-import { planOptimiseRoute, shortenOptimiseWalk, optimiseWalkDistance, scourgeSubmissionTrips } from './optimise-route.js?v=2026-11-08-lounge-routes';
+import { planOptimiseRoute, shortenOptimiseWalk, optimiseWalkDistance, scourgeSubmissionTrips } from './optimise-route.js?v=2026-11-29-sell-fuse';
 import { validateOptimisePlan } from './optimise-plan-validation.js?v=2026-11-07-scourge-fusion';
 import { workerRules } from './optimise-worker-rules.js?v=2026-11-08-lounge-routes';
-import { createOptimiseLayoutContext } from './optimise-layout-context.js?v=2026-11-29-owned-fusions';
+import { createOptimiseLayoutContext } from './optimise-layout-context.js?v=2026-11-29-sell-fuse';
 
 const less = (a, b) => { for (let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]<b[i]; return false; };
 self.onmessage = ({data:{id,snapshot}}) => {
   try {
     let context=null,includeIconics=false;
     if(snapshot.layout){
-      includeIconics=snapshot.layout.state.optimiseIncludeIconics;
+      includeIconics=snapshot.layout.state.optimiseIncludeIconics||snapshot.layout.state.optimiseSellFuseOnly;
       context=createOptimiseLayoutContext(snapshot.layout);
       const {baseP,plan,targets,snapshot:prepared}=context.prepareOptimiseWorkerJob(progress=>self.postMessage({id,type:'progress',progress}));
       self.postMessage({id,type:'prepared',prepared:{baseP,plan,targets}});
