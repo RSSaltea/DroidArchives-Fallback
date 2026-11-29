@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
   return {reservations:[...t.rebirthFusionPlan(base).reservations.keys()],before,chain,complete:target.planComplete,issues:target.planIssues,steps,placed:target.placed,sell:target.sell,results:target.fusionResults};
  },mode);
  let result=await setup();assert.equal(result.complete,true,JSON.stringify(result.issues));assert.equal(result.steps.filter(s=>s.type==='fuse').length,1,JSON.stringify(result));assert(result.results.some(x=>x.name==='X-ONK'&&x.variant==='GOLD'&&!x.built));assert.match(result.steps.find(s=>s.type==='fuse').text,/R27/);
- result=await setup('no-sell');assert(result.steps.some(s=>s.type==='fuse'),'sale protection still permits fusion');
+ result=await setup('no-sell');assert(!result.steps.some(s=>s.type==='fuse'),'No sell protects fusion inputs');
  result=await setup('working');assert.equal(result.complete,true,JSON.stringify(result.issues));assert(result.steps.some(s=>s.type==='fuse'),'space-saving preference fuses working ingredients');assert(result.results.some(unit=>unit.name==='X-ONK'));
  for(const mode of ['incomplete','locked','building','no-fuse','downgrade','full-tanks','scourge']){
   result=await setup(mode);assert.equal(result.complete,true,mode+JSON.stringify(result.issues));assert(!result.steps.some(s=>s.type==='fuse'),mode);assert(!result.sell.some(x=>x.name==='GONK'),mode);assert(result.before.placed.some(x=>x.name==='GONK'&&/X-ONK/.test(x.keepDetail)),mode);

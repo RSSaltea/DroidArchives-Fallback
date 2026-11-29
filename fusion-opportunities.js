@@ -1,4 +1,5 @@
-import {fusionTargetPlan} from './fusion-target.js?v=2026-11-29-fusion-outlook';
+import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
+import {fusionTargetPlan} from './fusion-target.js?v=2026-11-29-owned-fusions';
 import {fusionPreservesRequirements} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
 import {rebirthVariantReady} from './droid-rules.js?v=2026-11-27-protocol';
 
@@ -23,7 +24,7 @@ export function rebirthFusionGuidance({req,droids,recipes,units,requirements,out
   }
   if(plan.recipe&&!plan.ready.length){
    const counts=new Map();for(const input of plan.recipe.inputs)counts.set(input,(counts.get(input)||0)+1);
-   const absent=[...counts].map(([name,count])=>({name,count:Math.max(0,count-units.filter(unit=>unit.name===name&&!unit.lockedSlot&&!(['BUILD','FUSION_BUILD'].includes(unit.station||unit.preferred)&&!unit.built)).length)})).filter(part=>part.count);
+   const absent=[...counts].map(([name,count])=>({name,count:Math.max(0,count-units.filter(unit=>unit.name===name&&fusionInputEligible(unit)).length)})).filter(part=>part.count);
    missing.push({name,parts:absent});
   }
  }

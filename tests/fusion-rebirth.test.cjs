@@ -29,3 +29,15 @@ test('all real recipes and cycles use canonical requirements without mutation',a
   assert.equal(result.cycles.length,1);assert.equal(result.cycles[0].cycle,cycle);assert(result.cycles[0].uses.every(use=>use.rebirth>=from));
  }
 });
+
+test('owned fusions disappear; lower variants are optional and assessed per cycle',async()=>{
+ const {fusionRebirthCoverage:f}=await model();
+ const run=(variant,showOwnedUpgrades=false)=>f({...example,multipleOnly:false,units:[{name:'FUSION',variant,qty:1,built:true,noSell:true}],showOwnedUpgrades});
+ for(const variant of ['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','SCOURGE']){
+  assert.equal(run(variant).length,0);assert.equal(run(variant,true).length,0);
+ }
+ assert.equal(run('GOLD').length,0);
+ const lower=run('GOLD',true);assert.equal(lower[0].cycles.length,2);assert.equal(lower[0].cycles[0].ownedCopy.variant,'GOLD');
+ const diamond=run('DIAMOND',true);assert.deepEqual(diamond[0].cycles.map(c=>c.cycle),[0]);
+ assert.equal(f({...example,units:[{name:'FUSION',variant:'KYBER_YELLOW',preferred:'FUSION_BUILD',built:false}]}).length,0,'do not suggest crafting a second copy while the first builds');
+});

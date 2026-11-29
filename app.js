@@ -1,3 +1,4 @@
+import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
 import {TRADING_VISIBLE} from './feature-visibility.js?v=2026-11-22';
 import {protocolAdaptationHtml,protocolAdaptationText} from './protocol-guidance.js?v=2026-11-27-protocol';
 import {bestProtocolCredits} from './protocol-credit-plan.js?v=2026-11-27-protocol';
@@ -15,10 +16,10 @@ import {tradeBlockReason} from './trade-droid-picker.js?v=2026-11-08-shared';
 import {findGroupTrades,groupTradeSettings,groupCopyKey} from './group-trading.js?v=2026-11-07-group-trading';
 import {importTradeReceipts} from './trade-rules.js?v=2026-11-08-shared';
 import {installViewState} from './view-state.js?v=2026-11-08-clear-filters';
-import {mountFusionTarget} from './fusion-target.js?v=2026-11-29-fusion-outlook';
-import {mountFusionRebirth} from './fusion-rebirth.js?v=2026-11-27-fusion-guidance';
+import {mountFusionTarget} from './fusion-target.js?v=2026-11-29-owned-fusions';
+import {mountFusionRebirth} from './fusion-rebirth.js?v=2026-11-29-owned-fusions';
 import {planRebirthFusions} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
-import {rebirthFusionGuidance} from './fusion-opportunities.js?v=2026-11-29-fusion-outlook';
+import {rebirthFusionGuidance} from './fusion-opportunities.js?v=2026-11-29-owned-fusions';
 import {fusionHintHtml,fusionRoutesHtml,fusionNoticeHtml} from './fusion-opportunities-ui.js?v=2026-11-29-fusion-outlook';
 import {tradingPage,clearTradingSession} from './trading-page.js?v=2026-11-08-shared';
 import {mountTraitPicker,traitBonusText} from './trait-picker.js?v=2026-11-08-shared';
@@ -44,7 +45,7 @@ import {eventPage,startEventReminders} from './event-page.js?v=2026-11-16-life-d
 import { companionPage } from './companion-page.js?v=2026-10-08-beta37';
 import { workingIncome, scrapRewards, scrapProgress, scrapActiveEstimate, SCRAP_QUALITIES, normaliseParty, partyBonuses } from './economy.js?v=2026-11-17-hive-income';
 import { craftingEstimate, companionAttributeValue } from './crafting.js?v=2026-11-26-yellow-charge';
-import { testMapPage } from './test-map.js?v=2026-11-08-map-destinations';
+import { testMapPage } from './test-map.js?v=2026-11-29-owned-fusions';
 import { startSiteActivity, showSiteStats } from './site-stats.js?v=2026-11-07-retire-legacy';
 let siteActivity=null,kyberPreviewVerified=false;
 import { kyberIsReleased, isKyberPreviewUser, visiblePatchNotes } from './release-gate.js?v=2026-09-26-stats';
@@ -816,7 +817,7 @@ function placements(){
 function materializePlacements(p){const rows=[],indices=new Map();for(const x of [...p.placed,...p.overflow]){const index=rows.length,placed=Boolean(x.station);rows.push({name:x.name,variant:x.variant,qty:1,...(placed?{preferred:x.station,preferredSlot:x.slot}:x.preferred?{preferred:x.preferred}:{}),...(x.lockedSlot||x.lockedCompanion?{lockedSlot:true}:{}),...(x.built?{built:true}:{}),...(x.noSell?{noSell:true}:{}),...tradeInventoryFields(x),...(normaliseTrait(x.trait,state.droids.find(d=>d.name===x.name))?{trait:normaliseTrait(x.trait,state.droids.find(d=>d.name===x.name))}:{})});indices.set(`${x.source}:${x.unit}`,index)}state.owned=rows;return indices}
 function movePlacedDroid(p,source,targetStation,targetSlot,target){const indices=materializePlacements(p),sourceRow=state.owned[indices.get(`${source.source}:${source.unit}`)];if(!sourceRow)return;const oldStation=source.station,oldSlot=source.slot;if(!canUseStation(state.droids.find(d=>d.name===source.name),targetStation)||target&&!canUseStation(state.droids.find(d=>d.name===target.name),oldStation)){toast('Protocol bonus slots need a Protocol droid');return}delete sourceRow.unallocated;sourceRow.preferred=targetStation;sourceRow.preferredSlot=targetSlot;if(target){const targetRow=state.owned[indices.get(`${target.source}:${target.unit}`)];if(targetRow){targetRow.preferred=oldStation;targetRow.preferredSlot=oldSlot}}save()}
 // Sale protection belongs to one copy and follows it between slots and saves.
-function toggleSaleProtection(source,unit){const p=placements(),indices=materializePlacements(p),index=indices.get(`${source}:${unit}`),row=state.owned[index];if(!row)return;row.noSell=!row.noSell;save();toast(row.noSell?'Sales and returns disabled for this droid; Optimise can still move it':'Sales and returns allowed for this droid')}
+function toggleSaleProtection(source,unit){const p=placements(),indices=materializePlacements(p),index=indices.get(`${source}:${unit}`),row=state.owned[index];if(!row)return;row.noSell=!row.noSell;save();toast(row.noSell?'Sales, returns and fusion disabled for this droid; Optimise can still move it':'Sales, returns and fusion allowed for this droid')}
 function toggleSlotLock(source,unit){const p=placements(),indices=materializePlacements(p),index=indices.get(`${source}:${unit}`),row=state.owned[index];if(!row)return;row.lockedSlot=!row.lockedSlot;save();toast(row.lockedSlot?'Droid slot locked for Optimise':'Droid slot unlocked')}
 function moveUnitByKey(sourceKey,targetKey,onDone){const p=placements(),source=p.placed.find(x=>`${x.source}:${x.unit}`===sourceKey),target=p.placed.find(x=>`${x.source}:${x.unit}`===targetKey);if(!source||!target)return;movePlacedDroid(p,source,target.station,target.slot,target);onDone()}
 function moveUnitToSlot(sourceKey,station,slot,onDone){const p=placements(),source=[...p.placed,...p.overflow].find(x=>`${x.source}:${x.unit}`===sourceKey);if(!source)return;movePlacedDroid(p,source,station,slot,p.placed.find(x=>x.station===station&&x.slot===slot));onDone()}
@@ -913,7 +914,7 @@ function notificationRangeText(variant,settings){
 }
 function normaliseFusionPreferences(value){
   return {goal:['balanced','rarity','variant'].includes(value?.goal)?value.goal:'balanced',
-    mythics:['variant','reroll','off'].includes(value?.mythics)?value.mythics:'variant',recipes:value?.recipes!==false,preferScourge:value?.preferScourge!==false,keepRebirthFusions:value?.keepRebirthFusions===true,baseFusionAlerts:value?.baseFusionAlerts!==false};
+    mythics:['variant','reroll','off'].includes(value?.mythics)?value.mythics:'variant',recipes:value?.recipes!==false,preferScourge:value?.preferScourge!==false,keepRebirthFusions:value?.keepRebirthFusions===true,baseFusionAlerts:value?.baseFusionAlerts!==false,coverageOwnedUpgrades:value?.coverageOwnedUpgrades===true};
 }
 function notificationCyclePlan(settings){
   const cycle=Number(state.cycle)||0,keys=Object.keys(state.rebirths).map(Number).filter(Number.isFinite).sort((a,b)=>a-b),index=keys.indexOf(cycle);
@@ -1102,7 +1103,7 @@ function showFusionSettings(){
     <p class="picker-hint">Three identical droids upgrade their variant and keep their identity. Mixed-name Mythics at the same variant also upgrade, but the resulting droid is random. Dormant Kyber Mythics reroll at dormant Kyber. If no suitable batch exists, no fusion is recommended. Use Keep for fusion rules to save spare inputs until then.</p>
     <div class="modal-actions"><button class="btn" id="saveFusionSettings">Save settings</button><button class="btn secondary" id="cancelFusionSettings">Cancel</button></div></section></div>`;
   root.querySelector('#saveFusionSettings').onclick=()=>{
-    state.fusionPreferences=normaliseFusionPreferences({goal:root.querySelector('#fusionGoal').value,mythics:root.querySelector('#fusionMythics').value,recipes:root.querySelector('#fusionRecipes').checked,preferScourge:root.querySelector('#fusionPreferScourge').checked,keepRebirthFusions:root.querySelector('#fusionKeepRebirth').checked,baseFusionAlerts:root.querySelector('#fusionBaseAlerts').checked});save();closePlanningSettings(root);
+    state.fusionPreferences=normaliseFusionPreferences({goal:root.querySelector('#fusionGoal').value,mythics:root.querySelector('#fusionMythics').value,recipes:root.querySelector('#fusionRecipes').checked,preferScourge:root.querySelector('#fusionPreferScourge').checked,keepRebirthFusions:root.querySelector('#fusionKeepRebirth').checked,baseFusionAlerts:root.querySelector('#fusionBaseAlerts').checked,coverageOwnedUpgrades:settings.coverageOwnedUpgrades});save();closePlanningSettings(root);
   };
   root.querySelector('#cancelFusionSettings').onclick=()=>closePlanningSettings(root);
   root.querySelector('.modal').onkeydown=e=>{if(e.key==='Escape')closePlanningSettings(root)};
@@ -1191,6 +1192,7 @@ const firstFreeFusionBuildSlot=()=>{const placed=placements().placed;return stat
 const fusionSlotUnits=()=>placements().placed.filter(x=>x.station==='FUSION').sort((a,b)=>a.slot-b.slot);
 function runFusion(onDone){
   const units=fusionSlotUnits();
+  if(units.some(unit=>unit.noSell))return toast('Turn off No sell for these droids before fusing them');
   if(units.length<3)return toast('Fusion needs three droids in the Fusion slots');
   const free=firstFreeFusionBuildSlot();
   if(free<0)return toast('Every Fusion Build slot is busy');
@@ -1264,7 +1266,7 @@ function rebirthFusionPlan(baseP=null,{enabled=normaliseFusionPreferences(state.
   if(!enabled)return {reservations:new Map(),plans:[]};
   const current=new Map((baseP?.placed||[]).map(unit=>[`${unit.source}:${unit.unit}`,unit])),sold=new Set(soldInsteadOfFusion());
   return planRebirthFusions({enabled:true,units:expandedOwned().map(unit=>current.get(`${unit.source}:${unit.unit}`)||unit),recipes:fusionRecipes(),requirements:futureRequirements(),outcome:fusionOutcome,coveredNames:rebirthNames,
-    eligible:unit=>!state.groupTradeProtection?.[`${unit.source}:${unit.unit}`]&&!sold.has(`${unit.source}:${unit.unit}`)&&!fusionReservedForUpgrade(unit),canFuse:unit=>!unit.lockedSlot&&!isBuilding(unit)&&(settings.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC')});
+    eligible:unit=>!unit.noSell&&!state.groupTradeProtection?.[`${unit.source}:${unit.unit}`]&&!sold.has(`${unit.source}:${unit.unit}`)&&!fusionReservedForUpgrade(unit),canFuse:unit=>fusionInputEligible(unit)&&(settings.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC')});
 }
 function rebirthFusionKeepDetail(plan){
   const uses=[...new Set(plan.uses.map(req=>`R${req.at}`))].join(', ');
@@ -1276,7 +1278,7 @@ function fusionGuidanceContext(){
   const stamp=JSON.stringify([state.owned,state.rebirth,state.cycle,rebirthGoal(),state.novaUpgrades,state.fusionPreferences,state.fusionKeepRules,state.groupTradeProtection,soldInsteadOfFusion()]);
   if(fusionGuidanceCache?.stamp===stamp&&fusionGuidanceCache.droids===state.droids&&fusionGuidanceCache.fusion===state.fusion)return fusionGuidanceCache;
   const base=placements(),blocked=new Set([...Object.keys(state.groupTradeProtection||{}),...soldInsteadOfFusion()]);
-  const units=[...base.placed,...base.overflow].filter(unit=>!blocked.has(`${unit.source}:${unit.unit}`));
+  const units=[...base.placed,...base.overflow].filter(unit=>!unit.noSell&&!blocked.has(`${unit.source}:${unit.unit}`));
   const outcomes=new Map(),outcome=inputs=>{const key=inputs.map(unit=>`${unit.name}|${unit.variant}`).join(';');if(!outcomes.has(key))outcomes.set(key,fusionOutcome(inputs));return outcomes.get(key);};
   return fusionGuidanceCache={stamp,droids:state.droids,fusion:state.fusion,base,units,outcome,guides:new Map(),notices:null};
 }
@@ -1292,7 +1294,7 @@ function baseFusionOpportunities(){
   const rebirthPlan=rebirthFusionPlan(context.base,{enabled:true});
   const notices=rebirthPlan.plans.filter(plan=>plan.ready).map(plan=>({name:plan.name,resultVariant:plan.result.variant,guaranteed:true,inputs:plan.inputs,uses:[...new Set(plan.uses.map(req=>`R${req.at}`))].join(', ')}));
   const requirements=futureRequirements(),reserved=rebirthPlan.reservations;
-  const spares=context.units.filter(unit=>!unit.lockedSlot&&!isBuilding(unit)&&!isIconic(fusionDroid(unit.name))&&!reserved.has(`${unit.source}:${unit.unit}`)&&!requirements.some(req=>rebirthNames(unit.name).includes(req.droidName)));
+  const spares=context.units.filter(unit=>fusionInputEligible(unit)&&!isIconic(fusionDroid(unit.name))&&!reserved.has(`${unit.source}:${unit.unit}`)&&!requirements.some(req=>rebirthNames(unit.name).includes(req.droidName)));
   const available=[...spares];
   for(const step of fusionChainFromSpares(spares,context.base.placed).filter(step=>!step.after?.length)){
     const inputs=[];
@@ -1452,6 +1454,7 @@ function fusionOutcomeText(outcome){
 function fusionStock(){
   const stock=new Map();
   for(const row of state.owned||[]){
+    if(!fusionInputEligible(row))continue;
     const variant=row.variant||'DEFAULT';
     if(!stock.has(row.name))stock.set(row.name,new Map());
     const byVariant=stock.get(row.name);
@@ -1731,6 +1734,7 @@ const droidexGapFor=(name,variant)=>{const d=fusionDroid(name);return Boolean(d)
 // are not just a Rainbow Mythic; they are the third Rainbow that two spare ones
 // were waiting for, and together those are a Beskar.
 function fusionChainFromSpares(spares,placed){
+  spares=(spares||[]).filter(fusionInputEligible);
   const stock=new Map(),mixedOnly=new Map();
   for(const u of spares||[])if(u.mixedScourgeOnly){const key=u.name+'|'+u.variant;mixedOnly.set(key,(mixedOnly.get(key)||0)+1)}
   const add=(name,variant,count=1)=>{if(!stock.has(name))stock.set(name,new Map());const byVariant=stock.get(name);byVariant.set(variant,(byVariant.get(variant)||0)+count)};
@@ -1882,7 +1886,7 @@ function showFusionMineModal(){
 function fusionLabPage(){
   const recipes=fusionRecipes();
   const wanted=fusionWanted();
-  const targetUnits=placements(),available=[...targetUnits.placed,...targetUnits.overflow].filter(row=>!row.lockedSlot&&!row.locked&&!rowIsBuilding(row));
+  const targetUnits=placements(),available=[...targetUnits.placed,...targetUnits.overflow].filter(fusionInputEligible);
   const held=new Map();for(const row of available){if(!held.has(row.name))held.set(row.name,new Map());const variants=held.get(row.name);variants.set(row.variant,(variants.get(row.variant)||0)+1);}
   const availableCount=name=>available.filter(row=>row.name===name).length;
   const rows=recipes.map(recipe=>{
@@ -1938,7 +1942,7 @@ function fusionLabPage(){
     document.querySelectorAll('[data-fusion-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fusionView===view)));
     const params=new URLSearchParams(location.hash.split('?')[1]||'');params.set('view',view);history.replaceState(null,'',location.hash.split('?')[0]+'?'+params);
   };
-  mountFusionRebirth(document.querySelector('#fusionRebirthGuide'),{recipes,cycles:state.rebirths,droids:state.droids,picture,currentCycle:state.cycle,currentRebirth:state.rebirth,plan:(name,variant)=>{
+  mountFusionRebirth(document.querySelector('#fusionRebirthGuide'),{recipes,cycles:state.rebirths,droids:state.droids,picture,currentCycle:state.cycle,currentRebirth:state.rebirth,units:[...targetUnits.placed,...targetUnits.overflow],showOwnedUpgrades:normaliseFusionPreferences(state.fusionPreferences).coverageOwnedUpgrades,onOwnedUpgradesChange:value=>{state.fusionPreferences=normaliseFusionPreferences({...state.fusionPreferences,coverageOwnedUpgrades:value});save();},plan:(name,variant)=>{
     changeView('plan');const input=document.querySelector('[data-target]'),quality=document.querySelector('[data-quality]');
     input.value=name;input.dispatchEvent(new Event('change'));quality.value=variant;quality.dispatchEvent(new Event('change'));input.focus();
   }});
@@ -3624,7 +3628,7 @@ function basePageV2(){
  const render=()=>{const previousMap=document.querySelector('#baseMapPanel'),previousViewport=previousMap?.querySelector('.tm-viewport');
  const scrollSnapshot=previousMap&&!previousMap.hidden?{x:window.scrollX,y:window.scrollY,left:previousViewport?.scrollLeft||0,top:previousViewport?.scrollTop||0}:null;
  const p=placements(),future=futureRequirements(),replacementProtected=replacementSettings().protect?rebirthProtectedKeys(p):new Set(),rebirthPick=p.placed.reduce((map,x)=>{const previous=map.get(x.name);if(!previous||variantRank(x.variant)>variantRank(previous.variant))map.set(x.name,{variant:x.variant,key:`${x.source}:${x.unit}`});return map},new Map()),productive=p.placed.filter(x=>PRODUCTIVE_STATIONS.includes(x.station)),baseIncome=placedBaseIncome(productive),stationIncome=productive.reduce((sum,x)=>{const d=state.droids.find(y=>y.name===x.name),match=!isIconic(d)&&x.station===d.type;return sum+(d?.variants[x.variant]?.income||0)*(match?1.1:1)},0),iconicIncomeTotal=[...new Set(productive.map(x=>x.name))].reduce((sum,name)=>sum+iconicIncome(state.droids.find(d=>d.name===name)),0),income=incomeForPlaced(p.placed);
-  const slot=(type,index)=>{const occupant=p.placed.find(x=>x.station===type&&x.slot===index);if(occupant){const d=state.droids.find(x=>x.name===occupant.name),cycleStatus=droidCycleStatus(d,occupant.variant,rebirthPick.get(d.name)?.key===`${occupant.source}:${occupant.unit}`),match=!isIconic(d)&&type===d.type,production=slotProductionHtml(d,occupant.variant,type,baseIncome,p.placed,index),productive=PRODUCTIVE_STATIONS.includes(type),locked=Boolean(occupant.lockedSlot),building=isBuilding(occupant);return `<div class="base-slot occupied ${match?'matched-slot':''} ${locked?'slot-pinned':''} ${building?'slot-building':''} cycle-${cycleStatus.kind}" draggable="${DRAG_AND_DROP_ENABLED&&!building?'true':'false'}" data-slot-station="${type}" data-slot-index="${index}" data-source="${occupant.source}" data-unit="${occupant.unit}"><a href="#/droid/${slug(d.name)}"><div class="trait-portrait">${picture(d,occupant.variant)}${traitBadgeHtml(occupant)}</div>${tradeBadge(occupant)}<strong class="slot-droid-name variant-${occupant.variant.toLowerCase()}">${d.name}</strong><small class="slot-production">${production}</small>${match?'<em class="match-bonus">+10% match</em>':''}${locked?'<em class="lock-status">Locked for Optimise</em>':''}${building?'<em class="build-status">Still building · Optimise will not move it</em>':''}<em class="cycle-status cycle-${cycleStatus.kind}">${cycleStatus.label}</em>${missionSlotBadge(type,index)}</a>${building?`<button class="slot-complete" data-complete-source="${occupant.source}" data-complete-unit="${occupant.unit}" title="Mark ${d.name} as finished building" aria-label="Mark ${d.name} as finished building">✓ Complete</button>`:''}${isIconic(d)?'':`<button class="slot-variant" data-source="${occupant.source}" data-name="${d.name}" data-variant="${occupant.variant}" data-station="${type}" data-slot="${index}" title="Change ${d.name} quality" aria-label="Change ${d.name} quality">◆</button>`}${productive?`<button class="slot-replacement-target" data-replacement-key="${replacementKey(occupant)}" title="Use ${d.name} as replacement target" aria-label="Use ${d.name} as replacement target">⌖</button>`:''}<button class="slot-no-sell ${occupant.noSell?'active':''}" data-source="${occupant.source}" data-unit="${occupant.unit}" aria-pressed="${Boolean(occupant.noSell)}" title="Prevent Optimise sales and returns; still allow moves, fusion and Scourgedex submissions" aria-label="${occupant.noSell?'Allow sales':"Don't sell"} ${escapeAttr(d.name)}">${occupant.noSell?'Kept':'Keep'}</button><button class="slot-trait" data-edit-trait="${occupant.source}" data-trait-unit="${occupant.unit}" title="${escapeAttr(traitLabel(occupant))}" aria-label="Edit trait for ${escapeAttr(d.name)}">Trait</button><button class="slot-lock ${locked?'active':''}" data-source="${occupant.source}" data-unit="${occupant.unit}" title="${locked?'Unlock this droid slot':'Lock this droid slot for Optimise'}" aria-label="${locked?'Unlock this droid slot':'Lock this droid slot for Optimise'}">${locked?'🔒':'🔓'}</button><button class="slot-swap" data-source="${occupant.source}" data-unit="${occupant.unit}" title="Swap ${d.name}" aria-label="Swap ${d.name}">⇄</button><button class="slot-delete" data-source="${occupant.source}" title="Remove ${d.name}" aria-label="Remove ${d.name}">×</button></div>`}const unlock=slotUnlockRebirth(type,index),eligible=isSlotEligible(type,index),purchased=isSlotPurchased(type,index),locked=!eligible||!purchased;if(eligible&&!purchased)return `<button class="base-slot locked purchasable" data-purchase-station="${type}" data-purchase-slot="${index}"><span class="slot-icon">${stationIcon(type)}</span>${missionSlotBadge(type,index)}<strong class="slot-purchase-title">Purchase slot</strong><small class="slot-price">${slotPriceLabel(type,index)}</small><small>${Number(unlock)>0&&Number(unlock)<50?`Unlocked at Rebirth ${unlock}`:'Available now'}</small></button>`;const label=locked?lockedSlotLabel(type,index):`Add to ${stationName(type)} slot`;return `<button class="base-slot ${locked?'locked':'open'}" ${locked?'disabled':''} ${locked?'':`data-station="${type}"`} data-slot-index="${index}"><span class="slot-icon">${stationIcon(type)}</span>${missionSlotBadge(type,index)}<small>${label}</small>${locked?`<small class="slot-price">${slotPriceLabel(type,index)}</small>`:''}</button>`};
+  const slot=(type,index)=>{const occupant=p.placed.find(x=>x.station===type&&x.slot===index);if(occupant){const d=state.droids.find(x=>x.name===occupant.name),cycleStatus=droidCycleStatus(d,occupant.variant,rebirthPick.get(d.name)?.key===`${occupant.source}:${occupant.unit}`),match=!isIconic(d)&&type===d.type,production=slotProductionHtml(d,occupant.variant,type,baseIncome,p.placed,index),productive=PRODUCTIVE_STATIONS.includes(type),locked=Boolean(occupant.lockedSlot),building=isBuilding(occupant);return `<div class="base-slot occupied ${match?'matched-slot':''} ${locked?'slot-pinned':''} ${building?'slot-building':''} cycle-${cycleStatus.kind}" draggable="${DRAG_AND_DROP_ENABLED&&!building?'true':'false'}" data-slot-station="${type}" data-slot-index="${index}" data-source="${occupant.source}" data-unit="${occupant.unit}"><a href="#/droid/${slug(d.name)}"><div class="trait-portrait">${picture(d,occupant.variant)}${traitBadgeHtml(occupant)}</div>${tradeBadge(occupant)}<strong class="slot-droid-name variant-${occupant.variant.toLowerCase()}">${d.name}</strong><small class="slot-production">${production}</small>${match?'<em class="match-bonus">+10% match</em>':''}${locked?'<em class="lock-status">Locked for Optimise</em>':''}${building?'<em class="build-status">Still building · Optimise will not move it</em>':''}<em class="cycle-status cycle-${cycleStatus.kind}">${cycleStatus.label}</em>${missionSlotBadge(type,index)}</a>${building?`<button class="slot-complete" data-complete-source="${occupant.source}" data-complete-unit="${occupant.unit}" title="Mark ${d.name} as finished building" aria-label="Mark ${d.name} as finished building">✓ Complete</button>`:''}${isIconic(d)?'':`<button class="slot-variant" data-source="${occupant.source}" data-name="${d.name}" data-variant="${occupant.variant}" data-station="${type}" data-slot="${index}" title="Change ${d.name} quality" aria-label="Change ${d.name} quality">◆</button>`}${productive?`<button class="slot-replacement-target" data-replacement-key="${replacementKey(occupant)}" title="Use ${d.name} as replacement target" aria-label="Use ${d.name} as replacement target">⌖</button>`:''}<button class="slot-no-sell ${occupant.noSell?'active':''}" data-source="${occupant.source}" data-unit="${occupant.unit}" aria-pressed="${Boolean(occupant.noSell)}" title="Prevent sales, returns and fusion; still allow moves and Scourgedex submissions" aria-label="${occupant.noSell?'Allow sales':"Don't sell"} ${escapeAttr(d.name)}">${occupant.noSell?'Kept':'Keep'}</button><button class="slot-trait" data-edit-trait="${occupant.source}" data-trait-unit="${occupant.unit}" title="${escapeAttr(traitLabel(occupant))}" aria-label="Edit trait for ${escapeAttr(d.name)}">Trait</button><button class="slot-lock ${locked?'active':''}" data-source="${occupant.source}" data-unit="${occupant.unit}" title="${locked?'Unlock this droid slot':'Lock this droid slot for Optimise'}" aria-label="${locked?'Unlock this droid slot':'Lock this droid slot for Optimise'}">${locked?'🔒':'🔓'}</button><button class="slot-swap" data-source="${occupant.source}" data-unit="${occupant.unit}" title="Swap ${d.name}" aria-label="Swap ${d.name}">⇄</button><button class="slot-delete" data-source="${occupant.source}" title="Remove ${d.name}" aria-label="Remove ${d.name}">×</button></div>`}const unlock=slotUnlockRebirth(type,index),eligible=isSlotEligible(type,index),purchased=isSlotPurchased(type,index),locked=!eligible||!purchased;if(eligible&&!purchased)return `<button class="base-slot locked purchasable" data-purchase-station="${type}" data-purchase-slot="${index}"><span class="slot-icon">${stationIcon(type)}</span>${missionSlotBadge(type,index)}<strong class="slot-purchase-title">Purchase slot</strong><small class="slot-price">${slotPriceLabel(type,index)}</small><small>${Number(unlock)>0&&Number(unlock)<50?`Unlocked at Rebirth ${unlock}`:'Available now'}</small></button>`;const label=locked?lockedSlotLabel(type,index):`Add to ${stationName(type)} slot`;return `<button class="base-slot ${locked?'locked':'open'}" ${locked?'disabled':''} ${locked?'':`data-station="${type}"`} data-slot-index="${index}"><span class="slot-icon">${stationIcon(type)}</span>${missionSlotBadge(type,index)}<small>${label}</small>${locked?`<small class="slot-price">${slotPriceLabel(type,index)}</small>`:''}</button>`};
   const station=type=>{const total=SLOT_RULES[type].initial+SLOT_RULES[type].unlocks.length,active=capacity(type),eligible=Array.from({length:total},(_,i)=>i).filter(i=>isSlotEligible(type,i)).length,toPurchase=eligible-active,future=total-eligible,used=p.placed.filter(x=>x.station===type).length,slots=Array.from({length:total},(_,i)=>`${slotDivider(type,i)}${slot(type,i)}`).join('')+protocolSlotsHtml(type,slot);const fusePreview=type==='FUSION'?fusionPreviewHtml():'';const fuseControl=type==='FUSION'?`<button class="btn secondary station-fuse" id="runFusion" type="button" ${used<3?'disabled':''} title="${used<3?'Fill all three Fusion slots first':'Fuse these three droids'}">Fuse</button>`:'';
     return `<section class="station station-${type.toLowerCase().replaceAll('_','-')}"><header><span>${stationIcon(type)}<strong>${stationName(type)}</strong>${fuseControl}</span><small>${used}/${active} slots${toPurchase?` · ${toPurchase} to purchase`:''}${future?` · ${future} locked`:''}</small></header><div class="slot-grid">${slots}</div>${fusePreview}</section>`};
   // One card per droid-and-quality. state.owned keeps a separate row per
@@ -4167,7 +4171,7 @@ function optimiseFusionExcluded(baseP){
   // Replacing the required copy by the same droid at a higher variant is safe.
   // Only exact upgrade rules permit this; the scorer forbids all mixed uses.
   const excluded=new Set([...Object.keys(state.groupTradeProtection||{}),...soldInsteadOfFusion(),...rebirthFusionPlan(baseP).reservations.keys(),...[...fusionRebirthProtectedKeys()].filter(key=>!upgradeKeys.has(key))]);
-  for(const unit of baseP?.placed||[])if(unit.variant==='SCOURGE'&&!keepForFusion(unit)||unit.lockedSlot||isBuilding(unit))excluded.add(`${unit.source}:${unit.unit}`);
+  for(const unit of [...(baseP?.placed||[]),...(baseP?.overflow||[])])if(unit.variant==='SCOURGE'&&!keepForFusion(unit)||!fusionInputEligible(unit))excluded.add(`${unit.source}:${unit.unit}`);
   return excluded;
 }
 function optimiseFusionReserves(projected,baseP=null){
@@ -4176,7 +4180,7 @@ function optimiseFusionReserves(projected,baseP=null){
 function optimiseFusionChain(projected,baseP){
   const excluded=optimiseFusionExcluded(baseP);
   const pool=[...new Map([...(projected?.sell||[]),...optimiseFusionReserves(projected,baseP)].map(unit=>[`${unit.source}:${unit.unit}`,unit])).values()];
-  const spares=pool.filter(x=>!excluded.has(`${x.source}:${x.unit}`));
+  const spares=pool.filter(x=>fusionInputEligible(x)&&!excluded.has(`${x.source}:${x.unit}`));
   const rebirthBatches=optimiseRebirthFusionBatches(projected,baseP);
   const rebirthKeys=new Set(rebirthBatches.flatMap(batch=>batch.inputKeys));
   // A kept droid on the table must be moved by the ordinary layout plan first. A
@@ -4210,7 +4214,7 @@ function optimiseRebirthFusionBatches(projected,baseP){
   const key=unit=>`${unit.source}:${unit.unit}`,placed=new Map([...(projected?.placed||[]),...(projected?.overflow||[]),...(projected?.fusing||[])].map(unit=>[key(unit),unit]));
   return rebirthFusionPlan(baseP).plans.filter(plan=>plan.safe&&plan.inputs.every(unit=>{
     const target=placed.get(key(unit));
-    return target&&!unit.lockedSlot&&!isBuilding(unit)&&(preferences.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC');
+    return target&&fusionInputEligible(unit)&&(preferences.mythics!=='off'||droidRarity(unit.name)!=='MYTHIC');
   })).map(plan=>{
     const spend=[];
     for(const unit of plan.inputs){const part=spend.find(part=>part.name===unit.name&&part.variant===unit.variant);if(part)part.count++;else spend.push({name:unit.name,variant:unit.variant,count:1});}
@@ -4481,7 +4485,7 @@ function renderBackgroundOptimise(){
   optimiseBackgroundRender=false;optimisePage();refreshScourgeReminder();
 }
 const optimiseBackground=createOptimiseBackground({
-  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-11-29-fusion-outlook',import.meta.url),{type:'module'}),
+  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-11-29-owned-fusions',import.meta.url),{type:'module'}),
   onStatus:status=>{optimiseBackgroundStatus=status;setTimeout(renderBackgroundOptimise,0)},
   onProgress:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp){if(message.progress)optimiseBackgroundJob.progress=message.progress;if(message.issues)optimiseBackgroundJob.issues=message.issues;renderBackgroundOptimise();}},
   onPrepared:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp)Object.assign(optimiseBackgroundJob,message.prepared);},

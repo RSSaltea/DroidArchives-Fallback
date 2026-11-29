@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const source=require('./app-rule-source.cjs')();
+const source=require('./app-rule-source.cjs')()+'\n'+fs.readFileSync(path.join(__dirname,'../fusion-inputs.js'),'utf8').replace(/^export /gm,'');
 function fn(name){const start=source.indexOf(`function ${name}(`),tail=source.slice(start),end=tail.slice(1).search(/\n(?:function |const |let |async function |\/\/)/);assert(start>=0,name);return tail.slice(0,end+1);}
 const key=unit=>`${unit.source}:${unit.unit}`;
 const input=(name,source,station='LOUNGE',keep=false)=>({name,variant:'DIAMOND',source,unit:0,station,slot:station==='FUSION'?0:source,built:true,...(keep?{keepReason:'fusion'}:{})});
@@ -16,6 +16,7 @@ function setup(units,batches){
   variantLabel:variant=>variant,slotLabel:place=>`${place.station} ${place.slot+1}`,
   rarityLabel:rarity=>rarity,unitName:unit=>unit.name,fmt:String
  });
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../fusion-inputs.js'),'utf8').replace(/^export /gm,''),context);
  vm.runInContext(source.split(/\r?\n/).find(line=>line.startsWith('const protocolFusionSpares=')),context);
  for(const name of ['normaliseFusionPreferences','rebirthFusionPlan','optimiseRebirthFusionBatches','optimiseFusionExcluded','optimiseFusionReserves','optimiseFusionChain','withFusionSteps'])vm.runInContext(fn(name),context);
  const base={placed:units,overflow:[]},projected={placed:units.filter(unit=>unit.keepReason),sell:units.filter(unit=>!unit.keepReason),overflow:[]};
