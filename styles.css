@@ -1362,3 +1362,6 @@ a.trading-nav-link:not(.active):not([aria-current="page"])::after{content:"";pos
 .companion-trait-toggle{display:flex;justify-content:flex-end;margin:12px 0}.companion-trait-comparison[hidden]{display:none}
 
 .companion-trait-comparison .companion-trait-results tbody tr:is(:hover,.is-best)>th,.companion-trait-comparison .companion-trait-results tbody tr:is(:hover,.is-best)>td{background:color-mix(in srgb,var(--accent,#45d483) 6%,transparent)}
+
+.rebirth-cap-prompt{padding:24px;margin:0 0 24px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.rebirth-cap-prompt h2{margin:0 0 12px}.rebirth-cap-prompt p{margin:0 0 16px}.rebirth-cap-actions{display:flex;flex-wrap:wrap;gap:12px}@media(max-width:600px){.rebirth-cap-prompt{padding:16px}}
