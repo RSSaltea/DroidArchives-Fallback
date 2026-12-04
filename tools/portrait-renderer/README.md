@@ -68,3 +68,16 @@ node tools/portrait-renderer/pack-snow.cjs
 ```
 
 The packer crops transparent margins and creates small WebP sprites in `assets/snow-droids`. The seasonal animation uses these sprites, not WebGL. All eight snow droids, including R7 and BB, use the same rendered material.
+
+## Fusion portraits (December 2026)
+
+Set `material: "fusion"` on manifest rows for named fusion droids. Their Kyber
+surfaces use a bounded normal/crystal response: the older high-order calibration
+extrapolated to almost black on large faces in this family. Scourge uses broad
+normal shading and the same eye mask. Other droid families and ordinary fusion
+variants keep their existing material response. This is a visual reconstruction,
+not an exact reproduction of the animated game shader.
+
+Current inputs: `research/uefn/december04/fusion-portrait-manifest.json`.
+Use `--variants KYBER,KYBER_GREEN,KYBER_BLUE,KYBER_PURPLE,KYBER_YELLOW,SCOURGE`
+and `--out assets/droids/fusion-2026-12` to reproduce the 168 portraits.

@@ -31,7 +31,7 @@ try{
   const texture=classicPatterns[v]?materials+classicPatterns[v]+'.png':pattern;
   usedTextures.add(texture);if(classicPatterns[v])usedTextures.add(materials+'TA_Variants_5.png');
   const files=[...row.files.slice(0,3).map(f=>'/'+f.replace(/^\//,'')),'/'+texture.replace(/^\//,''),'/'+(classicPatterns[v]?materials+'TA_Variants_5.png':pattern).replace(/^\//,'')];
-  const png=await page.evaluate(args=>window.renderPortrait(args),{files,variant:variants[v]});const bytes=Buffer.from(png.split(',')[1],'base64');if(bytes.readUInt32BE(16)!==512||bytes.readUInt32BE(20)!==512||bytes[25]!==6)throw Error('Invalid RGBA portrait');
+  const png=await page.evaluate(args=>window.renderPortrait(args),{files,variant:variants[v],fusionPortrait:row.material==='fusion'});const bytes=Buffer.from(png.split(',')[1],'base64');if(bytes.readUInt32BE(16)!==512||bytes.readUInt32BE(20)!==512||bytes[25]!==6)throw Error('Invalid RGBA portrait');
   const name=row.name.replace(/[^A-Za-z0-9-]/g,'_')+'_'+v+'.png';fs.writeFileSync(path.join(output,name),bytes);records.push({name:row.name,variant:v,file:name,sha256:hash(bytes)});
  }process.stdout.write('.');}
  if(errors.length)throw Error(errors.join('\n'));

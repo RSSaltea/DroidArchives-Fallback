@@ -17,7 +17,7 @@ for(let i=0;i<3;i++)for(let j=0;j<3;j++)terms.push(`(${crystal.coefficients[ci++
 const classicVariants=['GOLD','DIAMOND','RAINBOW','BESKAR','GALACTIC','STELLAR'];
 const classicCode=classicVariants.map((v,i)=>`if(variant==${i+1})return ${classic.powers.map((p,j)=>`vec3(${classic.models[v][j].map(x=>x.toFixed(9)).join(',')})*(${product('n',p)})`).join('+')};`).join('\n');
 const fragment=`precision highp float;
-varying vec2 uv;uniform sampler2D baseTex,maskTex,normalTex,patternTex,starsTex;uniform int variant;
+varying vec2 uv;uniform sampler2D baseTex,maskTex,normalTex,patternTex,starsTex;uniform int variant;uniform bool fusionPortrait;
 vec3 classicResponse(vec3 n){${classicCode}return vec3(0.);}
 float toonResponse(vec3 n){return ${toonCode};}
 float crystalResponse(vec3 n,vec3 t){return ${terms.join("+")};}
@@ -56,6 +56,7 @@ void main(){
   c=mix(c,vec3(.32,.43,.51),mask.b*.75);
  }else if(variant==11){
   float band=smoothstep(-.15,.15,toonResponse(n));
+  if(fusionPortrait)band=smoothstep(-.35,.55,dot(normalize(n),normalize(vec3(-.35,.65,-.7))));
   c=mix(vec3(.050,.018,.073)*(.35+.65*(1.-q.y)),vec3(.269,.173,.320),band);
   float edge=clamp(base.a-texture2D(baseTex,q-vec2(1.5/512.)).a,0.,1.);
   c=mix(c,vec3(.76,.25,.85),edge);
@@ -65,6 +66,13 @@ void main(){
  }else{
   vec3 detail=texture2D(patternTex,fract(q*1.2+.3)).rgb*2.-1.;
   float radiance=clamp(${crystal.toneGain.toFixed(6)}*.65*pow(max(exp(crystalResponse(n,detail))-.04,.001)/.65,${crystal.toneGamma.toFixed(6)}),.02,3.84);
+  if(fusionPortrait){
+   // The old high-order fit extrapolates to black across the broad, differently
+   // oriented fusion normals. Use a bounded material response for this family.
+   float light=.35+.65*abs(dot(normalize(n),normalize(vec3(-.35,.6,-.72))));
+   float facet=.5+.5*dot(normalize(detail),normalize(vec3(-.55,.35,.72)));
+   radiance=clamp((.24+.68*facet)*light+.12*pow(facet,8.),.12,1.15);
+  }
   // Reference-calibrated display colours; these are not claimed to be Unreal linear values.
   c=variant==13?vec3(1.,.707977,0.)*radiance:variant==8?vec3(.134,1.,0.)*radiance:variant==9?vec3(0.,.636,1.)*radiance*1.736:vec3(.519,.075,1.)*radiance*2.027;
   if(variant==7)c=vec3(.34+.45*clamp(radiance,0.,1.));
@@ -75,7 +83,8 @@ function shader(type,text){const s=gl.createShader(type);gl.shaderSource(s,text)
 const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
 const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 const cache=new Map();async function texture(file){if(cache.has(file))return cache.get(file);const im=new Image();im.src=file;await im.decode();const previous=gl.getParameter(gl.TEXTURE_BINDING_2D),t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.bindTexture(gl.TEXTURE_2D,previous);cache.set(file,t);return t;}
-window.renderPortrait=async({files,variant})=>{
+window.renderPortrait=async({files,variant,fusionPortrait=false})=>{
  for(const [i,key] of ['baseTex','maskTex','normalTex','patternTex','starsTex'].entries()){const t=await texture(files[i]);gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(gl.getUniformLocation(program,key),i);}
+ gl.uniform1i(gl.getUniformLocation(program,'fusionPortrait'),fusionPortrait?1:0);
  gl.uniform1i(gl.getUniformLocation(program,'variant'),variant);gl.drawArrays(gl.TRIANGLES,0,6);return canvas.toDataURL('image/png');
 };window.ready=true;
