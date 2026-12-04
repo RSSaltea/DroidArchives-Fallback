@@ -20,7 +20,7 @@ import {importTradeReceipts} from './trade-rules.js?v=2026-11-08-shared';
 import {installViewState} from './view-state.js?v=2026-11-08-clear-filters';
 import {mountFusionTarget} from './fusion-target.js?v=2026-12-04-update';
 import {mountFusionRebirth} from './fusion-rebirth.js?v=2026-12-04-update';
-import {planRebirthFusions} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
+import {planRebirthFusions,rebirthCandidateRank} from './rebirth-fusion-plan.js?v=2026-12-04-colour-protection';
 import {rebirthFusionGuidance} from './fusion-opportunities.js?v=2026-11-29-owned-fusions';
 import {fusionHintHtml,fusionRoutesHtml,fusionNoticeHtml} from './fusion-opportunities-ui.js?v=2026-11-29-fusion-outlook';
 import {tradingPage,clearTradingSession} from './trading-page.js?v=2026-11-08-shared';
@@ -774,7 +774,7 @@ function tradeReservedCopies(){
  for(const unit of [...p.placed,...p.overflow])for(const name of rebirthNames(unit.name))if(required.has(name)&&!rowIsBuilding(unit)){
   const previous=best.get(name);
   const working=u=>Boolean(u.station&&!['LOUNGE','FUSION','FUSION_BUILD','BUILD'].includes(u.station));
-  if(!previous||variantRank(unit.variant)>variantRank(previous.variant)||(variantRank(unit.variant)===variantRank(previous.variant)&&working(unit)&&!working(previous)))best.set(name,unit);
+  if(!previous||rebirthProtectionRank(unit.name,unit.variant)>rebirthProtectionRank(unit.name,previous.variant)||(rebirthProtectionRank(unit.name,unit.variant)===rebirthProtectionRank(unit.name,previous.variant)&&working(unit)&&!working(previous)))best.set(name,unit);
  }
  return new Set([...best.values()].map(u=>`${u.source}:${u.unit}`));
 }
@@ -2613,9 +2613,12 @@ const replacementSettings=()=>({
   view:localStorage.getItem('droid-archive-replacement-view')||'compact',
   target:localStorage.getItem('droid-archive-replacement-target')||''
 });
+function rebirthProtectionRank(name,variant){
+  return rebirthCandidateRank(variant,futureRequirements({respectGoal:false}).filter(req=>rebirthNames(name).includes(req.droidName)));
+}
 function rebirthProtectedKeys(p){
   const required=new Set((state.rebirths[state.cycle]||[]).filter(r=>r.to>state.rebirth&&r.to<=rebirthGoal()).flatMap(r=>(r.requiredDroids||[]).map(x=>x.droidName))),best=new Map();
-  for(const unit of [...p.placed,...p.overflow])for(const name of rebirthNames(unit.name))if(required.has(name)&&!rowIsBuilding(unit)){const previous=best.get(name);if(!previous||variantRank(unit.variant)>variantRank(previous.variant))best.set(name,unit)}
+  for(const unit of [...p.placed,...p.overflow])for(const name of rebirthNames(unit.name))if(required.has(name)&&!rowIsBuilding(unit)){const previous=best.get(name);if(!previous||rebirthProtectionRank(unit.name,unit.variant)>rebirthProtectionRank(unit.name,previous.variant))best.set(name,unit)}
   return new Set([...best.values()].map(replacementKey));
 }
 function productiveReplacementTargets(p,protect=true){
@@ -3813,7 +3816,7 @@ function optimisedPlacementsPass(baseP,plan,consumed=new Set(),{tanks=false}={})
   // better or equal copy already working in a slot covers the rebirth, so the
   // one in storage is a duplicate: free to fuse, or to sell.
   const bestFuture=new Map();
-  for(const unit of [...units].sort((a,b)=>Number(assigned.has(`${b.source}:${b.unit}`))-Number(assigned.has(`${a.source}:${a.unit}`)))){const previous=bestFuture.get(unit.name);if(!previous||variantRank(unit.variant)>variantRank(previous.variant))bestFuture.set(unit.name,{variant:unit.variant,key:`${unit.source}:${unit.unit}`})}
+  for(const unit of [...units].sort((a,b)=>Number(assigned.has(`${b.source}:${b.unit}`))-Number(assigned.has(`${a.source}:${a.unit}`)))){const previous=bestFuture.get(unit.name);if(!previous||rebirthProtectionRank(unit.name,unit.variant)>rebirthProtectionRank(unit.name,previous.variant))bestFuture.set(unit.name,{variant:unit.variant,key:`${unit.source}:${unit.unit}`})}
   const candidates=[],droidexKeepers=new Map(),droidexKeptKeys=new Map(),keptByHand=new Map(),spared=sparedFromSelling(),keepBuildOpen=Boolean(state.optimiseFreeBuild),strictKeepBuild=keepBuildOpen&&optimiseFreeBuildMode()!=='unused-income';
   // A droid in the Upgrade Chip slot is producing, so it is claimed here, before
   // the unused-for-rebirth sell pass below. Picking afterwards meant the best
@@ -4192,7 +4195,7 @@ function fusionRebirthProtectedKeys(){
   for(const unit of expandedOwned().sort((a,b)=>stored(a)-stored(b))){
     if(!needed.has(unit.name))continue;
     const previous=best.get(unit.name);
-    if(!previous||variantRank(unit.variant)>variantRank(previous.variant))best.set(unit.name,unit);
+    if(!previous||rebirthProtectionRank(unit.name,unit.variant)>rebirthProtectionRank(unit.name,previous.variant))best.set(unit.name,unit);
   }
   // Below the required quality still means needed: keep the upgrade candidate.
   return new Set([...best.values()].map(x=>`${x.source}:${x.unit}`));

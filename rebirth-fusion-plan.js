@@ -1,12 +1,19 @@
-import {variantRank,rebirthVariantReady} from './droid-rules.js?v=2026-12-04-iconics';
+import {variantRank,rebirthVariantReady,isActiveKyber,ACTIVE_KYBER} from './droid-rules.js?v=2026-12-04-iconics';
 
 const copyKey=unit=>`${unit.source}:${unit.unit}`;
 const stored=unit=>['LOUNGE','FUSION','BUILD','FUSION_BUILD'].includes(unit.station||unit.preferred);
 
+// A Scourge cannot be upgraded or rerolled onto the coloured Kyber path.
+export function rebirthCandidateRank(variant,requirements=[]){
+  const coloured=requirements.some(req=>isActiveKyber(req.variant));
+  if(coloured&&variant==='SCOURGE')return -1;
+  return variantRank(variant)+(isActiveKyber(variant)?ACTIVE_KYBER.indexOf(variant)/10:0);
+}
+
 export function fusionPreservesRequirements(inputs,result,requirements,coveredNames){
   if(!result?.name)return false;
   const covers=new Set(coveredNames(result.name));
-  return inputs.every(unit=>requirements.filter(req=>coveredNames(unit.name).includes(req.droidName)).every(req=>covers.has(req.droidName)&&variantRank(result.variant)>=variantRank(unit.variant)&&(!rebirthVariantReady(unit.variant,req.variant)||rebirthVariantReady(result.variant,req.variant))));
+  return inputs.every(unit=>requirements.filter(req=>coveredNames(unit.name).includes(req.droidName)).every(req=>covers.has(req.droidName)&&!(isActiveKyber(req.variant)&&unit.variant!=='SCOURGE'&&result.variant==='SCOURGE')&&variantRank(result.variant)>=variantRank(unit.variant)&&(!rebirthVariantReady(unit.variant,req.variant)||rebirthVariantReady(result.variant,req.variant))));
 }
 
 // Reserve exact copies for a named recipe, not every spare with a matching name.
