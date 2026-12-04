@@ -2,6 +2,23 @@
   "version": 1,
   "notes": [
     {
+      "id": "2026-12-04-winter-rebirths",
+      "date": "2026-12-04",
+      "title": "Winter update, rebirths 41-50 and fixes",
+      "summary": "Added the new update stuff and fixed a few things with rebirth planning.",
+      "changes": [
+        "Added rebirths 41-50 to all six paths, including requirements, rewards and Super Rebirth bonuses.",
+        "If your goal was set to the old maximum, you'll get a one-time prompt to change it to 50. You can keep it where it is.",
+        "Added the Trait and Kyber Auto Rerollers to Nova Shop and the Auto Reroller Bundle to Cantina. Marking the bundle owned unlocks both Nova items.",
+        "Added the B2EMO event rewards, Winter calendar and holiday cosmetics to Events.",
+        "Added B2EMO and B1 Mercenary with their perks and traits. B2EMO becomes usable when the event starts; B1 Mercenary on Calendar Day 20.",
+        "Fusion Lab now totals up the ingredients you need across your selected fusions, including repeated copies.",
+        "Updated random fusion results to include fusion droids where the rarity and class rules allow it. Named recipes still guarantee the result.",
+        "Tidied the rebirth cards. Fusion droids now have small ingredient icons and quantities above their name instead of the big fusion buttons.",
+        "Fixed rebirth protection picking Scourge over a copy you still need to upgrade for a Kyber colour requirement. Scourge counts for any active Kyber, but not a specific colour. Higher Kyber colours count for lower ones."
+      ]
+    },
+    {
       "id": "2026-11-22-fusion-lab",
       "date": "2026-11-22",
       "title": "New fusion droids and Fusion Lab improvements",
