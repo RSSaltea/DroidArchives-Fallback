@@ -1365,3 +1365,14 @@ a.trading-nav-link:not(.active):not([aria-current="page"])::after{content:"";pos
 
 .rebirth-cap-prompt{padding:24px;margin:0 0 24px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 .rebirth-cap-prompt h2{margin:0 0 12px}.rebirth-cap-prompt p{margin:0 0 16px}.rebirth-cap-actions{display:flex;flex-wrap:wrap;gap:12px}@media(max-width:600px){.rebirth-cap-prompt{padding:16px}}
+
+/* Compact named recipes above rebirth droid names. */
+.needed-card.has-recipe{grid-template-rows:auto 1fr auto}
+.needed-card.has-recipe .needed-card-link>div{grid-row:2/4}
+.needed-card .needed-recipe-strip{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:0 40px 10px 0;padding:4px 0;background:transparent;border:0;color:inherit;cursor:pointer;text-align:center;min-width:0}
+.needed-recipe-strip>span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.needed-card .needed-recipe-strip img{width:28px;height:28px;object-fit:contain}
+.needed-card .needed-recipe-strip small{margin:0;font-size:10px;white-space:normal;overflow:visible;line-height:1.3}
+.needed-recipe-strip>i{font-style:normal;color:var(--muted,#9aa6b9)}
+.needed-recipe-strip:hover small{color:var(--accent,#39e889)}
+.needed-recipe-strip:focus-visible{outline:2px solid var(--accent,#39e889);outline-offset:3px}

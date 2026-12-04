@@ -2936,6 +2936,13 @@ function refreshGroupRequirementCards(){
   try{node.innerHTML=groupRequirementHtml(JSON.parse(node.dataset.groupRequirement))}catch{}
  });
 }
+function rebirthRecipeStrip(req){
+  const recipe=fusionRecipes().find(row=>row.name===req.droidName);
+  if(!recipe)return '';
+  const counts=new Map();
+  for(const name of recipe.inputs)counts.set(name,(counts.get(name)||0)+1);
+  return `<button type="button" class="needed-recipe-strip" data-fusion-help="${escapeAttr(JSON.stringify(req))}" aria-label="Fusion recipe for ${escapeAttr(req.droidName)}">${[...counts].map(([name,count])=>`<span>${picture(fusionDroid(name),'DEFAULT')}<small>${count} &times; ${escapeAttr(name)}</small></span>`).join('<i aria-hidden="true">+</i>')}</button>`;
+}
 function neededCardHtml(req,{located,units,rebirth,className=''}={}){
   const d=state.droids.find(x=>x.name===req.droidName);if(!d)return'';
   const at=Number(rebirth??req.at)||0,status=requirementStatus(req,located);
@@ -2949,13 +2956,14 @@ function neededCardHtml(req,{located,units,rebirth,className=''}={}){
   // A rebirth already behind you is history: there is nothing to add for it and
   // nothing it can free, so it keeps the plain card it always had.
   const done=at<=state.rebirth;
+  const recipeStrip=rebirthRecipeStrip(req);
   // Owned copies get the quality button that the Base slots already use; a droid
   // you do not have yet gets the one-press add instead. The labels stay short
   // because they sit over the corner of a card whose droid name has to stay read.
   const action=done?'':unit&&!isIconic(d)
     ?`<button class="needed-action needed-variant" data-needed-variant-source="${unit.source}" data-needed-variant-name="${escapeAttr(unit.name)}" data-needed-variant-current="${unit.variant}" data-needed-variant-station="${escapeAttr(unit.station||'')}" data-needed-variant-slot="${Number(unit.slot)}" title="Change the quality of your ${d.name}" aria-label="Change the quality of your ${d.name}">&#9670;</button>`
     :`<button class="needed-action needed-add" data-needed-add="${escapeAttr(d.name)}" data-needed-add-variant="${req.variant}" title="Add ${d.name} at ${variantLabel(req.variant)} to your Base" aria-label="Add ${d.name} at ${variantLabel(req.variant)} to your Base">+<span>Add</span></button>`;
-  return `<article class="${['needed-card',className,stateClass,sellable?'sell-after':''].filter(Boolean).join(' ')}" data-needed-name="${d.name.toLowerCase()}" data-needed-rarity="${d.rarity}" data-needed-variant="${req.variant}"><a class="needed-card-link" href="#/droid/${slug(d.name)}"><div>${picture(d,req.variant)}</div><span><strong>${d.name}</strong><small>${requirementVariantText(req.variant)}${laterPeak?`<span class="needed-peak"> &rarr; ${requirementVariantText(laterPeak)} later</span>`:''}</small>${requirementWhere(status)}${laterUpgrade}</span><b>${requirementNote(status)}</b></a>${action}${sellable?`<span class="needed-sell" title="Nothing after Rebirth ${at} needs ${d.name}, so it can be sold once this rebirth is done" aria-label="Sellable after Rebirth ${at}">$</span>`:''}${!done?rebirthFusionHelp(req):''}<span class="needed-group-info" data-group-requirement="${escapeAttr(JSON.stringify(req))}">${groupRequirementHtml(req)}</span></article>`;
+  return `<article class="${['needed-card',recipeStrip?'has-recipe':'',className,stateClass,sellable?'sell-after':''].filter(Boolean).join(' ')}" data-needed-name="${d.name.toLowerCase()}" data-needed-rarity="${d.rarity}" data-needed-variant="${req.variant}">${recipeStrip}<a class="needed-card-link" href="#/droid/${slug(d.name)}"><div>${picture(d,req.variant)}</div><span><strong>${d.name}</strong><small>${requirementVariantText(req.variant)}${laterPeak?`<span class="needed-peak"> &rarr; ${requirementVariantText(laterPeak)} later</span>`:''}</small>${requirementWhere(status)}${laterUpgrade}</span><b>${requirementNote(status)}</b></a>${action}${sellable?`<span class="needed-sell" title="Nothing after Rebirth ${at} needs ${d.name}, so it can be sold once this rebirth is done" aria-label="Sellable after Rebirth ${at}">$</span>`:''}<span class="needed-group-info" data-group-requirement="${escapeAttr(JSON.stringify(req))}">${groupRequirementHtml(req)}</span></article>`;
 }
 // Wires the two buttons on a needed card. Called after any render that draws them.
 function attachNeededCardHandlers(rerender){
