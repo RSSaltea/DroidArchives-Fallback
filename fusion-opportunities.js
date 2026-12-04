@@ -1,7 +1,7 @@
 import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
-import {fusionTargetPlan} from './fusion-target.js?v=2026-11-29-owned-fusions';
+import {fusionTargetPlan} from './fusion-target.js?v=2026-12-04-update';
 import {fusionPreservesRequirements} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
-import {rebirthVariantReady} from './droid-rules.js?v=2026-11-27-protocol';
+import {rebirthVariantReady} from './droid-rules.js?v=2026-12-04-iconics';
 
 // Rebirth cards, Base notices and the detail dialog share actual-copy routes.
 // A chance to roll the target never becomes a guaranteed named recipe.

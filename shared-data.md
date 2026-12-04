@@ -49,3 +49,9 @@ Read this before adding game data or repeating a droid description. Prefer a sha
 This consolidation covers shared droid rules and rendering plus common formatting across the existing features. It does not replace every page's layout or rewrite the whole application. Catalogue loading, fusion resolution and some profile-specific orchestration remain in app.js; extend their existing interfaces rather than creating a parallel implementation.
 
 - Hive Mind credit bonus applies before matching-station, player and Protocol multipliers. Iconics receive the ordinary Protocol boost but no Hive Mind bonus. Keep Base totals, individual droid estimates and optimiser scoring consistent with `workingIncome` in `economy.js`.
+
+- `event-artwork.js` owns event banner composition. The `winter` artwork style uses the full title texture and galaxy layers; Life Day retains its own title crop. Event schedules and asset paths belong in `data/events/`, never in page-specific countdowns.
+
+- `fusion-shopping.js` aggregates exact recipe ingredient quantities across selected result droids; one finished result can be reused across rebirths. Availability excludes protected/unfinished inputs; variant planning remains in the shared fusion target resolver.
+- Coloured Kyber rebirth requirements use `rebirthVariantReady`: higher active colours satisfy lower colours. Scourge can cover generic Kyber requirements, but never an explicit Kyber colour. Keep readiness checks over all owned copies rather than only the highest variant rank.
+- Event reward tables and cosmetic images belong in each `data/events/` entry (`rewardGroups`, `rewardImages`); `event-page.js` renders them. Cantina `novaUnlocks` grants missing Nova upgrades through the existing pack synchronization.

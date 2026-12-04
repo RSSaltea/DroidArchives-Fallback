@@ -58,4 +58,16 @@ a[data-event-ready-link]::before{content:'';display:inline-block;width:7px;heigh
 .event-art>.event-artwork-layered{width:220px}
 .event-featured-title>.event-artwork-layered{flex:0 0 160px;width:160px}
 .event-card .event-details-link{padding-top:12px}
+.event-artwork-winter{isolation:isolate}
+.event-artwork-winter>img{position:relative;z-index:1}
+.event-artwork-winter>.event-artwork-winter-title{position:absolute;z-index:2;left:9%;top:65%;width:82%;height:20.5%;filter:drop-shadow(0 0 2px #00d9ff66)}
+.event-artwork-galaxy{position:absolute;inset:4% 11% 20%;border-radius:50%;background:radial-gradient(circle,#00b6ed33 45%,#31e6ff66 65%,transparent 73%);box-shadow:0 0 18px #3ae8ff66;animation:event-winter-glow 5s ease-in-out infinite;pointer-events:none}
+.event-artwork-galaxy::after{content:"";position:absolute;inset:-3%;border-radius:50%;background:url('assets/events/b2emo-winter/stars.png') center/cover;mix-blend-mode:screen;opacity:.35;animation:event-winter-stars 80s linear infinite}
+@keyframes event-winter-glow{50%{opacity:.65}}
+@keyframes event-winter-stars{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.event-artwork-galaxy,.event-artwork-galaxy::after{animation:none}}
 @media(max-width:600px){.event-featured-title>.event-artwork-layered{width:100px;flex-basis:100px}.event-art>.event-artwork-layered{width:190px}}
+
+.event-reward-group{margin-top:24px;min-width:0}.event-reward-group h3{margin:0 0 12px}.event-reward-scroll{overflow-x:auto}.event-reward-group table{width:100%;border-collapse:collapse}.event-reward-group th,.event-reward-group td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+
+.event-reward-icon{width:36px;height:36px;object-fit:contain;vertical-align:middle;margin-right:10px}

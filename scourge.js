@@ -1,5 +1,5 @@
-import {PRODUCTIVE_STATIONS as productive} from './droid-rules.js?v=2026-11-27-protocol';
-import { traitAmount } from './traits.js?v=2026-11-02-scourgedex-crit';
+import {PRODUCTIVE_STATIONS as productive} from './droid-rules.js?v=2026-12-04-iconics';
+import { traitAmount } from './traits.js?v=2026-12-04-iconics';
 export const SCOURGE_EVENT_START='2026-10-31T14:00:00Z';
 export const SCOURGE_EVENT_END='2026-11-01T21:00:00Z';
 export const primeAvailable=(now=Date.now())=>Number(now)>=Date.parse(SCOURGE_EVENT_START);

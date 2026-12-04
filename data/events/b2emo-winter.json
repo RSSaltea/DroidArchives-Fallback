@@ -1,0 +1,60 @@
+{
+  "id": "b2emo-winter-2026",
+  "name": "B2EMO Winter Event",
+  "category": "Winter event",
+  "description": "Repair generators, collect presents and work towards B2EMO and its winter rewards.",
+  "startsAt": "2026-12-04T21:00:00Z",
+  "endsAt": "2026-12-06T21:00:00Z",
+  "durationHours": 48,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/b2emo-winter/banner.png",
+  "titleImage": "assets/events/b2emo-winter/title.png",
+  "artworkStyle": "winter",
+  "details": [
+    "Install components for 8 points or repair with your pickaxe for 1 point per hit.",
+    "B2EMO has a 2x Scrap Credits companion perk. Its exclusive Rainbow Salvage Burst trait gives 5 Upgrade Chips for a full scrap repair.",
+    "Event Pass: 2x progress, including progress earned before purchase, and +0.5x event boosts.",
+    "B2EMO returns on 12 December at 21:00 UTC until 13 December at 21:00 UTC."
+  ],
+  "rewardGroups": [
+    {
+      "title": "B2EMO rewards",
+      "columns": [
+        "Stage",
+        "Points for stage",
+        "Reward"
+      ],
+      "rows": [
+        [
+          "1",
+          "600",
+          "B2EMO / B2-GFT costume"
+        ],
+        [
+          "2",
+          "900",
+          "Gold Gift"
+        ],
+        [
+          "3",
+          "1,200",
+          "B2EMO Base Paint"
+        ],
+        [
+          "4",
+          "900",
+          "Gold Gift"
+        ],
+        [
+          "Repeatable",
+          "300",
+          "3 Nova Crystals"
+        ]
+      ]
+    }
+  ],
+  "rewardImages": {
+    "B2EMO / B2-GFT costume": "assets/events/winter-2026/BT_GFT.png"
+  }
+}

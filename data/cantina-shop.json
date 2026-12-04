@@ -317,6 +317,25 @@
         "echo-strike-amount": 5,
         "echo-strike-cap": 1
       }
+    },
+    {
+      "id": "auto-reroller-bundle",
+      "name": "Auto Reroller Bundle",
+      "category": "packs",
+      "vbucksCost": 2000,
+      "description": "Unlocks both Auto Reroller Nova upgrades and Reroller Base Paint.",
+      "novaUnlocks": [
+        "trait-auto-reroller",
+        "kyber-auto-reroller"
+      ],
+      "details": [
+        "Kyber Auto Reroller",
+        "Trait Auto Reroller",
+        "Reroller Base Paint",
+        "The game refunds 5,000 Nova for each perk already owned.",
+        "Mark owned to fill in missing Nova upgrades; existing purchases are preserved."
+      ],
+      "icon": "assets/cantina-shop/DT_IIT_RerollerBundle_Icon.png"
     }
   ]
 }

@@ -718,5 +718,185 @@
         "variant": "KYBER"
       }
     ]
+  },
+  {
+    "to": 41,
+    "creditsCost": 25000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "MO-TRO",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "BB",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "B1 HEAVY",
+        "variant": "KYBER"
+      }
+    ]
+  },
+  {
+    "to": 42,
+    "creditsCost": 42000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "AX-L",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "HAUL-R",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "TDA",
+        "variant": "KYBER"
+      }
+    ]
+  },
+  {
+    "to": 43,
+    "creditsCost": 70000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "RIV-3T",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "SEN-TRI",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "OPTI-POD",
+        "variant": "KYBER_BLUE"
+      }
+    ]
+  },
+  {
+    "to": 44,
+    "creditsCost": 115000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "OPT-AR",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "RIC-1200",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "UTIL-TEC",
+        "variant": "KYBER_BLUE"
+      }
+    ]
+  },
+  {
+    "to": 45,
+    "creditsCost": 190000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "SKM-MR",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "R6",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "KX",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 46,
+    "creditsCost": 310000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "TOR-Q",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "RIC",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "ORB-WALKER",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 47,
+    "creditsCost": 500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "HV-EE",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "LNG-SHOT",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "LOADLIFTER",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 48,
+    "creditsCost": 800000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "ARM-CORE",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "LEP",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "LO",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 49,
+    "creditsCost": 1300000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "QIK-BIT",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "GUNRUNNER",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "B2 HEAVY",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 50,
+    "creditsCost": 2100000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "FUS-3",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "LOM",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "OPTI-STRIKE",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
   }
 ]

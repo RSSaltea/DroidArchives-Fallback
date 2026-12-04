@@ -1,4 +1,4 @@
-import {variantRank,rebirthVariantReady} from './droid-rules.js?v=2026-11-27-protocol';
+import {variantRank,rebirthVariantReady} from './droid-rules.js?v=2026-12-04-iconics';
 
 const copyKey=unit=>`${unit.source}:${unit.unit}`;
 const stored=unit=>['LOUNGE','FUSION','BUILD','FUSION_BUILD'].includes(unit.station||unit.preferred);

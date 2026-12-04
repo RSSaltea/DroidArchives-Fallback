@@ -489,67 +489,144 @@
     "to": 28,
     "creditsCost": 45000000000000,
     "requiredDroids": [
-      { "droidName": "MO-TRAK", "variant": "RAINBOW" },
-      { "droidName": "DRFT-R", "variant": "BESKAR" },
-      { "droidName": "PROTO-ROLLER", "variant": "GALACTIC" }
+      {
+        "droidName": "MO-TRAK",
+        "variant": "RAINBOW"
+      },
+      {
+        "droidName": "DRFT-R",
+        "variant": "BESKAR"
+      },
+      {
+        "droidName": "PROTO-ROLLER",
+        "variant": "GALACTIC"
+      }
     ]
   },
   {
     "to": 29,
     "creditsCost": 68000000000000,
     "requiredDroids": [
-      { "droidName": "IG", "variant": "BESKAR" },
-      { "droidName": "MONO-WALKER", "variant": "GALACTIC" },
-      { "droidName": "MECHA-DROID", "variant": "GALACTIC" }
+      {
+        "droidName": "IG",
+        "variant": "BESKAR"
+      },
+      {
+        "droidName": "MONO-WALKER",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "MECHA-DROID",
+        "variant": "GALACTIC"
+      }
     ]
   },
   {
     "to": 30,
     "creditsCost": 100000000000000,
     "requiredDroids": [
-      { "droidName": "B2-RP", "variant": "GALACTIC" },
-      { "droidName": "CYCLENS", "variant": "BESKAR" },
-      { "droidName": "LOADLIFTER", "variant": "GALACTIC" }
+      {
+        "droidName": "B2-RP",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "CYCLENS",
+        "variant": "BESKAR"
+      },
+      {
+        "droidName": "LOADLIFTER",
+        "variant": "GALACTIC"
+      }
     ]
   },
   {
-    "to": 31, "creditsCost": 150000000000000,
+    "to": 31,
+    "creditsCost": 150000000000000,
     "requiredDroids": [
-      { "droidName": "SEN-TRI", "variant": "STELLAR" },
-      { "droidName": "PROTO-ROLLER", "variant": "BESKAR" },
-      { "droidName": "KX", "variant": "BESKAR" }
+      {
+        "droidName": "SEN-TRI",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "PROTO-ROLLER",
+        "variant": "BESKAR"
+      },
+      {
+        "droidName": "KX",
+        "variant": "BESKAR"
+      }
     ]
   },
   {
-    "to": 32, "creditsCost": 230000000000000,
+    "to": 32,
+    "creditsCost": 230000000000000,
     "requiredDroids": [
-      { "droidName": "ORB-WALKER", "variant": "GALACTIC" },
-      { "droidName": "OPTI-POD", "variant": "GALACTIC" },
-      { "droidName": "RIC", "variant": "BESKAR" }
+      {
+        "droidName": "ORB-WALKER",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "OPTI-POD",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "RIC",
+        "variant": "BESKAR"
+      }
     ]
   },
   {
-    "to": 33, "creditsCost": 345000000000000,
+    "to": 33,
+    "creditsCost": 345000000000000,
     "requiredDroids": [
-      { "droidName": "B1 HEAVY", "variant": "STELLAR" },
-      { "droidName": "CYCLO-GRAV", "variant": "GALACTIC" },
-      { "droidName": "DRFT-R", "variant": "GALACTIC" }
+      {
+        "droidName": "B1 HEAVY",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "CYCLO-GRAV",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "DRFT-R",
+        "variant": "GALACTIC"
+      }
     ]
   },
   {
-    "to": 34, "creditsCost": 520000000000000,
+    "to": 34,
+    "creditsCost": 520000000000000,
     "requiredDroids": [
-      { "droidName": "GROUNDMECH", "variant": "STELLAR" },
-      { "droidName": "BB", "variant": "STELLAR" },
-      { "droidName": "CYCLENS", "variant": "GALACTIC" }
+      {
+        "droidName": "GROUNDMECH",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "BB",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "CYCLENS",
+        "variant": "GALACTIC"
+      }
     ]
   },
   {
-    "to": 35, "creditsCost": 778000000000000,
+    "to": 35,
+    "creditsCost": 778000000000000,
     "requiredDroids": [
-      { "droidName": "BB9", "variant": "STELLAR" },
-      { "droidName": "IG", "variant": "STELLAR" },
-      { "droidName": "SNOW MOUSE", "variant": "STELLAR" }
+      {
+        "droidName": "BB9",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "IG",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "SNOW MOUSE",
+        "variant": "STELLAR"
+      }
     ]
   },
   {
@@ -570,7 +647,7 @@
       }
     ]
   },
-{
+  {
     "to": 37,
     "creditsCost": 2500000000000000,
     "requiredDroids": [
@@ -588,7 +665,7 @@
       }
     ]
   },
-{
+  {
     "to": 38,
     "creditsCost": 4500000000000000,
     "requiredDroids": [
@@ -606,7 +683,7 @@
       }
     ]
   },
-{
+  {
     "to": 39,
     "creditsCost": 8000000000000000,
     "requiredDroids": [
@@ -624,7 +701,7 @@
       }
     ]
   },
-{
+  {
     "to": 40,
     "creditsCost": 15000000000000000,
     "requiredDroids": [
@@ -639,6 +716,186 @@
       {
         "droidName": "CYCLENS",
         "variant": "KYBER"
+      }
+    ]
+  },
+  {
+    "to": 41,
+    "creditsCost": 25000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "SEN-TRI",
+        "variant": "GALACTIC"
+      },
+      {
+        "droidName": "SKM-MR",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "TDA",
+        "variant": "KYBER"
+      }
+    ]
+  },
+  {
+    "to": 42,
+    "creditsCost": 42000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "HV-EE",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "PLNK",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "LNG-SHOT",
+        "variant": "KYBER"
+      }
+    ]
+  },
+  {
+    "to": 43,
+    "creditsCost": 70000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "ARM-CORE",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "GUNRUNNER",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "ECG",
+        "variant": "KYBER_BLUE"
+      }
+    ]
+  },
+  {
+    "to": 44,
+    "creditsCost": 115000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "FUS-3",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "EGL",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "LEP",
+        "variant": "KYBER_BLUE"
+      }
+    ]
+  },
+  {
+    "to": 45,
+    "creditsCost": 190000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "SRV-O",
+        "variant": "STELLAR"
+      },
+      {
+        "droidName": "B2 HEAVY",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "HAUL-R",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 46,
+    "creditsCost": 310000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "RO-TOR",
+        "variant": "KYBER"
+      },
+      {
+        "droidName": "PZ",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "MPH",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 47,
+    "creditsCost": 500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "BI-BIT",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "TRI-TEK",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "STRIKE-ORB",
+        "variant": "KYBER_PURPLE"
+      }
+    ]
+  },
+  {
+    "to": 48,
+    "creditsCost": 800000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "STRD-3",
+        "variant": "KYBER_BLUE"
+      },
+      {
+        "droidName": "UTIL-TEC",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "SEN-TRI",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 49,
+    "creditsCost": 1300000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "OPT-AR",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "B2 SUPER",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "TRAK-R",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 50,
+    "creditsCost": 2100000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "N-UL",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "RIC-1200",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "JO9-4MN",
+        "variant": "KYBER_YELLOW"
       }
     ]
   }

@@ -2,7 +2,10 @@ import {primeAvailable} from './scourge.js?v=2026-11-08-shared';
 // Announcement previews are separate from the playable catalogue. Unknown
 // values must never become zero-income droids in Base or Optimise.
 export const COMING_SOON_DROIDS=[];
-export const isComingSoonDroid=name=>(name==='SCOURGE PRIME'&&!primeAvailable())||COMING_SOON_DROIDS.some(d=>d.name===name);
+export const DROID_RELEASES=Object.freeze({'B2EMO':'2026-12-04T21:00:00Z','B1 MERCENARY':'2026-12-23T21:00:00Z'});
+export const droidReleaseTime=name=>Date.parse(DROID_RELEASES[name]||'2026-10-31T14:00:00Z');
+export const droidUnlockLabel=name=>name==='B1 MERCENARY'?'Unlocks Calendar Day 20 (23 December, 21:00 UTC)':name==='B2EMO'?'Unlocks 4 December at 21:00 UTC':'Unlocks 31 October at 14:00 UTC';
+export const isComingSoonDroid=(name,now=Date.now())=>Boolean(DROID_RELEASES[name]&&now<droidReleaseTime(name))||(name==='SCOURGE PRIME'&&!primeAvailable())||COMING_SOON_DROIDS.some(d=>d.name===name);
 
 export function comingSoonCard(d,variantText,variant='DEFAULT'){
   return `<a class="droid-card coming-soon-droid" href="#/droid/${d.name.toLowerCase()}" data-coming-soon="${d.name}"><div class="droid-image"><span class="upcoming-portrait">Portrait coming soon</span></div><div class="card-body"><span class="badge">Coming soon</span><h3>${d.name}</h3><div class="card-meta"><span>${d.rarity||'Rarity coming soon'}</span><span>${variantText(variant)}</span></div></div></a>`;

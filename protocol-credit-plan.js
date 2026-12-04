@@ -1,4 +1,4 @@
-import {isIconic,rawProtocolBonus,placedProtocolBonus} from './droid-rules.js?v=2026-11-27-protocol';
+import {isIconic,rawProtocolBonus,placedProtocolBonus} from './droid-rules.js?v=2026-12-04-iconics';
 
 // At most three open regional slots. Within each kind, a weaker raw bonus
 // cannot improve this credit-only comparison. Check the top N of each kind

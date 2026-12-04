@@ -1,5 +1,5 @@
 import {escapeHtml as escape} from './ui-text.js?v=2026-11-08-shared';
-import {TRAITS,normaliseTrait} from './traits.js?v=2026-11-02-scourgedex-crit';
+import {TRAITS,normaliseTrait} from './traits.js?v=2026-12-04-iconics';
 import {traitBonusText,traitIcon} from './trait-picker.js?v=2026-11-08-shared';
 export function recordedTrait(unit){
   if(unit?.blueprint)return null;

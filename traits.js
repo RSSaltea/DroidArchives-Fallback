@@ -1,4 +1,4 @@
-import { TRAIT_DATA } from './data/traits.js?v=2026-11-02-scourgedex-crit';
+import { TRAIT_DATA } from './data/traits.js?v=2026-12-04-iconics';
 export const TRAITS=TRAIT_DATA.traits;
 const shortEffects=['more working credits','stronger pickaxe hits','more maximum health','faster depot builds','more critical hits','stronger critical hits','more chips collected','more scrap credits','stronger fusion hits','faster missions','more offline credits','credits while equipped','stronger companion boost','chips from depot builds','keep fusion input; lose trait','heal after defeating enemies','protect carried blueprints','D-O perk while working','guarantees first multi-crit','extra crates for other mission droids','C-3PO perk while working','BB-8 perk while working','DJ perk while working','blueprint from flawless builds','3x CB-23 mission chips/Nova','Golden Splash every 2 min of hitting'];
 export const traitOptionLabel=trait=>`${trait.name} — ${shortEffects[trait.id]||trait.effect}`;
@@ -26,7 +26,7 @@ export const traitSum=(placed,id)=>placed.reduce((sum,u)=>sum+traitAmount(u,id),
 export function traitLabel(unit){const value=normaliseTrait(unit?.trait);return value?`${TRAITS.find(t=>t.id===value.id).name} · ${value.tier}`:'No trait recorded';}
 export function companionPerkActive(unit,name){
   if(unit.name!==name)return false;
-  return unit.station==='COMPANION'||Boolean(traitAmount(unit,{'D-O':17,'C-3PO':20,'BB-8':21,'DJ R-3X':22}[name]));
+  return unit.station==='COMPANION'||Boolean(traitAmount(unit,{'D-O':17,'C-3PO':20,'BB-8':21,'DJ R-3X':22,'B1 MERCENARY':29}[name]));
 }
 export const overclockFactor=unit=>1+traitAmount(unit,12,'COMPANION');
 export function companionGoalValue(droid,unit,goal,attribute){
@@ -43,3 +43,5 @@ export function rememberIconicTraits(saved,owned,droids){
   for(const row of owned){const d=droids.find(d=>d.name===row.name);if(d?.rarity!=='ICONIC')continue;const value=normaliseTrait(row.trait,d);if(value)next[row.name]=value;}
   return next;
 }
+
+export const scrapCreditMultiplier=placed=>(1+traitSum(placed,7))*(placed.some(u=>companionPerkActive(u,'B2EMO'))?2:1);

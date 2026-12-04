@@ -1,0 +1,120 @@
+{
+  "id": "winter-calendar-2026",
+  "name": "Winter Advent Calendar",
+  "category": "Winter event",
+  "description": "Claim 20 daily gifts at the Winter Station. Throw a present onto the ground to open it.",
+  "startsAt": "2026-12-04T21:00:00Z",
+  "endsAt": "2027-01-03T21:00:00Z",
+  "homepage": true,
+  "image": "assets/events/b2emo-winter/banner.png",
+  "titleImage": "assets/events/b2emo-winter/title.png",
+  "artworkStyle": "winter",
+  "details": [
+    "Day 20 awards B1 Mercenary, an Iconic Battle droid with 2x Cantina Rewards. Leave a companion slot free to claim it.",
+    "The Bonus Pass costs 800 V-Bucks. The next gift costs 150 V-Bucks; unlocking the remaining gifts costs 150 V-Bucks per day.",
+    "Gold Gifts improve the chance of an unowned exclusive after a miss; the fourth eligible attempt guarantees an exclusive."
+  ],
+  "rewardGroups": [
+    {
+      "title": "Calendar costumes",
+      "columns": [
+        "Day",
+        "Reward",
+        "Track"
+      ],
+      "rows": [
+        [
+          "1",
+          "BB-SN0",
+          "Bonus Pass"
+        ],
+        [
+          "5",
+          "DJ-TR3",
+          "Bonus Pass"
+        ],
+        [
+          "7",
+          "D-P3MNT",
+          "Free"
+        ],
+        [
+          "9",
+          "C-K4ROL",
+          "Bonus Pass"
+        ],
+        [
+          "12",
+          "WG-PRSNT",
+          "Free"
+        ],
+        [
+          "14",
+          "C1-3LF",
+          "Bonus Pass"
+        ],
+        [
+          "15",
+          "Winter / Icy Winter Base Paint",
+          "Free / Bonus Pass"
+        ],
+        [
+          "18",
+          "R2-SNT4",
+          "Bonus Pass"
+        ],
+        [
+          "20",
+          "B1 Mercenary",
+          "Free"
+        ]
+      ]
+    },
+    {
+      "title": "More winter cosmetics",
+      "columns": [
+        "Reward",
+        "How to get it"
+      ],
+      "rows": [
+        [
+          "IG-NTCR4K",
+          "Present exclusive"
+        ],
+        [
+          "MISTER H26",
+          "Present exclusive"
+        ],
+        [
+          "CB-D33R",
+          "Present exclusive"
+        ],
+        [
+          "Holiday Gift Base Paint",
+          "Present exclusive"
+        ],
+        [
+          "B2-GFT",
+          "B2EMO event"
+        ],
+        [
+          "B2EMO Base Paint",
+          "B2EMO event"
+        ]
+      ]
+    }
+  ],
+  "rewardImages": {
+    "BB-SN0": "assets/events/winter-2026/BB_SN0.png",
+    "DJ-TR3": "assets/events/winter-2026/DJ_TR3.png",
+    "D-P3MNT": "assets/events/winter-2026/D_P3MNT.png",
+    "C-K4ROL": "assets/events/winter-2026/CK4R0L.png",
+    "WG-PRSNT": "assets/events/winter-2026/WG_PRSNT.png",
+    "C1-3LF": "assets/events/winter-2026/C1_3LF.png",
+    "R2-SNT4": "assets/events/winter-2026/R2_SNTA4.png",
+    "IG-NTCR4K": "assets/events/winter-2026/IG_NTCR4K.png",
+    "MISTER H26": "assets/events/winter-2026/Mister_H26.png",
+    "CB-D33R": "assets/events/winter-2026/CB_D33R.png",
+    "B2-GFT": "assets/events/winter-2026/BT_GFT.png"
+  }
+}

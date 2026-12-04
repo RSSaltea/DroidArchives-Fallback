@@ -1558,17 +1558,17 @@
         {
           "level": 1,
           "cost": 10,
-          "reward": "Unlock Gold Crates \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Gold 100%"
+          "reward": "Unlock Gold Crates Ãƒâ€šÃ‚Â· Gold 100%"
         },
         {
           "level": 2,
           "cost": 25,
-          "reward": "Unlock Diamond Crates \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Gold 66.67% \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Diamond 33.33%"
+          "reward": "Unlock Diamond Crates Ãƒâ€šÃ‚Â· Gold 66.67% Ãƒâ€šÃ‚Â· Diamond 33.33%"
         },
         {
           "level": 3,
           "cost": 50,
-          "reward": "Unlock Rainbow Crates \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Gold 60% \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Diamond 30% \u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Rainbow 10%"
+          "reward": "Unlock Rainbow Crates Ãƒâ€šÃ‚Â· Gold 60% Ãƒâ€šÃ‚Â· Diamond 30% Ãƒâ€šÃ‚Â· Rainbow 10%"
         }
       ]
     },
@@ -3249,6 +3249,36 @@
           "reward": "Charge after 3 Echo Strikes; strike active Droid Depots"
         }
       ]
+    },
+    {
+      "id": "trait-auto-reroller",
+      "sourceId": "FRT",
+      "name": "Trait Auto Reroller",
+      "category": "workshop",
+      "icon": "assets/nova-shop/T_Icon_TraitFastRoll.png",
+      "description": "Choose a trait and minimum tier. Rolls stop when you get that trait at that tier or higher, an Iconic trait, or run out of currency.",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 5000,
+          "reward": "Choose a trait and minimum tier. Rolls stop when you get that trait at that tier or higher, an Iconic trait, or run out of currency."
+        }
+      ]
+    },
+    {
+      "id": "kyber-auto-reroller",
+      "sourceId": "FRK",
+      "name": "Kyber Auto Reroller",
+      "category": "workshop",
+      "icon": "assets/nova-shop/T_Icon_KyberFastRoll.png",
+      "description": "Choose a Kyber colour. Rolls stop when you get that colour or run out of the Kyber or Nova Crystals used to roll.",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 5000,
+          "reward": "Choose a Kyber colour. Rolls stop when you get that colour or run out of the Kyber or Nova Crystals used to roll."
+        }
+      ]
     }
   ],
   "rebirthRewards": [
@@ -3462,9 +3492,85 @@
       "regularNovaCrystals": 300,
       "creditMultPercent": 1058,
       "xpMultPercent": 5290
+    },
+    {
+      "rebirth": 41,
+      "novaCrystals": 562,
+      "regularNovaCrystals": 350,
+      "creditMultPercent": 1124,
+      "xpMultPercent": 5620
+    },
+    {
+      "rebirth": 42,
+      "novaCrystals": 596,
+      "regularNovaCrystals": 350,
+      "creditMultPercent": 1192,
+      "xpMultPercent": 5960,
+      "critAmountPercent": 20
+    },
+    {
+      "rebirth": 43,
+      "novaCrystals": 631,
+      "regularNovaCrystals": 350,
+      "creditMultPercent": 1262,
+      "xpMultPercent": 6310
+    },
+    {
+      "rebirth": 44,
+      "novaCrystals": 667,
+      "regularNovaCrystals": 350,
+      "creditMultPercent": 1334,
+      "xpMultPercent": 6670,
+      "critAmountPercent": 20
+    },
+    {
+      "rebirth": 45,
+      "novaCrystals": 704,
+      "regularNovaCrystals": 400,
+      "creditMultPercent": 1408,
+      "xpMultPercent": 7040
+    },
+    {
+      "rebirth": 46,
+      "novaCrystals": 742,
+      "regularNovaCrystals": 400,
+      "creditMultPercent": 1484,
+      "xpMultPercent": 7420,
+      "critAmountPercent": 25
+    },
+    {
+      "rebirth": 47,
+      "novaCrystals": 781,
+      "regularNovaCrystals": 400,
+      "creditMultPercent": 1562,
+      "xpMultPercent": 7810
+    },
+    {
+      "rebirth": 48,
+      "novaCrystals": 821,
+      "regularNovaCrystals": 400,
+      "creditMultPercent": 1642,
+      "xpMultPercent": 8210,
+      "critAmountPercent": 25
+    },
+    {
+      "rebirth": 49,
+      "novaCrystals": 862,
+      "regularNovaCrystals": 450,
+      "creditMultPercent": 1724,
+      "xpMultPercent": 8620
+    },
+    {
+      "rebirth": 50,
+      "novaCrystals": 904,
+      "regularNovaCrystals": 500,
+      "creditMultPercent": 1808,
+      "xpMultPercent": 9040,
+      "critAmountPercent": 30,
+      "basePaint": "Elite Droidsmith"
     }
   ],
-  "rebirthRewardsNote": "Rebirth is the completed rank. regularNovaCrystals is paid on reaching that rank; novaCrystals is the separate Super Rebirth payout at that rank. Regular rewards and ranks 31-35 updated from player-provided reward table and in-game screenshots, 14 September 2026. Credit and XP percentages for ranks 31-35 supplied by a player, 16 September 2026. Ranks 36\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u201c40 added from v1.32.0 configuration; SRB bonuses use the verified 2% credits and 10% XP per Nova Crystal formulas.",
+  "rebirthRewardsNote": "Rebirth is the completed rank. regularNovaCrystals is paid on reaching that rank; novaCrystals is the separate Super Rebirth payout at that rank. Regular rewards and ranks 31-35 updated from player-provided reward table and in-game screenshots, 14 September 2026. Credit and XP percentages for ranks 31-35 supplied by a player, 16 September 2026. Ranks 36ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“40 added from v1.32.0 configuration; SRB bonuses use the verified 2% credits and 10% XP per Nova Crystal formulas.",
   "pricesReviewedAt": "2026-09-26",
   "categoriesReviewedAt": "2026-11-07"
 }

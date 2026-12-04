@@ -493,6 +493,40 @@ export const TRAIT_DATA = {
       "stat": "ScourgeHiveMind",
       "multiplier": false,
       "effect": "Adds five effective droids to Hive Mind while working, including Protocol slots. Does not add physical droids or a flat 5% bonus."
+    },
+    {
+      "id": 27,
+      "name": "Salvage Burst",
+      "active_in": "Companion",
+      "values": {
+        "Rainbow": 1
+      },
+      "value_format": "Hidden",
+      "description": "Full scrap repairs award 5 Upgrade Chips while equipped as a companion.",
+      "exclusive_droids": [
+        "B2EMO"
+      ],
+      "exclude_iconics": false,
+      "stat": "B2EMOScrapChipBurst",
+      "multiplier": false,
+      "effect": "Full scrap repairs award 5 Upgrade Chips while equipped as a companion."
+    },
+    {
+      "id": 29,
+      "name": "On Retainer",
+      "active_in": "Worker",
+      "values": {
+        "Rainbow": 1
+      },
+      "value_format": "Hidden",
+      "description": "Activates B1 Mercenary's 2x Cantina Rewards companion perk while working.",
+      "exclusive_droids": [
+        "B1 MERCENARY"
+      ],
+      "exclude_iconics": false,
+      "stat": null,
+      "multiplier": false,
+      "effect": "Activates B1 Mercenary's 2x Cantina Rewards companion perk while working."
     }
   ]
 };

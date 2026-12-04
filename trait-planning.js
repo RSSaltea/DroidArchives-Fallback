@@ -1,4 +1,4 @@
-import { TRAITS, traitEligible } from './traits.js?v=2026-11-02-scourgedex-crit';
+import { TRAITS, traitEligible } from './traits.js?v=2026-12-04-iconics';
 const tiers=['Default','Gold','Diamond','Rainbow'];
 export function traitRollPool(droid,current=null){
   const groups=tiers.map(tier=>TRAITS.filter(t=>traitEligible(t,droid)&&Object.hasOwn(t.values,tier)&&!(t.id===current?.id&&tier===current?.tier)).map(t=>({id:t.id,tier}))).filter(g=>g.length);
@@ -33,6 +33,8 @@ export function rerollEstimate(droid,current,target,attempts=10){
   return {nextChance:nextPool.filter(hit).reduce((s,t)=>s+t.probability,0),expectedRolls,expectedNova,chance};
 }
 export const ICONIC_TRAIT_ADVICE=[
+ ['B2EMO',27,'Upgrade Chips from scrap','Salvage Burst awards 5 Upgrade Chips per full scrap repair while equipped. Compare Scrap Specialist if your priority is the highest credit payout.'],
+ ['B1 MERCENARY',29,'Cantina rewards while working','On Retainer keeps the 2x Cantina Rewards perk active from a working slot, freeing a companion seat.'],
   ['SCOURGE PRIME',26,'Hive Mind income','Hive Mind Master adds five effective Hive Mind members while working or in a Protocol slot. A credit Protocol slot also links eligible regional droids.'],
   ['CB-23',24,'Mission rewards','Hyperdrive triples the chip and Nova amounts in its mission reward pool. Use an Astromech mission slot.'],
   ['R2-D2',19,'Mission crates','Recommended for your mission team: station R2-D2 in a mission slot to give other one-crate missions a 50% chance of two crates. R2-D2 keeps its usual two crates; the highest active chance applies without stacking.'],

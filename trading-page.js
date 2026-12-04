@@ -1,10 +1,10 @@
-import {DROID_TYPES,TRADE_VARIANTS as variants,RARITY_LADDER} from './droid-rules.js?v=2026-11-27-protocol';
+import {DROID_TYPES,TRADE_VARIANTS as variants,RARITY_LADDER} from './droid-rules.js?v=2026-12-04-iconics';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 import {tradeValue,tradeMoney} from './trade-values.js?v=2026-11-08-shared';
 import {mountTradeComparison} from './trade-comparison.js?v=2026-11-08-shared';
 import {tradeVariantLabel,tradeVariantMatches,receivedTradeRows} from './trade-rules.js?v=2026-11-08-shared';
 import {mountTradeDroidPicker} from './trade-droid-picker.js?v=2026-11-08-shared';
-import {TRAITS,traitEligible} from './traits.js?v=2026-11-02-scourgedex-crit';
+import {TRAITS,traitEligible} from './traits.js?v=2026-12-04-iconics';
 const classes=[...DROID_TYPES].sort();
 const tags=['Free','Trait Wanted','Same Class',...classes.map(t=>t+'_SWAP')];
 const items=v=>Array.isArray(v)?v:v?[v]:[];

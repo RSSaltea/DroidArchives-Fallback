@@ -1,4 +1,4 @@
-import {RARITY_LADDER as ladder,OWNED_VARIANTS as variants,baseVariant,variantRank,isActiveKyber,variantLabel,kyberActivationCost} from './droid-rules.js?v=2026-11-27-protocol';
+import {RARITY_LADDER as ladder,OWNED_VARIANTS as variants,baseVariant,variantRank,isActiveKyber,variantLabel,kyberActivationCost} from './droid-rules.js?v=2026-12-04-iconics';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
 const label=variantLabel;
@@ -15,7 +15,7 @@ export function fusionTargetPlan({target,variant,droids,recipes,units=[],bluepri
  const byName=new Map(droids.map(d=>[d.name,d])),recipe=recipes.find(r=>r.name===target.name),fusionNames=new Set(recipes.map(r=>r.name));
  const eligible=u=>byName.has(u.name)&&byName.get(u.name).rarity!=='ICONIC'&&fusionInputEligible(u);
  const stock=units.filter(eligible),count=(name,v)=>stock.filter(u=>u.name===name&&u.variant===v).length;
- const reaches=o=>o&&acceptVariant(o.variant)&&(o.name?o.name===target.name:!recipe&&o.kind==='rarity'&&o.rarity===target.rarity&&(!o.requiredClass||o.requiredClass===target.type));
+ const reaches=o=>o&&acceptVariant(o.variant)&&(o.name?o.name===target.name:o.kind==='rarity'&&o.rarity===target.rarity&&(!o.requiredClass||o.requiredClass===target.type));
  const result={iconic:target.rarity==='ICONIC',recipe,owned:units.filter(u=>u.name===target.name&&u.variant===variant&&!(['BUILD','FUSION_BUILD'].includes(u.station||u.preferred)&&!u.built)).length,ready:[],upgrades:[],farm:null,parts:[],scrapVariant:variants[Math.min(5,Math.max(0,scrapLevel))-1]||null};
  if(result.iconic)return result;
  result.upgrades=units.filter(u=>u.name===target.name&&!(['BUILD','FUSION_BUILD'].includes(u.station||u.preferred)&&!u.built)).map(unit=>({unit,path:fusionUpgradePath(target,unit.variant,variant,upgradeCost)})).filter(r=>r.path).sort((a,b)=>a.path.chips-b.path.chips).slice(0,3);
@@ -23,6 +23,7 @@ export function fusionTargetPlan({target,variant,droids,recipes,units=[],bluepri
  // Check real, complete, unlocked copies. Every triple is evaluated by the game's existing resolver,
  // including named-recipe collisions and Scourge/Kyber rules. Group by rarity for random rolls.
  const groups=new Map(),seen=new Set();for(const u of stock){const r=byName.get(u.name).rarity;if(recipe?!recipe.inputs.includes(u.name):![target.rarity,ladder[ladder.indexOf(target.rarity)-1]].includes(r))continue;const key=recipe?'recipe':r;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(u);}
+ if(recipe)for(const u of stock){const r=byName.get(u.name).rarity;if(![target.rarity,ladder[ladder.indexOf(target.rarity)-1]].includes(r))continue;const key='random:'+r;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(u);}
  for(const group of groups.values())for(let a=0;a<group.length;a++)for(let b=a+1;b<group.length;b++)for(let c=b+1;c<group.length;c++){
   const inputs=[group[a],group[b],group[c]].sort((x,y)=>Number(y.variant===variant)-Number(x.variant===variant)),o=outcome(inputs);const upgrade=o?.name===target.name&&!acceptVariant(o.variant)?fusionUpgradePath(target,o.variant,variant,upgradeCost):null;if(!reaches(o)&&!upgrade)continue;
   const key=inputs.map(u=>u.name+'|'+u.variant).sort().join(';');if(seen.has(key))continue;seen.add(key);

@@ -1,8 +1,8 @@
 import {escapeHtml as escape} from './ui-text.js?v=2026-11-08-shared';
-import {traitDroidLink} from './droid-traits.js?v=2026-11-08-shared';
+import {traitDroidLink} from './droid-traits.js?v=2026-12-04-iconics';
 import {mountMissionTools} from './mission-tools-ui.js?v=2026-11-08-shared';
 import { mountTraitTools } from './trait-tools-ui.js?v=2026-11-02-scourgedex-crit';
-import { TRAIT_DATA } from './data/traits.js?v=2026-11-02-scourgedex-crit';
+import { TRAIT_DATA } from './data/traits.js?v=2026-12-04-iconics';
 const tiers=['Default','Gold','Diamond','Rainbow'];
 const roleLabel=role=>role==='Worker'?'Working (including Protocol bays)':role==='Astromech'?'Astromech mission':role;
 export function traitValue(trait,value){

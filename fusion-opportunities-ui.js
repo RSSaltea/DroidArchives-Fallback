@@ -1,5 +1,5 @@
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
-import {variantLabel} from './droid-rules.js?v=2026-11-27-protocol';
+import {variantLabel} from './droid-rules.js?v=2026-12-04-iconics';
 
 export function fusionRouteSummary(route){
  if(!route.guaranteed)return `Fusion chance for ${route.name} (not guaranteed)`;

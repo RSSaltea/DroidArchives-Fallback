@@ -1,4 +1,4 @@
-import {eventArtwork} from './event-artwork.js?v=2026-11-16-life-day-title';
+import {eventArtwork} from './event-artwork.js?v=2026-11-29-winter';
 import {escapeHtml as escape} from './ui-text.js?v=2026-11-08-shared';
 import { scourgePanel, scourgeBossGuide } from './scourge.js?v=2026-11-08-shared';
 import {eventWindow,scheduledEventStatus,eventSections,eventCountdown} from './event-schedule.js?v=2026-11-03-event-archive';
@@ -16,7 +16,8 @@ function notificationStatus(){
 const eventDates=event=>{const {start,end}=eventWindow(event),options={day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'};return `${new Date(start).toLocaleString(undefined,options)} to ${new Date(end).toLocaleString(undefined,options)}`;};
 function eventDetails(event){
   const guide=event.id==='scourge-boss'?scourgeBossGuide():event.id.startsWith('wg-22')?gonkArmyPanel():'';
-  return `<p>${escape(event.description||'')}</p>${event.details?.length?`<ul class="event-detail-list">${event.details.map(detail=>`<li>${escape(detail)}</li>`).join('')}</ul>`:''}${guide}`;
+  const rewards=(event.rewardGroups||[]).map(group=>`<section class="event-reward-group"><h3>${escape(group.title)}</h3><div class="event-reward-scroll"><table><thead><tr>${group.columns.map(label=>`<th>${escape(label)}</th>`).join('')}</tr></thead><tbody>${group.rows.map(row=>`<tr>${row.map(value=>`<td>${event.rewardImages?.[value]?`<img class="event-reward-icon" src="${escape(event.rewardImages[value])}" alt="">`:""}${escape(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
+  return `<p>${escape(event.description||'')}</p>${event.details?.length?`<ul class="event-detail-list">${event.details.map(detail=>`<li>${escape(detail)}</li>`).join('')}</ul>`:''}${rewards}${guide}`;
 }
 function featuredEvent(event){
   const status=scheduledEventStatus(event);

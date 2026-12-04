@@ -1,6 +1,6 @@
 import { workingIncome } from './economy.js?v=2026-11-17-hive-income';
 import { hiveMembership } from './scourge.js?v=2026-11-08-shared';
-import { iconicProtocolBonus } from './droid-rules.js?v=2026-11-27-protocol';
+import { iconicProtocolBonus } from './droid-rules.js?v=2026-12-04-iconics';
 
 // Compile the fixed inputs once per layout search. Candidate scoring needs
 // numbers only; building UI income breakdowns here made Iconic comparisons

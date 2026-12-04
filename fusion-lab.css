@@ -92,3 +92,5 @@
  .fusion-target-route .fusion-target-inputs>b{display:none}
  .fusion-target-route .fusion-target-inputs>.fusion-target-part~.fusion-target-part{padding-top:12px;border-top:1px solid var(--line)}
 }
+
+.fusion-shopping{border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:24px 0;background:var(--panel);min-width:0}.fusion-shopping-heading{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fusion-shopping h2{margin:0}.fusion-shopping label{display:grid;gap:8px}.fusion-shopping select{min-height:36px}.fusion-shopping p{margin:16px 0}.fusion-shopping-scroll{overflow-x:auto}.fusion-shopping table{width:100%;border-collapse:collapse}.fusion-shopping th,.fusion-shopping td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}.fusion-shopping-droid{display:flex;align-items:center;gap:8px}.fusion-shopping-droid img{width:32px;height:32px;object-fit:contain}.fusion-shopping-droid picture{flex:none}.fusion-shopping td:last-child{min-width:160px}@media(max-width:600px){.fusion-shopping{padding:16px}.fusion-shopping-heading{align-items:flex-start}.fusion-shopping th,.fusion-shopping td{padding:8px}}

@@ -12239,5 +12239,63 @@
       "KYBER_YELLOW": "assets/droids/kyber-yellow/QUAD_SENTRY_KYBER_YELLOW.png",
       "SCOURGE": "assets/droids/fusion-2026-11/QUAD_SENTRY_SCOURGE.png"
     }
+  },
+  {
+    "name": "B2EMO",
+    "rarity": "ICONIC",
+    "type": "WORKER",
+    "variants": {
+      "DEFAULT": {
+        "cost": 180000000,
+        "income": 50
+      }
+    },
+    "craftingXp": 18000000,
+    "additionalPowerScale": 0,
+    "portraits": {
+      "DEFAULT": "assets/droids/winter-2026/B2EMO.png"
+    },
+    "acquisition": {
+      "method": "event",
+      "description": "Unlock from the first B2EMO Winter Event reward stage.",
+      "obtainFromAstromech": false,
+      "label": "B2EMO Winter Event reward"
+    },
+    "special": {
+      "incomePercent": 0.15,
+      "onlyDefaultVariant": true,
+      "cannotSell": true,
+      "maxQuantity": 1,
+      "passive": "2x Scrap Credits (Companion)"
+    }
+  },
+  {
+    "name": "B1 MERCENARY",
+    "rarity": "ICONIC",
+    "type": "BATTLE",
+    "variants": {
+      "DEFAULT": {
+        "cost": 1000000,
+        "income": 50
+      }
+    },
+    "craftingXp": 100000,
+    "additionalPowerScale": 0,
+    "portraits": {
+      "DEFAULT": "assets/droids/winter-2026/B1_MERCENARY.png"
+    },
+    "acquisition": {
+      "method": "event",
+      "description": "Claim the free day-20 Winter Advent Calendar reward. Requires a free companion slot.",
+      "obtainFromAstromech": false,
+      "label": "Winter Calendar day 20"
+    },
+    "special": {
+      "incomePercent": 0.15,
+      "onlyDefaultVariant": true,
+      "cannotSell": true,
+      "maxQuantity": 1,
+      "passive": "2x Cantina Rewards (Companion)"
+    }
   }
 ]

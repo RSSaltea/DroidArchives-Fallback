@@ -1,4 +1,4 @@
-import {OWNED_VARIANTS,rebirthVariantReady,variantLabel,baseVariant,variantRank} from './droid-rules.js?v=2026-11-27-protocol';
+import {OWNED_VARIANTS,rebirthVariantReady,variantLabel,baseVariant,variantRank} from './droid-rules.js?v=2026-12-04-iconics';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 
 // Requirements and recipes come from the same loaded sources as the Rebirth page.
@@ -46,7 +46,7 @@ export function mountFusionRebirth(host,{recipes,cycles,droids,picture,currentCy
  const select=host.querySelector('[data-coverage-cycle]'),from=host.querySelector('[data-coverage-from]'),search=host.querySelector('[data-coverage-search]'),multiple=host.querySelector('[data-coverage-multiple]');
  const ownedUpgrades=host.querySelector('[data-coverage-owned-upgrades]');
  select.value=initial==='all'||entries.includes(initial)?initial:entries[0];
- const variantText=v=>baseVariant(v)==='KYBER'?'Kyber (active)':variantLabel(v);
+ const variantText=v=>v==='KYBER'?'Kyber (active)':variantLabel(v);
  const draw=()=>{
   const start=Math.min(max,Math.max(1,Math.trunc(Number(from.value)||1)));
   const matches=fusionRebirthCoverage({recipes,cycles,cycle:select.value==='all'?null:Number(select.value),from:start,multipleOnly:multiple.checked,query:search.value,units,showOwnedUpgrades:ownedUpgrades.checked});
