@@ -34,6 +34,16 @@ void main(){
   if(base.a<.95&&c.g>c.r*1.3&&c.g>c.b*1.3)c.g=max(c.r,c.b);
  }else if(variant>=1&&variant<=6){
   vec3 surface=clamp(classicResponse(n),0.,1.);
+  if(fusionPortrait){
+   // Fusion normals face a different range from the original calibration set.
+   // Keep metallic faces readable without extrapolating the high-order fit.
+   float diffuse=max(0.,dot(normalize(n),normalize(vec3(-.35,.65,-.7))));
+   float face=.30+.62*diffuse+.08*sqrt(max(l,0.));
+   float reflection=pow(max(0.,dot(normalize(n),normalize(vec3(.3,.65,-.7)))),12.);
+   vec3 tint=variant==1?vec3(1.,.68,.16):variant==2?vec3(.18,.75,1.):variant==4?vec3(.78,.83,.88):variant==5?vec3(.60,.12,.86):vec3(1.,.76,.30);
+   surface=tint*face+vec3(1.,.96,.86)*reflection*.30;
+   shade=face;
+  }
   vec3 detail=texture2D(patternTex,fract(q+n.xy*.06)).rgb;
   float glint=pow(max(0.,dot(normalize(n),normalize(vec3(-.5,.2,.8)))),32.);
   if(variant==1||variant==2){surface*=.82+.36*dot(detail,vec3(.333));surface+=glint*.20;}
