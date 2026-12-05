@@ -1273,14 +1273,30 @@ function showFusionResultPrompt(names,onPick,outcome){
 // Quality is decided by the worst droid in the room: two Stellar and a Rainbow
 // come out Rainbow. Completed Fusion droids can then be upgraded with chips
 // or at the Lucky Pit Droid, just like other non-Iconic droids.
-function normaliseFusionKeepRules(value){return Array.isArray(value)?value.filter(x=>x&&OWNED_VARIANTS.includes(x.variant)&&(typeof x.name==='string'&&x.name.trim()||RARITY_LADDER.includes(x.rarity))).map(x=>x.name?{name:x.name,variant:x.variant,...(x.upgradeOnly===true?{upgradeOnly:true}:{})}:{rarity:x.rarity,variant:x.variant}):[];}
+function normaliseFusionRebirthRanges(value){
+  if(value==null)return null;
+  if(!Array.isArray(value)||!value.length||value.some(r=>!Array.isArray(r)||r.length!==2||!r.every(n=>Number.isSafeInteger(n)&&n>=0)||r[0]>r[1]))return [];
+  const ranges=value.map(r=>r.slice()).sort((a,b)=>a[0]-b[0]),merged=[];
+  for(const range of ranges){const last=merged[merged.length-1];if(last&&range[0]<=last[1]+1)last[1]=Math.max(last[1],range[1]);else merged.push(range);}
+  return merged;
+}
+function parseFusionRebirthRanges(text){
+  if(!text.trim())return null;
+  const ranges=text.split(',').map(part=>{const match=part.trim().match(/^(\d+)\s*(?:-\s*(\d+))?$/);return match?[Number(match[1]),Number(match[2]??match[1])]:[];});
+  const result=normaliseFusionRebirthRanges(ranges);
+  if(!result.length||result.some(r=>r[1]>maxRebirth()))throw new Error(`Use rebirths from 0 to ${maxRebirth()}, for example 20-30, 40, 45-50.`);
+  return result;
+}
+function fusionRebirthRangeText(ranges){return (normaliseFusionRebirthRanges(ranges)||[]).map(([from,to])=>from===to?String(from):`${from}-${to}`).join(', ');}
+function fusionKeepRuleActive(rule){const ranges=normaliseFusionRebirthRanges(rule.rebirthRanges);return ranges===null||ranges.some(([from,to])=>Number(state.rebirth)>=from&&Number(state.rebirth)<=to);}
+function normaliseFusionKeepRules(value){return Array.isArray(value)?value.filter(x=>x&&OWNED_VARIANTS.includes(x.variant)&&(typeof x.name==='string'&&x.name.trim()||RARITY_LADDER.includes(x.rarity))).map(x=>({... (x.name?{name:x.name,variant:x.variant,...(x.upgradeOnly===true?{upgradeOnly:true}:{})}:{rarity:x.rarity,variant:x.variant}),...(x.rebirthRanges!=null?{rebirthRanges:normaliseFusionRebirthRanges(x.rebirthRanges)}:{})})):[];}
 function fusionReservedForUpgrade(unit){
-  return normaliseFusionKeepRules(state.fusionKeepRules).some(rule=>rule.upgradeOnly&&rule.name===unit.name&&rule.variant===unit.variant);
+  return normaliseFusionKeepRules(state.fusionKeepRules).some(rule=>fusionKeepRuleActive(rule)&&rule.upgradeOnly&&rule.name===unit.name&&rule.variant===unit.variant);
 }
 function fusionUpgradeTarget(variant){return variant==='KYBER_GREEN'?'KYBER_BLUE':variant==='KYBER_BLUE'?'KYBER_PURPLE':variant==='KYBER_PURPLE'?'KYBER_YELLOW':nextVariant(variant);}
 function keepForFusion(unit){
   const d=state.droids.find(d=>d.name===unit.name);if(!d||isIconic(d))return false;
-  return normaliseFusionKeepRules(state.fusionKeepRules).some(rule=>rule.name?rule.name===unit.name&&rule.variant===unit.variant:RARITY_LADDER.indexOf(d.rarity)>=RARITY_LADDER.indexOf(rule.rarity)&&variantRank(unit.variant)>=variantRank(rule.variant));
+  return normaliseFusionKeepRules(state.fusionKeepRules).some(rule=>fusionKeepRuleActive(rule)&&(rule.name?rule.name===unit.name&&rule.variant===unit.variant:RARITY_LADDER.indexOf(d.rarity)>=RARITY_LADDER.indexOf(rule.rarity)&&variantRank(unit.variant)>=variantRank(rule.variant)));
 }
 function rebirthFusionPlan(baseP=null,{enabled=normaliseFusionPreferences(state.fusionPreferences).keepRebirthFusions}={}){
   const settings=normaliseFusionPreferences(state.fusionPreferences);
@@ -1354,19 +1370,21 @@ function showAstromechSettings(){
 function showFusionKeepSettings(){
   const root=document.querySelector('#modalRoot'),rules=normaliseFusionKeepRules(state.fusionKeepRules);
   const choices=state.droids.filter(d=>!isIconic(d)).sort((a,b)=>a.name.localeCompare(b.name));
-  root.innerHTML=`<div class="modal-backdrop"><section class="modal planning-settings-modal" role="dialog" aria-modal="true" aria-labelledby="fusionKeepTitle"><h2 id="fusionKeepTitle">Keep for fusion</h2><p>Rules are saved with this profile. Matching droids can still work, but Optimise will not sell them.</p><ul>${rules.map((r,i)=>`<li>${escapeAttr(r.name?`${r.name} / ${variantLabel(r.variant)}${r.upgradeOnly?' — same-droid upgrade only':' (any fusion)'}`:`${r.rarity}+ / ${r.variant}+ (any fusion)`)} <button class="btn ghost" data-remove-fusion-rule="${i}" aria-label="Remove ${escapeAttr(r.name||r.rarity)} fusion rule">Remove</button></li>`).join('')||'<li>No rules yet.</li>'}</ul>
+  root.innerHTML=`<div class="modal-backdrop"><section class="modal planning-settings-modal" role="dialog" aria-modal="true" aria-labelledby="fusionKeepTitle"><h2 id="fusionKeepTitle">Keep for fusion</h2><p>Rules are saved with this profile. Matching droids can still work, but Optimise will not sell them while a rule is active. Rebirth limits use your current rebirth and repeat each cycle. Leave blank for all rebirths.</p><ul class="fusion-rule-list">${rules.map((r,i)=>`<li>${escapeAttr(r.name?`${r.name} / ${variantLabel(r.variant)}${r.upgradeOnly?' — same-droid upgrade only':' (any fusion)'}`:`${r.rarity}+ / ${r.variant}+ (any fusion)`)} <button class="btn ghost" data-remove-fusion-rule="${i}" aria-label="Remove ${escapeAttr(r.name||r.rarity)} fusion rule">Remove</button><label class="field">Rebirths<input class="form-control" data-fusion-rule-rebirths="${i}" value="${escapeAttr(fusionRebirthRangeText(r.rebirthRanges))}" placeholder="All rebirths" aria-describedby="fusionRuleHelp"></label><div class="fusion-rule-actions"><button class="btn secondary" data-save-fusion-range="${i}">Save rebirths</button><small>${fusionKeepRuleActive(r)?'Active now':'Inactive at this rebirth'}</small></div></li>`).join('')||'<li>No rules yet.</li>'}</ul><p id="fusionRuleHelp" class="picker-hint">Enter a level or ranges, such as 20-30, 40, 45-50. Both ends are included. Other protection settings still apply outside these rebirths.</p><p id="fusionRuleError" class="form-error" role="alert"></p>
     <h3>Save for same-droid upgrade</h3><p>Keep all copies of a specific droid and variant until three can upgrade together. No mixed-droid fusions or recipes will use them. The result is not used in another fusion in the same plan. This takes priority over general fusion goals. Fuse instead of selling must be enabled; Keep Mythics out of fusion still blocks Mythic upgrades.</p>
     <label class="field">Search droids<input class="form-control" id="fusionUpgradeSearch" type="search" placeholder="Search droids…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
     <label class="field">Droid<select class="form-control" id="fusionUpgradeName">${choices.map(d=>`<option value="${escapeAttr(d.name)}">${escapeAttr(d.name)}</option>`).join('')}</select></label>
     <label class="field">Variant to save<select class="form-control" id="fusionUpgradeVariant">${OWNED_VARIANTS.filter(v=>fusionUpgradeTarget(v)).map(v=>`<option value="${v}" ${v==='STELLAR'?'selected':''}>${variantLabel(v)} → ${variantLabel(fusionUpgradeTarget(v))}</option>`).join('')}</select></label>
-    <p class="picker-hint" id="fusionUpgradeCount" aria-live="polite"></p><button class="btn" id="addFusionUpgradeRule">Save for upgrade</button>
-    <h3>Keep spares for any fusion</h3><label class="field">Minimum rarity<select class="form-control" id="fusionKeepRarity">${RARITY_LADDER.map(r=>`<option ${r==='LEGENDARY'?'selected':''}>${r}</option>`).join('')}</select></label><label class="field">Minimum quality<select class="form-control" id="fusionKeepVariant">${OWNED_VARIANTS.map(v=>`<option ${v==='BESKAR'?'selected':''}>${v}</option>`).join('')}</select></label><p>For example, add Legendary+ / Beskar+, then Mythic+ / Diamond+. Scourge has no higher same-droid variant; use a Scourge minimum-quality rule to keep it for mixed fusions. These rules also prevent Scourgedex hand-ins. Same-droid upgrade rules always protect their copies from mixed fusions.</p><div class="modal-actions"><button class="btn" id="addFusionKeepRule">Add rule</button><button class="btn secondary" id="closeFusionKeepRules">Done</button></div></section></div>`;
+    <label class="field">Rebirths<input class="form-control" id="fusionUpgradeRebirths" placeholder="All rebirths" aria-describedby="fusionRuleHelp"></label><p class="picker-hint" id="fusionUpgradeCount" aria-live="polite"></p><button class="btn" id="addFusionUpgradeRule">Save for upgrade</button>
+    <h3>Keep spares for any fusion</h3><label class="field">Minimum rarity<select class="form-control" id="fusionKeepRarity">${RARITY_LADDER.map(r=>`<option ${r==='LEGENDARY'?'selected':''}>${r}</option>`).join('')}</select></label><label class="field">Minimum quality<select class="form-control" id="fusionKeepVariant">${OWNED_VARIANTS.map(v=>`<option ${v==='BESKAR'?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Rebirths<input class="form-control" id="fusionKeepRebirths" placeholder="All rebirths" aria-describedby="fusionRuleHelp"></label><p>For example, add Legendary+ / Beskar+, then Mythic+ / Diamond+. Scourge has no higher same-droid variant; use a Scourge minimum-quality rule to keep it for mixed fusions. These rules also prevent Scourgedex hand-ins. Same-droid upgrade rules always protect their copies from mixed fusions.</p><div class="modal-actions"><button class="btn" id="addFusionKeepRule">Add rule</button><button class="btn secondary" id="closeFusionKeepRules">Done</button></div></section></div>`;
   const nameSelect=root.querySelector('#fusionUpgradeName'),variantSelect=root.querySelector('#fusionUpgradeVariant');
   const updateCount=()=>{const count=state.owned.filter(x=>x.name===nameSelect.value&&x.variant===variantSelect.value).reduce((n,x)=>n+(Number(x.qty)||1),0);root.querySelector('#fusionUpgradeCount').textContent=nameSelect.value?`${count} owned at this variant. Three matching, unlocked, finished copies are needed. Locked copies and unfinished builds stay protected.`:'No matching droids.';root.querySelector('#addFusionUpgradeRule').disabled=!nameSelect.value;};
   root.querySelector('#fusionUpgradeSearch').oninput=event=>{const selected=nameSelect.value,query=event.target.value.trim().toLowerCase();nameSelect.innerHTML=choices.filter(d=>d.name.toLowerCase().includes(query)).map(d=>`<option value="${escapeAttr(d.name)}">${escapeAttr(d.name)}</option>`).join('');if([...nameSelect.options].some(x=>x.value===selected))nameSelect.value=selected;updateCount();};
   nameSelect.onchange=updateCount;variantSelect.onchange=updateCount;updateCount();
-  root.querySelector('#addFusionUpgradeRule').onclick=()=>{if(!nameSelect.value)return;const rule={name:nameSelect.value,variant:variantSelect.value,upgradeOnly:true},existing=rules.find(r=>r.name===rule.name&&r.variant===rule.variant);if(existing)existing.upgradeOnly=true;else rules.push(rule);state.fusionKeepRules=rules;save();showFusionKeepSettings();};
-  root.querySelector('#addFusionKeepRule').onclick=()=>{const rule={rarity:root.querySelector('#fusionKeepRarity').value,variant:root.querySelector('#fusionKeepVariant').value};if(!rules.some(r=>JSON.stringify(r)===JSON.stringify(rule)))rules.push(rule);state.fusionKeepRules=rules;save();showFusionKeepSettings();};
+  const saveRange=(input,commit)=>{try{const ranges=parseFusionRebirthRanges(input.value);input.setCustomValidity('');commit(ranges);state.fusionKeepRules=rules;save();showFusionKeepSettings();}catch(error){input.setCustomValidity(error.message);input.reportValidity();root.querySelector('#fusionRuleError').textContent=error.message;input.oninput=()=>input.setCustomValidity('');}};
+  root.querySelector('#addFusionUpgradeRule').onclick=()=>{if(!nameSelect.value)return;saveRange(root.querySelector('#fusionUpgradeRebirths'),ranges=>{const rule={name:nameSelect.value,variant:variantSelect.value,upgradeOnly:true,...(ranges?{rebirthRanges:ranges}:{})};const existing=rules.find(r=>r.name===rule.name&&r.variant===rule.variant&&JSON.stringify(r.rebirthRanges??null)===JSON.stringify(ranges));if(existing)existing.upgradeOnly=true;else rules.push(rule);});};
+  root.querySelector('#addFusionKeepRule').onclick=()=>saveRange(root.querySelector('#fusionKeepRebirths'),ranges=>{const rule={rarity:root.querySelector('#fusionKeepRarity').value,variant:root.querySelector('#fusionKeepVariant').value,...(ranges?{rebirthRanges:ranges}:{})};if(!rules.some(r=>JSON.stringify(r)===JSON.stringify(rule)))rules.push(rule);});
+  root.querySelectorAll('[data-save-fusion-range]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.saveFusionRange);saveRange(root.querySelector(`[data-fusion-rule-rebirths="${i}"]`),ranges=>{if(ranges)rules[i].rebirthRanges=ranges;else delete rules[i].rebirthRanges;});});
   root.querySelectorAll('[data-remove-fusion-rule]').forEach(b=>b.onclick=()=>{rules.splice(Number(b.dataset.removeFusionRule),1);state.fusionKeepRules=rules;save();showFusionKeepSettings();});
   root.querySelector('#closeFusionKeepRules').onclick=()=>{root.innerHTML='';route();};
 }
@@ -6011,7 +6029,7 @@ function syncSlotLabNav(){
 
 function journeyGuidePage(){
   const missing=futureRequirements({respectGoal:false}).filter(req=>!hasRequirement(req));
-  const rules=normaliseFusionKeepRules(state.fusionKeepRules);
+  const rules=normaliseFusionKeepRules(state.fusionKeepRules).filter(fusionKeepRuleActive);
   const cards=state.droids.filter(d=>d.rarity==='EPIC').map(d=>{
     const requirements=missing.filter(req=>req.droidName===d.name);
     const protectedRules=rules.filter(rule=>rule.name?rule.name===d.name:RARITY_LADDER.indexOf(d.rarity)>=RARITY_LADDER.indexOf(rule.rarity));
