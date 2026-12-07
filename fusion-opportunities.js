@@ -1,6 +1,6 @@
 import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
 import {fusionTargetPlan} from './fusion-target.js?v=2026-12-04-update';
-import {fusionPreservesRequirements} from './rebirth-fusion-plan.js?v=2026-11-29-fusion-outlook';
+import {fusionPreservesRequirements} from './rebirth-fusion-plan.js?v=2026-12-07-active-kyber';
 import {rebirthVariantReady} from './droid-rules.js?v=2026-12-04-iconics';
 
 // Rebirth cards, Base notices and the detail dialog share actual-copy routes.

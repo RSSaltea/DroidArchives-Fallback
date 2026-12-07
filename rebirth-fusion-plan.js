@@ -7,7 +7,7 @@ const stored=unit=>['LOUNGE','FUSION','BUILD','FUSION_BUILD'].includes(unit.stat
 export function rebirthCandidateRank(variant,requirements=[]){
   const coloured=requirements.some(req=>isActiveKyber(req.variant));
   if(coloured&&variant==='SCOURGE')return -1;
-  return variantRank(variant)+(isActiveKyber(variant)?ACTIVE_KYBER.indexOf(variant)/10:0);
+  return variantRank(variant)+(isActiveKyber(variant)?(ACTIVE_KYBER.indexOf(variant)+1)/10:0);
 }
 
 export function fusionPreservesRequirements(inputs,result,requirements,coveredNames){
