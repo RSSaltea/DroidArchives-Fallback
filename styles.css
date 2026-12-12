@@ -1378,3 +1378,5 @@ a.trading-nav-link:not(.active):not([aria-current="page"])::after{content:"";pos
 .fusion-rule-list{list-style:none;margin:16px 0;padding:0;display:grid;gap:12px}.fusion-rule-list>li{padding:16px;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}.fusion-rule-list .field{margin-top:12px}.fusion-rule-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.fusion-rule-actions small{color:var(--muted)}
 
 .nova-owned-level{display:grid;gap:8px;min-width:0;text-align:center}.nova-owned-level input{box-sizing:border-box;min-width:0;width:100%;max-width:130px;min-height:40px;padding:8px 12px;text-align:center}.crit-field>#critAddCompanion{margin-top:8px}
+
+.optimise-search-status{padding:24px;margin:16px 0;overflow-wrap:anywhere}.optimise-search-status>p:first-child{margin-top:0}.optimise-search-status .btn{margin-top:8px}@media(max-width:600px){.optimise-search-status{padding:16px}}

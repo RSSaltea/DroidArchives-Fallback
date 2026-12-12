@@ -430,6 +430,17 @@ function planOnce({ initial, target, rules, options = {} } = {}) {
   for (const [key, unit] of units) if (unit.station) start.pos.set(key, { station: unit.station, slot: unit.slot, ...(unit.positionUncertain ? { positionUncertain: true } : {}) });
   const clone = state => ({ pos: new Map(state.pos), sold: new Set(state.sold), staged: new Map(state.staged), stagedSlots: new Map(state.stagedSlots), clearedTraits: new Set(state.clearedTraits), fused: new Set(state.fused), built: new Set(state.built), region: state.region, goals: new Map(state.goals) });
   const twins = (a, b) => a.name === b.name && a.variant === b.variant;
+  // Copy identities are bookkeeping: keep equivalent copies already in the
+  // required seats instead of emitting a swap which changes nothing in-game.
+  for(const [key,goal] of start.goals){
+    if(goal.kind!=='place'||goalMet(start.pos.get(key),goal,rules)||fixed(key)||companionLocks.has(key))continue;
+    const twin=[...start.goals].find(([other,otherGoal])=>other!==key&&otherGoal.kind==='place'&&!fixed(other)&&!companionLocks.has(other)&&
+      twins(units.get(key),units.get(other))&&JSON.stringify(units.get(key).trait||null)===JSON.stringify(units.get(other).trait||null)&&
+      Boolean(units.get(key).noSell)===Boolean(units.get(other).noSell)&&
+      goalMet(start.pos.get(key),otherGoal,rules)&&goalMet(start.pos.get(other),goal,rules));
+    if(twin){start.goals.set(key,twin[1]);start.goals.set(twin[0],goal);}
+  }
+
   // A finished droid swapped into a tank is a finished droid there: the walk
   // remembers it per state, and the layout it reports says so.
   const unitAs = (state, key) => ({...units.get(key),...(state.built.has(key)?{built:true}:{}),...(state.clearedTraits.has(key)?{trait:null}:{})});
@@ -537,7 +548,7 @@ function planOnce({ initial, target, rules, options = {} } = {}) {
         if (!from || from.station === 'COMPANION') return null;
         const leaving = [...state.pos].find(([other, position]) => {
           if(goal.restoreSlot!==undefined&&position.slot!==goal.restoreSlot)return false;
-          if (position.station !== 'COMPANION' || other === key || fixed(other) || state.sold.has(other) || state.staged.has(other)) return false;
+          if (position.station !== 'COMPANION' || other === key || twins(units.get(other),unit) || fixed(other) || state.sold.has(other) || state.staged.has(other)) return false;
           const otherGoal = state.goals.get(other);
           if (!otherGoal || otherGoal.kind !== 'place' || otherGoal.station === 'COMPANION') return false;
           // Let a passenger reach its work slot before restoring the borrowed
@@ -570,7 +581,7 @@ function planOnce({ initial, target, rules, options = {} } = {}) {
       // there: the slot is its goal, or it is the real Companion being parked
       // until the seat is free again. Anything else would strand it.
       const seats = [...state.pos].filter(([other, position]) => {
-        if (position.station !== 'COMPANION' || other === key || fixed(other) || state.sold.has(other) || state.staged.has(other)) return false;
+        if (position.station !== 'COMPANION' || other === key || twins(units.get(other),unit) || fixed(other) || state.sold.has(other) || state.staged.has(other)) return false;
         const otherGoal = state.goals.get(other);
         if (!otherGoal || otherGoal.kind !== 'place' || !(otherGoal.station === 'COMPANION' || goalMet(from, otherGoal, rules))) return false;
         return rules.canUse(units.get(other), from.station) && !(from.station === 'FUSION' && typeof rules.canPark === 'function' && !rules.canPark(units.get(other)));

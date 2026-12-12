@@ -691,3 +691,16 @@ test('a changed-slot Lounge return stays when another command needs the vacancy'
  const shorter=mod.shortenOptimiseWalk(steps,{distance:rules.distance,isValid:valid});
  assert(valid(shorter.steps));assert.equal(shorter.steps.length,5);
 });
+
+
+test('identical finished Build and Companion copies keep their seats instead of swapping',async()=>{
+ const mod=await load(),rules=rulesFor({BUILD:1,COMPANION:1,LOUNGE:1,ASTROMECH:1});
+ rules.workLanding=(u,p)=>mod.predictWorkLanding(u,p,rules);
+ const a=unit('ASTRO-R6','BUILD',0,{built:true}),b=unit('ASTRO-R6','COMPANION',0,{built:true});
+ const initial={placed:[a,b]},target={placed:[at(a,'COMPANION'),at(b,'BUILD')],sell:[]};
+ const route=mod.planOptimiseRoute({initial,target,rules});
+ assert(route.complete,route.issues.join('; '));
+ const replay=mod.validateOptimisePlan({initial,projected:{placed:route.finalPlaced,sell:[]},steps:route.steps,rules});
+ assert(replay.ok,replay.issues.join('; '));
+ assert.equal(route.steps.length,0);
+});

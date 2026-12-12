@@ -26,7 +26,7 @@ import {fusionHintHtml,fusionRoutesHtml,fusionNoticeHtml} from './fusion-opportu
 import {tradingPage,clearTradingSession} from './trading-page.js?v=2026-11-08-shared';
 import {mountTraitPicker,traitBonusText} from './trait-picker.js?v=2026-11-08-shared';
 import {traitBadgeHtml,recordedTrait} from './trait-badges.js?v=2026-11-08-shared';
-import {planScourgeSubmissions} from './scourge-submit-plan.js?v=2026-11-07-scourge-fusion';
+import {planScourgeSubmissions} from './scourge-submit-plan.js?v=2026-12-12-identical-copies';
 import { normaliseScourgedex, scourgedexCatalogue, recordScourgeSubmissions, scourgeSubmissionCandidates, scourgedexPage, scourgeWipe } from './scourgedex.js?v=2026-11-07-nova-order-search';
 import { siteHelpPage, siteHelpAfterRoute } from './site-help.js?v=2026-11-22-hidden-trading';
 import { guidePage } from './guide-page.js?v=2026-11-22-hidden-trading';
@@ -52,7 +52,7 @@ import { startSiteActivity, showSiteStats } from './site-stats.js?v=2026-11-07-r
 let siteActivity=null,kyberPreviewVerified=false;
 import { kyberIsReleased, isKyberPreviewUser, visiblePatchNotes } from './release-gate.js?v=2026-09-26-stats';
 import { validateOptimisePlan } from './optimise-plan-validation.js?v=2026-11-07-scourge-fusion';
-import { planOptimiseRoute, predictWorkLanding, predictStationLanding, predictProtocolCompanionLanding, predictCompanionWorkLanding, shortenOptimiseWalk } from './optimise-route.js?v=2026-11-29-sell-fuse';
+import { planOptimiseRoute, predictWorkLanding, predictStationLanding, predictProtocolCompanionLanding, predictCompanionWorkLanding, shortenOptimiseWalk } from './optimise-route.js?v=2026-12-12-identical-copies';
 import { slotDistanceSquared, slotPosition } from './slot-geometry.js?v=2026-11-07-v138';
 import { createOptimiseBackground } from './optimise-background.js?v=2026-11-07-search-until-plan';
 import { createAssignmentScorer } from './optimise-layout-score.js?v=2026-11-27-protocol';
@@ -2971,6 +2971,8 @@ function neededCardHtml(req,{located,units,rebirth,className=''}={}){
   const laterPeak=peak&&variantRank(peak)>variantRank(req.variant)?peak:null;
   const laterStatus=laterPeak?requirementStatus({...req,variant:laterPeak},located):null;
   const laterUpgrade=laterStatus?.needsUpgrade?`<em class="needed-later-upgrade">Later ${requirementVariantText(laterPeak)}: ${requirementNote(laterStatus)} (total from this copy)</em>`:'';
+  const fusionUses=laterRebirthFusionUses(d.name,at);
+  const fusionKeep=fusionUses.length?`<em class="needed-later-upgrade">Keep for ${fusionUses.map(use=>`${escapeAttr(use.name)} fusion (R: ${use.at}, ${use.count} &times; ${escapeAttr(d.name)})`).join('; ')}</em>`:'';
   const sellable=!isIconic(d)&&!d.special?.cannotSell&&at>state.rebirth&&requirementFinishesAt(d.name,at);
   const unit=units?.get(d.name);
   const stateClass=status.ready?'have':status.needsUpgrade?'upgrade':'missing';
@@ -2984,7 +2986,7 @@ function neededCardHtml(req,{located,units,rebirth,className=''}={}){
   const action=done?'':unit&&!isIconic(d)
     ?`<button class="needed-action needed-variant" data-needed-variant-source="${unit.source}" data-needed-variant-name="${escapeAttr(unit.name)}" data-needed-variant-current="${unit.variant}" data-needed-variant-station="${escapeAttr(unit.station||'')}" data-needed-variant-slot="${Number(unit.slot)}" title="Change the quality of your ${d.name}" aria-label="Change the quality of your ${d.name}">&#9670;</button>`
     :`<button class="needed-action needed-add" data-needed-add="${escapeAttr(d.name)}" data-needed-add-variant="${req.variant}" title="Add ${d.name} at ${variantLabel(req.variant)} to your Base" aria-label="Add ${d.name} at ${variantLabel(req.variant)} to your Base">+<span>Add</span></button>`;
-  return `<article class="${['needed-card',recipeStrip?'has-recipe':'',className,stateClass,sellable?'sell-after':''].filter(Boolean).join(' ')}" data-needed-name="${d.name.toLowerCase()}" data-needed-search="${escapeAttr([d.name,...(recipeStrip?fusionRecipes().find(row=>row.name===req.droidName)?.inputs||[]:[])].join(' ').toLowerCase())}" data-needed-rarity="${d.rarity}" data-needed-variant="${req.variant}"><a class="needed-card-link" href="#/droid/${slug(d.name)}"><div>${picture(d,req.variant)}</div><span><strong>${d.name}</strong><small>${requirementVariantText(req.variant)}${laterPeak?`<span class="needed-peak"> &rarr; ${requirementVariantText(laterPeak)} later</span>`:''}</small>${requirementWhere(status)}${laterUpgrade}</span><b>${requirementNote(status)}</b></a>${recipeStrip}${action}${sellable?`<span class="needed-sell" title="Nothing after Rebirth ${at} needs ${d.name}, so it can be sold once this rebirth is done" aria-label="Sellable after Rebirth ${at}">$</span>`:''}<span class="needed-group-info" data-group-requirement="${escapeAttr(JSON.stringify(req))}">${groupRequirementHtml(req)}</span></article>`;
+  return `<article class="${['needed-card',recipeStrip?'has-recipe':'',className,stateClass,sellable?'sell-after':''].filter(Boolean).join(' ')}" data-needed-name="${d.name.toLowerCase()}" data-needed-search="${escapeAttr([d.name,...(recipeStrip?fusionRecipes().find(row=>row.name===req.droidName)?.inputs||[]:[])].join(' ').toLowerCase())}" data-needed-rarity="${d.rarity}" data-needed-variant="${req.variant}"><a class="needed-card-link" href="#/droid/${slug(d.name)}"><div>${picture(d,req.variant)}</div><span><strong>${d.name}</strong><small>${requirementVariantText(req.variant)}${laterPeak?`<span class="needed-peak"> &rarr; ${requirementVariantText(laterPeak)} later</span>`:''}</small>${requirementWhere(status)}${laterUpgrade}${fusionKeep}</span><b>${requirementNote(status)}</b></a>${recipeStrip}${action}${sellable?`<span class="needed-sell" title="Nothing after Rebirth ${at} needs ${d.name}, so it can be sold once this rebirth is done" aria-label="Sellable after Rebirth ${at}">$</span>`:''}<span class="needed-group-info" data-group-requirement="${escapeAttr(JSON.stringify(req))}">${groupRequirementHtml(req)}</span></article>`;
 }
 // Wires the two buttons on a needed card. Called after any render that draws them.
 function attachNeededCardHandlers(rerender){
@@ -3036,9 +3038,24 @@ function requirementPeak(droidName,options){
   const schedule=requirementSchedule(droidName,options);
   return schedule.reduce((best,item)=>!rebirthVariantReady(best,item.variant)?item.variant:best,schedule[0]?.variant||null);
 }
+// Named recipes still matter after an ingredient's last direct rebirth use.
+function laterRebirthFusionUses(droidName,after){
+  const uses=[];
+  for(const recipe of fusionRecipes()){
+    const count=recipe.inputs.filter(name=>name===droidName).length;
+    if(!count)continue;
+    const schedule=requirementSchedule(recipe.name,{after:Math.max(after,state.rebirth)});
+    if(!schedule.length)continue;
+    const peak=requirementPeak(recipe.name,{after:Math.max(after,state.rebirth)});
+    const status=requirementStatus({droidName:recipe.name,variant:peak});
+    if(status.ready||status.have&&status.needsUpgrade)continue;
+    uses.push({name:recipe.name,count,at:schedule[0].at});
+  }
+  return uses;
+}
 // After this rebirth, is the droid done? Only then is it safe to sell.
 function requirementFinishesAt(droidName,rebirth){
-  return !requirementSchedule(droidName,{after:rebirth}).length;
+  return !requirementSchedule(droidName,{after:rebirth}).length&&!laterRebirthFusionUses(droidName,rebirth).length;
 }
 const NOVA_ICON='assets/events/nova-crystal.png';
 const novaCount=n=>Number(n||0).toLocaleString('en-GB');
@@ -4550,7 +4567,7 @@ function renderBackgroundOptimise(){
   optimiseBackgroundRender=false;optimisePage();refreshScourgeReminder();
 }
 const optimiseBackground=createOptimiseBackground({
-  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-11-29-sell-fuse',import.meta.url),{type:'module'}),
+  createWorker:()=>new Worker(new URL('./optimise-worker.js?v=2026-12-12-identical-copies',import.meta.url),{type:'module'}),
   onStatus:status=>{optimiseBackgroundStatus=status;setTimeout(renderBackgroundOptimise,0)},
   onProgress:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp){if(message.progress)optimiseBackgroundJob.progress=message.progress;if(message.issues)optimiseBackgroundJob.issues=message.issues;renderBackgroundOptimise();}},
   onPrepared:(message,stamp)=>{if(stamp===optimiseInputStamp()&&optimiseBackgroundJob?.stamp===stamp)Object.assign(optimiseBackgroundJob,message.prepared);},
@@ -5024,7 +5041,7 @@ function scourgeSubmitPage(){
 function optimisePage(){
   if(cloudConnected()&&!state.sharedView&&(!state.groups.loaded||state.groups.error)){
    refreshBackgroundOptimise();
-   app.innerHTML=`<h1>Optimise</h1><section class="panel"><p>${state.groups.error?'Group profiles could not be refreshed. Refresh them before generating a plan so group trade copies remain protected.':'Checking group rebirth needs before planning sales...'}</p>${state.groups.error?'<button class="btn" id="retryOptimiseGroups">Refresh groups</button>':''}</section>`;
+   app.innerHTML=`<h1>Optimise</h1><section class="panel optimise-search-status"><p>${state.groups.error?'Group profiles could not be refreshed. Refresh them before generating a plan so group trade copies remain protected.':'Checking group rebirth needs before planning sales...'}</p>${state.groups.error?'<button class="btn" id="retryOptimiseGroups">Refresh groups</button>':''}</section>`;
    document.querySelector('#retryOptimiseGroups')?.addEventListener('click',()=>{state.groups.error='';state.groups.loaded=false;optimisePage()});return;
   }
 
@@ -5039,7 +5056,7 @@ function optimisePage(){
       :optimiseBackgroundStatus==='error'?'Optimise could not finish this calculation. Your Base has not changed.'
       :'The search has not found a complete move sequence yet. Your Base has not changed.';
     const issues=!searching?optimiseBackgroundJob?.issues||[]:[];
-    app.innerHTML=`<h1>Optimise</h1>${companionActivityHtml(placements())}<section class="panel" role="status"><p>${message}</p>${issues.length?`<p class="muted">${issues.map(escapeAttr).join('<br>')}</p>`:''}${searching?'':`<button class="btn" id="retryBackgroundOptimise">${optimiseBackgroundStatus==='error'?'Try again':'Search longer'}</button>`}</section>`;
+    app.innerHTML=`<h1>Optimise</h1>${companionActivityHtml(placements())}<section class="panel optimise-search-status" role="status"><p>${message}</p>${issues.length?`<p class="muted">${issues.map(escapeAttr).join('<br>')}</p>`:''}${searching?'':`<button class="btn" id="retryBackgroundOptimise">${optimiseBackgroundStatus==='error'?'Try again':'Search longer'}</button>`}</section>`;
     wireCompanionActivityButtons();
     document.querySelector('#retryBackgroundOptimise')?.addEventListener('click',()=>{optimiseBackgroundJob=null;refreshBackgroundOptimise(true);optimisePage()});
     publishCompanionState({computed:false,steps:[],route:[],stops:0});return;
@@ -5267,7 +5284,7 @@ function manualRequirementCard(rebirth,req){
   // which is what sends people to a spreadsheet to work out what is safe to sell.
   const later=requirementPeak(d.name,{after:rebirth}),held=selected||(entry.complete?req.variant:null);
   const laterShort=later&&held&&!rebirthVariantReady(held,later,entry.kyberActive);
-  const sellable=!isIconic(d)&&!d.special?.cannotSell&&!later;
+  const sellable=!isIconic(d)&&!d.special?.cannotSell&&!later&&!laterRebirthFusionUses(d.name,rebirth).length;
   const laterNote=later?`<em class="manual-later${laterShort?' short':''}">Later needs ${requirementVariantText(later)}${laterShort?` &middot; ${rebirthActionText(d,held,later,chipsToVariant(d,held,later))}`:held?' &middot; covered':''}</em>`:'';
   return `<div class="manual-rebirth-requirement">${manualQualityStrip(rebirth,req,d,selected)}<article class="needed-card rebirth-req-card manual ${stateClass}${sellable?' sell-after':''}" data-needed-name="${d.name.toLowerCase()}" data-needed-rarity="${d.rarity}" data-needed-variant="${req.variant}"><label class="manual-droid-check" title="Mark ${d.name} as owned"><input type="checkbox" data-manual-complete="${encodeURIComponent(rebirthTrackerKey(rebirth,req))}" ${entry.complete&&ready?'checked':''}><span aria-hidden="true">&#10003;</span></label><a class="manual-rebirth-droid" href="#/droid/${slug(d.name)}"><div>${picture(d,selected||req.variant)}</div><span><strong>${d.name}</strong><small>Needs ${requirementVariantText(req.variant)} &middot; ${rarityText(d.rarity)}</small>${laterNote}</span></a><b>${statusText}</b>${sellable?`<span class="needed-sell" title="Nothing after Rebirth ${rebirth} needs ${d.name}, so it can be sold once this rebirth is done" aria-label="Sellable after Rebirth ${rebirth}">$</span>`:''}</article></div>`
 }

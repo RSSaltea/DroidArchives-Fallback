@@ -1,4 +1,4 @@
-import {planOptimiseRoute,shortenOptimiseWalk} from './optimise-route.js?v=2026-11-08-lounge-routes';
+import {planOptimiseRoute,shortenOptimiseWalk} from './optimise-route.js?v=2026-12-12-identical-copies';
 import {validateOptimisePlan} from './optimise-plan-validation.js?v=2026-11-07-scourge-fusion';
 
 // This target deliberately bypasses the income, shopping and fusion allocators.

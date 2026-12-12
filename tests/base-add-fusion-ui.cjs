@@ -25,6 +25,14 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  await page.locator('#neededSearch').fill('R2');assert(await page.locator('#neededGroups .needed-card[data-needed-name="opt-ar"]').isVisible());
  await page.evaluate(()=>{const f=fixture;f.state.owned.push({name:'OPT-AR',variant:'STELLAR',qty:1});f.route();});
  assert(!(await page.locator('#outstandingPanel').innerText()).includes('needed for OPT-AR'));
+
+ await page.evaluate(()=>{const f=fixture;const cycle=Object.keys(f.state.rebirths).find(c=>f.state.rebirths[c].some(r=>r.to===43&&r.requiredDroids.some(d=>d.droidName==='SCRP-R')));if(cycle===undefined)throw Error('Missing SCRP-R cycle');f.applyProfileData({...f.blankProfileData(),cycle:Number(cycle),rebirth:41,superRebirthGoal:50,owned:[{name:'R6',variant:'KYBER_BLUE',qty:1}]});f.route();});
+ await page.locator('#neededSearch').fill('');
+ const r6=page.locator('#neededGroups .rebirth-group').filter({hasText:'Rebirth: 42'}).locator('[data-needed-name="r6"]');
+ assert.equal(await r6.locator('.needed-sell').count(),0);assert((await r6.innerText()).includes('Keep for SCRP-R fusion'));
+ await r6.scrollIntoViewIfNeeded();await r6.screenshot({path:path.join(out,`${shell}-r6-keep-${width}.png`)});
+ await page.evaluate(()=>{fixture.state.owned.push({name:'SCRP-R',variant:'STELLAR',qty:1});fixture.route();});
+ assert.equal(await r6.locator('.needed-sell').count(),1);
  assert.deepEqual(errors,[]);console.log('PASS',shell,width);await page.close();}
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close()});
