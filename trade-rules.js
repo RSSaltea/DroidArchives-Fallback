@@ -1,5 +1,5 @@
-import {ACTIVE_KYBER as active,tradeVariantRank as rank} from './droid-rules.js?v=2026-12-04-iconics';
-export {tradeVariantLabel} from './droid-rules.js?v=2026-12-04-iconics';
+import {ACTIVE_KYBER as active,tradeVariantRank as rank} from './droid-rules.js?v=2026-12-23-syndicate';
+export {tradeVariantLabel} from './droid-rules.js?v=2026-12-23-syndicate';
 export function tradeVariantMatches(wanted,offered,minimum=false){
  if(!wanted)return true;
  const same=wanted==='KYBER_ACTIVE'?active.includes(offered):wanted===offered;

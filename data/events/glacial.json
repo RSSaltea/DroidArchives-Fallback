@@ -1,0 +1,50 @@
+{
+  "id": "glacial-2027",
+  "name": "Glacial Event",
+  "category": "Weekend event",
+  "description": "Build Glacial droids to earn a Glacial Box every 25 points. Rarer builds earn more points.",
+  "startsAt": "2027-01-09T21:00:00Z",
+  "endsAt": "2027-01-10T21:00:00Z",
+  "durationHours": 24,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/glacial/banner.png",
+  "artworkStyle": "glacial",
+  "details": [
+    "The first conveyor wave starts after 20 seconds. Two blueprints per player join the queue every five minutes.",
+    "World Missions can also award Glacial Boxes, with a 15-minute wait between rewards.",
+    "Box rewards go up to the highest eligible rarity you own. Your odds of a higher rarity improve after each miss.",
+    "Credits, Upgrade Chips and pickaxe power are doubled. The Event Pass increases these boosts to 2.5× and doubles progress towards boxes."
+  ],
+  "rewardGroups": [
+    {
+      "title": "Glacial builds",
+      "columns": [
+        "Rarity",
+        "Points per build"
+      ],
+      "rows": [
+        [
+          "Common",
+          "1"
+        ],
+        [
+          "Rare",
+          "2"
+        ],
+        [
+          "Epic",
+          "3"
+        ],
+        [
+          "Legendary",
+          "4"
+        ],
+        [
+          "Mythic",
+          "5"
+        ]
+      ]
+    }
+  ]
+}

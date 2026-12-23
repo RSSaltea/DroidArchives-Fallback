@@ -10,7 +10,7 @@
   "titleImage": "assets/events/b2emo-winter/title.png",
   "artworkStyle": "winter",
   "details": [
-    "Day 20 awards B1 Mercenary, an Iconic Battle droid with 2x Cantina Rewards. Leave a companion slot free to claim it.",
+    "Day 20 awards B1 Mercenary, an Iconic Battle droid that doubles Kyber Crystal rewards while equipped as a companion. Leave a companion slot free to claim it.",
     "The Bonus Pass costs 800 V-Bucks. The next gift costs 150 V-Bucks; unlocking the remaining gifts costs 150 V-Bucks per day.",
     "Gold Gifts improve the chance of an unowned exclusive after a miss; the fourth eligible attempt guarantees an exclusive."
   ],
@@ -105,6 +105,10 @@
     }
   ],
   "rewardImages": {
+    "B1 Mercenary": "assets/droids/winter-2026/B1_MERCENARY.png",
+    "Holiday Gift Base Paint": "assets/events/holiday-boosted/paint.png",
+    "Winter / Icy Winter Base Paint": "assets/events/holiday-boosted/paint.png",
+    "B2EMO Base Paint": "assets/events/holiday-boosted/paint.png",
     "BB-SN0": "assets/events/winter-2026/BB_SN0.png",
     "DJ-TR3": "assets/events/winter-2026/DJ_TR3.png",
     "D-P3MNT": "assets/events/winter-2026/D_P3MNT.png",

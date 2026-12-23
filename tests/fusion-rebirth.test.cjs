@@ -1,4 +1,6 @@
-const {test}=require('node:test');
+const {test,before}=require('node:test');
+// This suite exercises the entire published path, including scheduled levels.
+before(t=>{t.mock.method(Date,'now',()=>Date.parse('2026-12-26T21:00:00Z'));});
 const assert=require('node:assert/strict');
 const {recipes}=require('../data/fusion.json');
 const cycles=Object.fromEntries(require('../data/rebirth-cycles/index.json').cycles.map((file,i)=>[i,require('../data/rebirth-cycles/'+file)]));
@@ -25,7 +27,7 @@ test('all real recipes and cycles use canonical requirements without mutation',a
   assert(cycle.uses.every(use=>cycles[cycle.cycle].some(r=>r.to===use.rebirth&&r.requiredDroids.some(req=>req.droidName===use.name&&req.variant===use.variant))));
  }
  assert.equal(JSON.stringify({recipes,cycles}),before);
- for(let cycle=0;cycle<6;cycle++)for(const from of [1,10,27,40])for(const result of f({recipes,cycles,cycle,from})){
+ for(let cycle=0;cycle<6;cycle++)for(const from of [1,10,27,40,50,55])for(const result of f({recipes,cycles,cycle,from})){
   assert.equal(result.cycles.length,1);assert.equal(result.cycles[0].cycle,cycle);assert(result.cycles[0].uses.every(use=>use.rebirth>=from));
  }
 });
@@ -33,7 +35,7 @@ test('all real recipes and cycles use canonical requirements without mutation',a
 test('owned fusions disappear; lower variants are optional and assessed per cycle',async()=>{
  const {fusionRebirthCoverage:f}=await model();
  const run=(variant,showOwnedUpgrades=false)=>f({...example,multipleOnly:false,units:[{name:'FUSION',variant,qty:1,built:true,noSell:true}],showOwnedUpgrades});
- for(const variant of ['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','SCOURGE']){
+ for(const variant of ['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','KYBER_RED','SCOURGE']){
   assert.equal(run(variant).length,0);assert.equal(run(variant,true).length,0);
  }
  assert.equal(run('GOLD').length,0);

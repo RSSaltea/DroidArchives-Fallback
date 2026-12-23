@@ -1,7 +1,7 @@
 import {TRADING_VISIBLE} from './feature-visibility.js?v=2026-11-22';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
-import {traitIcon} from './trait-picker.js?v=2026-11-08-shared';
-import {TRAITS} from './traits.js?v=2026-12-04-iconics';
+import {traitIcon} from './trait-picker.js?v=2026-12-23-syndicate';
+import {TRAITS} from './traits.js?v=2026-12-23-syndicate';
 const preference='droid-archive-trade-notices';
 const items=v=>Array.isArray(v)?v:v?[v]:[];
 export const tradeNoticesEnabled=()=>localStorage.getItem(preference)!=='0';

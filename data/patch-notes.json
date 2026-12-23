@@ -2,6 +2,20 @@
   "version": 1,
   "notes": [
     {
+      "id": "2026-12-23-syndicate",
+      "date": "2026-12-23",
+      "title": "Reputation, Boss B9 and the Syndicate Shop",
+      "summary": "You can now track your Reputation and Syndicate upgrades on each profile.",
+      "changes": [
+        "Added all 50 Reputation levels and a searchable list of contracts. Set your standing to see how much XP and how many tokens you’ll get.",
+        "Added Boss B9 and his Family Business trait. B1 Mercenary now doubles Kyber Crystals.",
+        "Brass Pickaxe counts towards Crit Calc and scrap. Cheaper Chips and the Lucky Pit upgrades are included in your recommendations.",
+        "Added the Boost Pack to Cantina and updated the Crit Pack price and Luck Boost odds.",
+        "Added the holiday gifts, both boosted weekends, Red Kyber, New Year and Glacial to Events.",
+        "Red Kyber and rebirths 51–55 unlock on 26 December at 21:00 UTC. If your goal is 50, you’ll get the option to move it to 55."
+      ]
+    },
+    {
       "id": "2026-12-04-winter-rebirths",
       "date": "2026-12-04",
       "title": "Winter update, rebirths 41-50 and fixes",

@@ -55,6 +55,9 @@
     }
   ],
   "rewardImages": {
+    "B2EMO Base Paint": "assets/events/holiday-boosted/paint.png",
+    "Gold Gift": "assets/events/holiday-boosted/gold-present.png",
+    "3 Nova Crystals": "assets/events/nova-crystal.png",
     "B2EMO / B2-GFT costume": "assets/events/winter-2026/BT_GFT.png"
   }
 }

@@ -1,4 +1,4 @@
-import {variantRank,rebirthVariantReady,isActiveKyber,ACTIVE_KYBER} from './droid-rules.js?v=2026-12-04-iconics';
+import {variantRank,rebirthVariantReady,isActiveKyber,ACTIVE_KYBER} from './droid-rules.js?v=2026-12-23-syndicate';
 
 const copyKey=unit=>`${unit.source}:${unit.unit}`;
 const stored=unit=>['LOUNGE','FUSION','BUILD','FUSION_BUILD'].includes(unit.station||unit.preferred);

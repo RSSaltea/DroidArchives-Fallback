@@ -1,6 +1,6 @@
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
-import {tradeValue,tradeDifference,tradeMoney} from './trade-values.js?v=2026-11-08-shared';
-import {tradeVariantLabel} from './trade-rules.js?v=2026-11-08-shared';
+import {tradeValue,tradeDifference,tradeMoney} from './trade-values.js?v=2026-12-23-syndicate';
+import {tradeVariantLabel} from './trade-rules.js?v=2026-12-23-syndicate';
 export function mountTradeComparison(host,{droids,giving,receiving,picture=()=>'',leftLabel='You',rightLabel='Other player'}){
  if(!host)return;
  const catalogue=droids.filter(d=>tradeValue(d,'DEFAULT'));

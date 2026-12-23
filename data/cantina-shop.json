@@ -29,9 +29,9 @@
       "durationMinutes": 15,
       "description": "Increases the odds of higher-rarity droids appearing on the Sandcrawler conveyor.",
       "details": [
-        "Common: 55.78% → 51.28%",
-        "Rare: 31.87% → 29.30%",
-        "Epic: 7.97% → 7.33%",
+        "Common: 55.78% → 48.35%",
+        "Rare: 31.87% → 27.47%",
+        "Epic: 7.97% → 12.09%",
         "Legendary: 2.79% → 7.69%",
         "Mythic: 1.59% → 4.40%"
       ]
@@ -45,7 +45,20 @@
       "novaCost": 150,
       "novaUpgradeId": "crafting-boost-token",
       "durationMinutes": 15,
-      "description": "Boosts Droid Depot crafting speed and Pickaxe level for everyone in the session for 15 minutes."
+      "description": "Doubles Droid Depot crafting speed and pickaxe progress for everyone in the session for 15 minutes."
+    },
+    {
+      "id": "boost-pack",
+      "name": "Boost Pack",
+      "category": "boosts",
+      "icon": "assets/cantina-shop/DT_IIT_OfferBoostLuckyBundle_Icon.png",
+      "vbucksCost": 500,
+      "durationMinutes": 15,
+      "description": "Includes one Luck Boost and one Crafting Boost. Each starts immediately unless that boost is already active.",
+      "details": [
+        "Luck Boost improves the odds of Epic, Legendary and Mythic droids appearing on the Sandcrawler conveyor.",
+        "Crafting Boost doubles Droid Depot crafting speed and pickaxe progress."
+      ]
     },
     {
       "id": "huyang-bundle",
@@ -120,9 +133,9 @@
       "id": "crit-pack",
       "name": "Crit Pack",
       "category": "packs",
-      "vbucksCost": 3800,
+      "vbucksCost": 1900,
       "icon": "assets/cantina-shop/DT_IIT_OfferCritBundle_Icon.png",
-      "description": "A permanent bundle for Critical upgrades and effects.",
+      "description": "Permanent Critical upgrades and a visual effect. The shop applies a 50% discount to the regular 3,800 V-Bucks price.",
       "details": [
         "Special Crit visual effect when you get a Critical hit",
         "4 Levels of Critical Chance",

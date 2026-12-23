@@ -24,6 +24,7 @@ function optimise({units,preferred=['CHOPPER'],goals=['pickaxe'],assignments=[],
   const line=src.split(/\r?\n/).find(x=>x.startsWith(prefix));assert(line,prefix);vm.runInContext(line,ctx);
  }
  for(const name of ['droidAttributeValue','stabiliseProjectedPlacements','optimisedPlacements','fusionFreesSlots','fusionConsumesAll','optimisedPlacementsPass','planHonoured'])vm.runInContext(fn(name),ctx);
+ require('./app-rule-source.cjs').installPlacementRules(ctx,fn);
  // No fusion is planned in these layouts, so the pre-pass has nothing to consume.
  vm.runInContext('function optimiseFusionBatches(){return {batches:[],later:[],claimed:new Set()}}',ctx);
  return vm.runInContext('optimisedPlacements(base,plan)',ctx);

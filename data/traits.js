@@ -1,6 +1,6 @@
 export const TRAIT_DATA = {
-  "gameVersion": "1.37.0",
-  "checkedAt": "2026-10-31",
+  "gameVersion": "1.43.0",
+  "checkedAt": "2026-12-23",
   "costs": [
     {
       "rarity": "Common",
@@ -512,6 +512,23 @@ export const TRAIT_DATA = {
       "effect": "Full scrap repairs award 5 Upgrade Chips while equipped as a companion."
     },
     {
+      "id": 28,
+      "name": "Family Business",
+      "active_in": "Worker",
+      "values": {
+        "Rainbow": 1
+      },
+      "value_format": "Hidden",
+      "description": "Boss B9 doubles Syndicate Tokens from completed contracts while working.",
+      "exclusive_droids": [
+        "BOSS B9"
+      ],
+      "exclude_iconics": false,
+      "stat": null,
+      "multiplier": false,
+      "effect": "Boss B9 doubles Syndicate Tokens from completed contracts while working."
+    },
+    {
       "id": 29,
       "name": "On Retainer",
       "active_in": "Worker",
@@ -519,14 +536,14 @@ export const TRAIT_DATA = {
         "Rainbow": 1
       },
       "value_format": "Hidden",
-      "description": "Activates B1 Mercenary's 2x Cantina Rewards companion perk while working.",
+      "description": "B1 Mercenary doubles Kyber Crystal rewards from a work slot.",
       "exclusive_droids": [
         "B1 MERCENARY"
       ],
       "exclude_iconics": false,
       "stat": null,
       "multiplier": false,
-      "effect": "Activates B1 Mercenary's 2x Cantina Rewards companion perk while working."
+      "effect": "B1 Mercenary doubles Kyber Crystal rewards from a work slot."
     }
   ]
 };

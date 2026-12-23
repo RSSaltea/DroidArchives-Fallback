@@ -3,9 +3,9 @@ const root=path.resolve(__dirname,'..'),src=require('./app-rule-source.cjs')();
 const line=key=>src.split(/\r?\n/).find(s=>s.startsWith(key));
 const fn=key=>{const start=src.indexOf('function '+key+'(');assert(start>=0,key);let depth=0,end=src.indexOf('{',start);for(;end<src.length;end++){if(src[end]==='{')depth++;if(src[end]==='}'&&!--depth)return src.slice(start,end+1);}};
 const state={droids:JSON.parse(fs.readFileSync(path.join(root,'data/droids.json'))),fusion:JSON.parse(fs.readFileSync(path.join(root,'data/fusion.json'))),owned:[],droidex:[],novaUpgrades:{},rebirth:20,rebirths:{},cycle:0,superRebirthGoal:35};
-const sb={state,console,kyberIsReleased:()=>true,capacity:()=>1,rebirthGoal:()=>state.superRebirthGoal,futureRequirements:()=>state.requirements||[],rebirthTrackerStatus:(at,req)=>({selected:state.manualVariant,ready:state.manualReady})};vm.createContext(sb);
+const sb={state,console,...require('../fusion-inputs.js'),...require('../droid-rules.js'),...require('../syndicate-shop.js'),...require('../release-gate.js'),kyberIsReleased:()=>true,capacity:()=>1,rebirthGoal:()=>state.superRebirthGoal,futureRequirements:()=>state.requirements||[],rebirthTrackerStatus:(at,req)=>({selected:state.manualVariant,ready:state.manualReady})};vm.createContext(sb);
 for(const name of ['novaLevelFor','CHIP_COSTS','ACTIVE_KYBER','ALL_VARIANTS','VARIANTS','OWNED_VARIANTS','baseVariant','variantRank','RARITY_LADDER','isIconic','isFusion','fusionDroid','fusionRecipes','fusionRecipeWants','fusionKey','fusionRecipeFor','variantStep','rarityStep','nextVariant','nextRarity','fusionPower','lowestVariant','droidRarity','droidIncomeAt','droidexGapFor','PRODUCTIVE_STATIONS'])vm.runInContext(line('const '+name+'=')||line('let '+name+'='),sb);
-for(const name of ['fusionResultVariant','fusionRecipeSelection','normaliseFusionKeepRules','fusionReservedForUpgrade','fusionUpgradeTarget','chipsToVariant','normaliseNotificationPreferences','normaliseFusionPreferences','notificationCyclePlan','notificationRecommendations','fusionOutcome','fusionCountFrom','fusionBestVariant','fusionQualitySteps','fusionRaritySteps','fusionSpendFrom','fusionBestFrom','fusionChainFromSpares','typicalIncomeFor','droidexEntry'])vm.runInContext(fn(name),sb);
+for(const name of ['fusionResultVariant','fusionRecipeSelection','normaliseFusionRebirthRanges','fusionKeepRuleActive','normaliseFusionKeepRules','fusionReservedForUpgrade','fusionUpgradeTarget','chipsToVariant','normaliseNotificationPreferences','normaliseFusionPreferences','notificationCyclePlan','notificationRecommendations','fusionOutcome','fusionCountFrom','fusionBestVariant','fusionQualitySteps','fusionRaritySteps','fusionSpendFrom','fusionBestFrom','fusionChainFromSpares','typicalIncomeFor','droidexEntry'])vm.runInContext(fn(name),sb);
 const run=code=>vm.runInContext(code,sb);
 const requirements=[{droidName:'R6',variant:'GALACTIC',at:22},{droidName:'KX',variant:'STELLAR',at:34},{droidName:'RIC',variant:'GALACTIC',at:30},{droidName:'R6',variant:'STELLAR',at:35}];
 state.requirements=requirements;
@@ -82,7 +82,7 @@ assert.equal(m.eligible.find(x=>x.name==='RIC').needs.length,2);
 state.superRebirthGoal=12;assert(!run('notificationRecommendations().eligible').some(x=>x.name==='RIC'),'goal applies to both cycles');state.superRebirthGoal=35;
 state.cycle=1;state.notificationPreferences.cycles='next';state.rebirths[0]=state.rebirths[1];m=run('notificationRecommendations()');assert.equal(m.cyclePlan.nextCycle,0,'wraps after final configured cycle');assert(m.eligible.every(x=>x.needs.every(n=>n.cycle===0)));
 state.rebirths={1:[]};assert.equal(run('notificationRecommendations().eligible.length'),0,'do not invent unavailable next-cycle data');
-assert.equal(run("normaliseNotificationPreferences({startRebirth:99,cycles:'bad'}).startRebirth"),40);assert.equal(run("normaliseNotificationPreferences({startRebirth:0,cycles:'bad'}).cycles"),'current');
+assert.equal(run("normaliseNotificationPreferences({startRebirth:99,cycles:'bad'}).startRebirth"),sb.redKyberReleased()?55:50);assert.equal(run("normaliseNotificationPreferences({startRebirth:0,cycles:'bad'}).cycles"),'current');
 const cycleFiles=JSON.parse(fs.readFileSync(path.join(root,'data/rebirth-cycles/index.json'))).cycles;
 state.rebirths=Object.fromEntries(cycleFiles.map((file,i)=>[i,JSON.parse(fs.readFileSync(path.join(root,'data/rebirth-cycles',file)))]));
 state.cycle=0;state.notificationPreferences={cycles:'next',priority:'rare',startRebirth:11};state.novaUpgrades['droidex-notifications']=10;
@@ -203,7 +203,8 @@ assert.equal(chain(kybers,{goal:'variant'}).length,0,'a rarity roll cannot satis
 steps=chain([batch('SEN-TRI',3,'KYBER_GREEN')],{goal:'variant'});
 assert.equal(steps[0].out.name,'SEN-TRI');assert.equal(steps[0].out.variant,'KYBER_BLUE');
 assert.equal(chain([batch('SEN-TRI',3,'KYBER_BLUE')],{goal:'variant'})[0].out.variant,'KYBER_PURPLE');
-assert.equal(chain([batch('SEN-TRI',3,'KYBER_PURPLE')],{goal:'rarity'})[0].variant,'KYBER_PURPLE');
+const highestColour=sb.ACTIVE_KYBER.at(-1);
+assert.equal(chain([batch('SEN-TRI',3,highestColour)],{goal:'rarity'})[0].variant,highestColour);
 const greenMythics=[batch('KX',2,'KYBER_GREEN'),batch('CYCLENS',1,'KYBER_GREEN')];
 assert.equal(chain(greenMythics,{mythics:'variant'})[0].variant,'KYBER_BLUE','matching Green Mythics advance to a random Blue Mythic');
 assert.equal(chain(greenMythics,{mythics:'reroll'}).length,1,'explicit Mythic rerolls still permit Green');
@@ -212,7 +213,7 @@ assert.equal(steps[0].variant,'KYBER_GREEN','dormant colour ID is minus one');
 console.log('PASS: zero-income fusion goals, Kyber colour upgrades, mixed colours and exact input consumption');
 
 // Mythic rarity is capped: the mined rarity-average fallback raises the variant.
-for(const [from,to] of [['DEFAULT','GOLD'],['GOLD','DIAMOND'],['DIAMOND','RAINBOW'],['RAINBOW','BESKAR'],['BESKAR','GALACTIC'],['GALACTIC','STELLAR'],['STELLAR','KYBER'],['KYBER_GREEN','KYBER_BLUE'],['KYBER_BLUE','KYBER_PURPLE']]){
+for(const [from,to] of [['DEFAULT','GOLD'],['GOLD','DIAMOND'],['DIAMOND','RAINBOW'],['RAINBOW','BESKAR'],['BESKAR','GALACTIC'],['GALACTIC','STELLAR'],['STELLAR','KYBER'],...sb.ACTIVE_KYBER.slice(1).map((colour,i)=>[sb.ACTIVE_KYBER[i],colour])]){
  const inputs=[batch('RIC',2,from),batch('CYCLENS',1,from)];
  const result=chain(inputs,{goal:'rarity',mythics:'variant'});
  assert.equal(result.length,1,from);assert.equal(result[0].variant,to);assert.equal(result[0].rarity,'MYTHIC');assert.equal(result[0].out,null,'random identity must not be promised');assert.equal(result[0].variantUpgrade,true);
@@ -220,7 +221,7 @@ for(const [from,to] of [['DEFAULT','GOLD'],['GOLD','DIAMOND'],['DIAMOND','RAINBO
  sb.inputs=inputs.flatMap(p=>Array.from({length:p.qty},()=>({name:p.name,variant:p.variant})));
  assert.equal(run('fusionOutcome(inputs).variant'),to,'table preview and planner agree');
 }
-assert.equal(chain([batch('RIC',2,'KYBER_PURPLE'),batch('CYCLENS',1,'KYBER_PURPLE')],{mythics:'reroll'}).length,0,'Purple Mythics have no next rarity or live colour in the export');
+assert.equal(chain([batch('RIC',2,highestColour),batch('CYCLENS',1,highestColour)],{mythics:'reroll'}).length,0,'The top Kyber colour cannot upgrade any further at Mythic');
 assert.equal(chain([batch('RIC',2,'KYBER_BLUE'),batch('CYCLENS',1,'KYBER_GREEN')],{mythics:'reroll'}).length,0,'mixed Mythic colours cannot use the matching-colour fallback');
 console.log('PASS: random Mythic variant upgrades, exact Galactic RIC/CYCLENS regression, preference eligibility and capped colours');
 
@@ -245,7 +246,7 @@ assert.equal(chain([batch('KX',1),batch('IG',1),batch('RIC',1)],{mythics:'varian
 state.fusionKeepRules=[{name:'SEN-TRI',variant:'KYBER_GREEN',upgradeOnly:true}];
 assert.equal(chain([batch('SEN-TRI',2,'KYBER_GREEN'),batch('GUNRUNNER',1,'KYBER_GREEN')],{goal:'rarity'}).length,0);
 assert.equal(chain([batch('SEN-TRI',3,'KYBER_GREEN')],{goal:'rarity'})[0].out.variant,'KYBER_BLUE','specific upgrade overrides general rarity goal');
-assert.equal(run("fusionUpgradeTarget('KYBER')"),null);assert.equal(run("fusionUpgradeTarget('KYBER_PURPLE')"),null);
+assert.equal(run("fusionUpgradeTarget('KYBER')"),null);assert.equal(run("fusionUpgradeTarget('KYBER_PURPLE')"),'KYBER_YELLOW');assert.equal(run(`fusionUpgradeTarget('${highestColour}')`),null);
 console.log('PASS: exact upgrade reserves, overlapping rules, named recipes, next-variant results, preference precedence and removal');
 
 // October 31 export: named recipes precede Kyber rules; Scourge has Stellar power.

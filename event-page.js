@@ -1,7 +1,8 @@
-import {eventArtwork} from './event-artwork.js?v=2026-11-29-winter';
+import {eventArtwork} from './event-artwork.js?v=2026-12-23-syndicate';
 import {escapeHtml as escape} from './ui-text.js?v=2026-11-08-shared';
-import { scourgePanel, scourgeBossGuide } from './scourge.js?v=2026-11-08-shared';
+import { scourgePanel, scourgeBossGuide } from './scourge.js?v=2026-12-23-syndicate';
 import {eventWindow,scheduledEventStatus,eventSections,eventCountdown} from './event-schedule.js?v=2026-11-03-event-archive';
+import {ballDropStatus,newYearPanel} from './new-year.js?v=2026-12-23-syndicate';
 import { update135Panel } from './update-135.js?v=2026-10-31-prime';
 import {gonkArmyPanel,wireGonkArmyPanel} from './gonk-army.js?v=2026-10-18-mission-tools';
 import {EVENT_ID,EVENT_ITEMS,TREAT_ICON,treatDay,nextTreatReset,normaliseEventProgress,eventRoundStatus,eventWishlistTotals} from './event-data.js?v=2026-10-31-r2-crates';
@@ -14,13 +15,14 @@ function notificationStatus(){
   return 'Enable ready alerts to allow browser notifications.';
 }
 const eventDates=event=>{const {start,end}=eventWindow(event),options={day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'};return `${new Date(start).toLocaleString(undefined,options)} to ${new Date(end).toLocaleString(undefined,options)}`;};
+const eventClockStatus=event=>event.ballDrops?ballDropStatus(event):scheduledEventStatus(event);
 function eventDetails(event){
-  const guide=event.id==='scourge-boss'?scourgeBossGuide():event.id.startsWith('wg-22')?gonkArmyPanel():'';
+  const guide=event.ballDrops?newYearPanel(event):event.id==='scourge-boss'?scourgeBossGuide():event.id.startsWith('wg-22')?gonkArmyPanel():'';
   const rewards=(event.rewardGroups||[]).map(group=>`<section class="event-reward-group"><h3>${escape(group.title)}</h3><div class="event-reward-scroll"><table><thead><tr>${group.columns.map(label=>`<th>${escape(label)}</th>`).join('')}</tr></thead><tbody>${group.rows.map(row=>`<tr>${row.map(value=>`<td>${event.rewardImages?.[value]?`<img class="event-reward-icon" src="${escape(event.rewardImages[value])}" alt="">`:""}${escape(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
   return `<p>${escape(event.description||'')}</p>${event.details?.length?`<ul class="event-detail-list">${event.details.map(detail=>`<li>${escape(detail)}</li>`).join('')}</ul>`:''}${rewards}${guide}`;
 }
 function featuredEvent(event){
-  const status=scheduledEventStatus(event);
+  const status=eventClockStatus(event);
   return `<section class="event-panel event-featured" data-scheduled-event="${escape(event.id)}"><div class="event-section-heading"><div class="event-featured-title">${eventArtwork(event)}<div><p class="eyebrow" data-scheduled-state>${status.state==='active'?'Current event':'Upcoming event'}</p><h2>${escape(event.name)}</h2></div></div><div class="event-clock"><small data-scheduled-label>${status.label}</small><strong data-scheduled-countdown>${eventCountdown(status.remainingMs)}</strong></div></div><p class="event-dates">${escape(eventDates(event))}</p>${eventDetails(event)}</section>`;
 }
 export function eventPage({host,getProgress,setProgress,events=[]}){
@@ -54,7 +56,7 @@ export function eventPage({host,getProgress,setProgress,events=[]}){
     host.querySelectorAll('.gonk-army-panel').forEach(panel=>wireGonkArmyPanel(panel.parentElement));
     const renderedDay=treatDay();
     host.querySelectorAll('[data-event-archive]').forEach(el=>el.addEventListener('toggle',()=>{el.querySelector('.event-archive-action')?.replaceChildren(el.open?'Hide details':'View details');}));
-    host.querySelector('.event-page').refreshTreatDay=()=>{if(treatDay()!==renderedDay||events.map(event=>scheduledEventStatus(event).state).join(',')!==phase){render();return;}host.querySelectorAll('[data-scheduled-event]').forEach(el=>{const event=events.find(event=>event.id===el.dataset.scheduledEvent),status=scheduledEventStatus(event);el.querySelector('[data-scheduled-countdown]').textContent=eventCountdown(status.remainingMs);el.querySelector('[data-scheduled-label]').textContent=status.label;});};
+    host.querySelector('.event-page').refreshTreatDay=()=>{if(treatDay()!==renderedDay||events.map(event=>scheduledEventStatus(event).state).join(',')!==phase){render();return;}host.querySelectorAll('[data-scheduled-event]').forEach(el=>{const event=events.find(event=>event.id===el.dataset.scheduledEvent),status=eventClockStatus(event);el.querySelector('[data-scheduled-countdown]').textContent=eventCountdown(status.remainingMs);el.querySelector('[data-scheduled-label]').textContent=status.label;});};
     host.querySelectorAll('[data-event-visit]').forEach(input=>input.onchange=()=>{const current=normaliseEventProgress(getProgress()),checks=[...current[input.dataset.eventVisit]];checks[Number(input.dataset.index)]=input.checked;update({[input.dataset.eventVisit]:checks,visitDay:treatDay()});});
     host.querySelector('[data-event-start]').onclick=()=>update({visitDay:treatDay(),baseVisits:[],outskirtsVisits:[]});
     host.querySelector('[data-event-alerts]').onclick=async()=>{if(normaliseEventProgress(getProgress()).alerts){update({alerts:false});return;}const current=getProgress();update({alerts:true,visitDay:treatDay()});if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission();}catch{}if(getProgress().eventId===current.eventId&&host.querySelector('.event-page'))host.querySelector('#eventAlertStatus').textContent=notificationStatus()+' Keep Droid Archives open for alerts; a sleeping tab checks when you return.';}};

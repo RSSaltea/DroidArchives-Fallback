@@ -1,4 +1,4 @@
-import {traitAmount} from './traits.js?v=2026-12-04-iconics';
+import {traitAmount} from './traits.js?v=2026-12-23-syndicate';
 // Plans the walk that turns the current Base into the optimised one.
 //
 // The game gives a droid six commands, all issued standing next to it: Work,

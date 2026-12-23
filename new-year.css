@@ -1,0 +1,10 @@
+.event-page .new-year-rewards{display:grid;gap:16px;margin-top:12px;min-width:0}
+.event-page .new-year-rewards p{margin:0;line-height:1.55}
+.event-page .new-year-rewards>div{display:flex;gap:16px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.new-year-rewards img{object-fit:contain;flex:none}
+.new-year-rewards strong{display:flex;align-items:center;gap:8px}
+.event-page .new-year-rewards strong+p{margin-top:6px}
+@media(max-width:540px){
+  .event-page .new-year-rewards>div{align-items:flex-start;gap:12px}
+  .new-year-rewards>div>img{width:40px;height:40px}
+}

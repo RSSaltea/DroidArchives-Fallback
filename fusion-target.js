@@ -1,4 +1,4 @@
-import {RARITY_LADDER as ladder,OWNED_VARIANTS as variants,baseVariant,variantRank,isActiveKyber,variantLabel,kyberActivationCost} from './droid-rules.js?v=2026-12-04-iconics';
+import {RARITY_LADDER as ladder,OWNED_VARIANTS as variants,baseVariant,variantRank,isActiveKyber,variantLabel,kyberActivationCost} from './droid-rules.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 import {fusionInputEligible} from './fusion-inputs.js?v=2026-11-29-owned-fusions';
 const label=variantLabel;

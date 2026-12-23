@@ -1,0 +1,16 @@
+{
+  "id": "holiday-boosted-2026-12-19",
+  "name": "Holiday Boosted Weekend",
+  "category": "Weekend event",
+  "description": "The December weekend doubled Credits, Upgrade Chips and Kyber Crystals. Gold Presents offered three droid costumes, Holiday Gift Paint, currency, boosts and shop bundles.",
+  "startsAt": "2026-12-19T21:00:00Z",
+  "endsAt": "2026-12-20T21:00:00Z",
+  "durationHours": 24,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/holiday-boosted/banner.png",
+  "details": [
+    "The Event Pass raised all three bonuses to 3× and cut the time between Gold Presents from 60 to 30 minutes.",
+    "The chance of a missing cosmetic started at 40% and rose by 20 percentage points after each miss."
+  ]
+}

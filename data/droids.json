@@ -88,6 +88,13 @@
         "sellCredits": 23940.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 34200.0,
+        "income": 337.92,
+        "craftingSeconds": 1206.36,
+        "sellCredits": 23940.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 30400,
         "income": 57.6,
@@ -111,6 +118,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/MOUSE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/MOUSE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/MOUSE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MOUSE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/MOUSE_SCOURGE.png"
     }
   },
@@ -203,6 +211,13 @@
         "sellCredits": 27720.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 39600.0,
+        "income": 337.92,
+        "craftingSeconds": 1206.36,
+        "sellCredits": 27720.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 35200,
         "income": 57.6,
@@ -226,6 +241,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/PIT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/PIT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/PIT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/PIT_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/PIT_SCOURGE.png"
     }
   },
@@ -318,6 +334,13 @@
         "sellCredits": 75600.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 108000.0,
+        "income": 675.84,
+        "craftingSeconds": 1332.72,
+        "sellCredits": 75600.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 96000,
         "income": 115.2,
@@ -341,6 +364,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/GONK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/GONK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/GONK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/GONK_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/GONK_SCOURGE.png"
     }
   },
@@ -433,6 +457,13 @@
         "sellCredits": 50400.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 72000.0,
+        "income": 506.88,
+        "craftingSeconds": 1269.54,
+        "sellCredits": 50400.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 64000,
         "income": 86.4,
@@ -456,6 +487,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/CB_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/CB_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/CB_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/CB_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/CB_SCOURGE.png"
     }
   },
@@ -548,6 +580,13 @@
         "sellCredits": 50400.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 72000.0,
+        "income": 506.88,
+        "craftingSeconds": 1269.54,
+        "sellCredits": 50400.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 64000,
         "income": 86.4,
@@ -571,6 +610,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R3_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R3_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R3_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R3_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R3_SCOURGE.png"
     }
   },
@@ -663,6 +703,13 @@
         "sellCredits": 50400.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 72000.0,
+        "income": 506.88,
+        "craftingSeconds": 1269.54,
+        "sellCredits": 50400.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 64000,
         "income": 86.4,
@@ -686,6 +733,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R5_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R5_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R5_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R5_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R5_SCOURGE.png"
     }
   },
@@ -778,6 +826,13 @@
         "sellCredits": 75600.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 108000.0,
+        "income": 675.84,
+        "craftingSeconds": 1332.72,
+        "sellCredits": 75600.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 96000,
         "income": 115.2,
@@ -801,6 +856,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R8_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R8_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R8_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R8_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R8_SCOURGE.png"
     }
   },
@@ -893,6 +949,13 @@
         "sellCredits": 126000.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 180000.0,
+        "income": 1013.76,
+        "craftingSeconds": 1459.08,
+        "sellCredits": 126000.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 160000,
         "income": 172.8,
@@ -916,6 +979,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/IMPERIAL_PROBE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/IMPERIAL_PROBE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/IMPERIAL_PROBE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/IMPERIAL_PROBE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/IMPERIAL_PROBE_SCOURGE.png"
     }
   },
@@ -1008,6 +1072,13 @@
         "sellCredits": 100800.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 144000.0,
+        "income": 844.8,
+        "craftingSeconds": 1395.9,
+        "sellCredits": 100800.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 128000,
         "income": 144,
@@ -1031,6 +1102,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B1_BATTLE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B1_BATTLE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B1_BATTLE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B1_BATTLE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B1_BATTLE_SCOURGE.png"
     }
   },
@@ -1123,6 +1195,13 @@
         "sellCredits": 75600.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 108000.0,
+        "income": 506.88,
+        "craftingSeconds": 1269.54,
+        "sellCredits": 75600.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 96000,
         "income": 86.4,
@@ -1146,6 +1225,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/DRK-1_PROBE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/DRK-1_PROBE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/DRK-1_PROBE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/DRK-1_PROBE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/DRK-1_PROBE_SCOURGE.png"
     }
   },
@@ -1238,6 +1318,13 @@
         "sellCredits": 100800.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 144000.0,
+        "income": 675.84,
+        "craftingSeconds": 1332.72,
+        "sellCredits": 100800.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 128000,
         "income": 115.2,
@@ -1261,6 +1348,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/ID10_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/ID10_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/ID10_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ID10_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/ID10_SCOURGE.png"
     }
   },
@@ -1353,6 +1441,13 @@
         "sellCredits": 630000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 900000.0,
+        "income": 2534.4,
+        "craftingSeconds": 2027.7,
+        "sellCredits": 630000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 800000,
         "income": 432,
@@ -1376,6 +1471,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/BDX_EXPLORER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/BDX_EXPLORER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/BDX_EXPLORER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BDX_EXPLORER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/BDX_EXPLORER_SCOURGE.png"
     }
   },
@@ -1468,6 +1564,13 @@
         "sellCredits": 2217600.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 3168000.0,
+        "income": 7096.32,
+        "craftingSeconds": 3733.56,
+        "sellCredits": 2217600.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 2816000,
         "income": 1209.6,
@@ -1491,6 +1594,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/ARG_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/ARG_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/ARG_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ARG_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/ARG_SCOURGE.png"
     }
   },
@@ -1583,6 +1687,13 @@
         "sellCredits": 2520000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 3600000.0,
+        "income": 7772.16,
+        "craftingSeconds": 3986.28,
+        "sellCredits": 2520000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 3200000,
         "income": 1324.8,
@@ -1606,6 +1717,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/SENATE_HOVERCAM_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/SENATE_HOVERCAM_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/SENATE_HOVERCAM_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SENATE_HOVERCAM_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/SENATE_HOVERCAM_SCOURGE.png"
     }
   },
@@ -1698,6 +1810,13 @@
         "sellCredits": 3276000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 4680000.0,
+        "income": 9799.68,
+        "craftingSeconds": 4744.44,
+        "sellCredits": 3276000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 4160000,
         "income": 1670.4,
@@ -1721,6 +1840,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B-U4D_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B-U4D_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B-U4D_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B-U4D_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B-U4D_SCOURGE.png"
     }
   },
@@ -1813,6 +1933,13 @@
         "sellCredits": 1083600.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 1548000.0,
+        "income": 3886.08,
+        "craftingSeconds": 2533.14,
+        "sellCredits": 1083600.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 1376000,
         "income": 662.4,
@@ -1836,6 +1963,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/BAL-CORE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/BAL-CORE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/BAL-CORE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BAL-CORE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/BAL-CORE_SCOURGE.png"
     }
   },
@@ -1928,6 +2056,13 @@
         "sellCredits": 1562400.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 2232000.0,
+        "income": 5237.76,
+        "craftingSeconds": 3038.58,
+        "sellCredits": 1562400.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 1984000,
         "income": 892.8,
@@ -1951,6 +2086,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/ROLL-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/ROLL-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/ROLL-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ROLL-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/ROLL-R_SCOURGE.png"
     }
   },
@@ -2043,6 +2179,13 @@
         "sellCredits": 756000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 1080000.0,
+        "income": 2872.32,
+        "craftingSeconds": 2154.06,
+        "sellCredits": 756000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 960000,
         "income": 489.6,
@@ -2066,6 +2209,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/2BB_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/2BB_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/2BB_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/2BB_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/2BB_SCOURGE.png"
     }
   },
@@ -2158,6 +2302,13 @@
         "sellCredits": 1864800.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 2664000.0,
+        "income": 6082.56,
+        "craftingSeconds": 3354.48,
+        "sellCredits": 1864800.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 2368000,
         "income": 1036.8,
@@ -2181,6 +2332,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/A-LT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/A-LT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/A-LT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/A-LT_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/A-LT_SCOURGE.png"
     }
   },
@@ -2273,6 +2425,13 @@
         "sellCredits": 2772000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 3960000.0,
+        "income": 8448.0,
+        "craftingSeconds": 4239.0,
+        "sellCredits": 2772000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 3520000,
         "income": 1440,
@@ -2296,6 +2455,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R4_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R4_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R4_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R4_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R4_SCOURGE.png"
     }
   },
@@ -2388,6 +2548,13 @@
         "sellCredits": 3024000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 4320000.0,
+        "income": 9123.84,
+        "craftingSeconds": 4491.72,
+        "sellCredits": 3024000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 3840000,
         "income": 1555.2,
@@ -2411,6 +2578,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R9_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R9_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R9_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R9_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R9_SCOURGE.png"
     }
   },
@@ -2503,6 +2671,13 @@
         "sellCredits": 3780000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 5400000.0,
+        "income": 11151.36,
+        "craftingSeconds": 5249.88,
+        "sellCredits": 3780000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 4800000,
         "income": 1900.8,
@@ -2526,6 +2701,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B1_SECURITY_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B1_SECURITY_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B1_SECURITY_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B1_SECURITY_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B1_SECURITY_SCOURGE.png"
     }
   },
@@ -2618,6 +2794,13 @@
         "sellCredits": 907200.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 1296000.0,
+        "income": 3041.28,
+        "craftingSeconds": 2217.24,
+        "sellCredits": 907200.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 1152000,
         "income": 518.4,
@@ -2641,6 +2824,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/NAV-EX_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/NAV-EX_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/NAV-EX_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/NAV-EX_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/NAV-EX_SCOURGE.png"
     }
   },
@@ -2733,6 +2917,13 @@
         "sellCredits": 1310400.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 1872000.0,
+        "income": 4561.92,
+        "craftingSeconds": 2785.86,
+        "sellCredits": 1310400.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 1664000,
         "income": 777.6,
@@ -2756,6 +2947,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/VECT-ARM_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/VECT-ARM_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/VECT-ARM_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/VECT-ARM_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/VECT-ARM_SCOURGE.png"
     }
   },
@@ -2848,6 +3040,13 @@
         "sellCredits": 3528000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 5040000.0,
+        "income": 10475.52,
+        "craftingSeconds": 4997.16,
+        "sellCredits": 3528000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 4480000,
         "income": 1785.6,
@@ -2871,6 +3070,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/HOV-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/HOV-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/HOV-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/HOV-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/HOV-R_SCOURGE.png"
     }
   },
@@ -2963,6 +3163,13 @@
         "sellCredits": 2835000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 4050000000.0,
+        "income": 50688.0,
+        "craftingSeconds": 8661.6,
+        "sellCredits": 2835000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 877500000,
         "income": 8640,
@@ -2986,6 +3193,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/GROUNDMECH_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/GROUNDMECH_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/GROUNDMECH_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/GROUNDMECH_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/GROUNDMECH_SCOURGE.png"
     }
   },
@@ -3078,6 +3286,13 @@
         "sellCredits": 6615000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 9450000000.0,
+        "income": 101376.0,
+        "craftingSeconds": 16243.2,
+        "sellCredits": 6615000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 2047500000,
         "income": 17280,
@@ -3101,6 +3316,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/LO_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/LO_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/LO_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LO_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/LO_SCOURGE.png"
     }
   },
@@ -3193,6 +3409,13 @@
         "sellCredits": 17009999999.999998,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 24300000000.0,
+        "income": 240768.0,
+        "craftingSeconds": 37092.6,
+        "sellCredits": 17009999999.999998,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 5265000000,
         "income": 41040,
@@ -3216,6 +3439,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/AMP_WALKER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/AMP_WALKER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/AMP_WALKER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/AMP_WALKER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/AMP_WALKER_SCOURGE.png"
     }
   },
@@ -3308,6 +3532,13 @@
         "sellCredits": 15119999999.999998,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 21600000000.0,
+        "income": 215424.0,
+        "craftingSeconds": 33301.8,
+        "sellCredits": 15119999999.999998,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 4680000000,
         "income": 36720,
@@ -3331,6 +3562,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/SEN-TRI_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/SEN-TRI_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/SEN-TRI_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SEN-TRI_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/SEN-TRI_SCOURGE.png"
     }
   },
@@ -3423,6 +3655,13 @@
         "sellCredits": 11340000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 16200000000.0,
+        "income": 164736.0,
+        "craftingSeconds": 25720.2,
+        "sellCredits": 11340000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 3510000000,
         "income": 28080,
@@ -3446,6 +3685,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/OPTI-POD_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/OPTI-POD_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/OPTI-POD_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/OPTI-POD_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/OPTI-POD_SCOURGE.png"
     }
   },
@@ -3538,6 +3778,13 @@
         "sellCredits": 19845000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 28350000000.0,
+        "income": 278784.0,
+        "craftingSeconds": 42778.8,
+        "sellCredits": 19845000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 6142500000,
         "income": 47520,
@@ -3561,6 +3808,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/GUNRUNNER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/GUNRUNNER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/GUNRUNNER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/GUNRUNNER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/GUNRUNNER_SCOURGE.png"
     }
   },
@@ -3653,6 +3901,13 @@
         "sellCredits": 3780000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 5400000000.0,
+        "income": 63360.0,
+        "craftingSeconds": 10557.0,
+        "sellCredits": 3780000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 1170000000,
         "income": 10800,
@@ -3676,6 +3931,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/BB_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/BB_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/BB_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BB_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/BB_SCOURGE.png"
     }
   },
@@ -3768,6 +4024,13 @@
         "sellCredits": 14175000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 20250000000.0,
+        "income": 202752.0,
+        "craftingSeconds": 31406.4,
+        "sellCredits": 14175000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 4387500000,
         "income": 34560,
@@ -3791,6 +4054,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R2_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R2_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R2_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R2_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R2_SCOURGE.png"
     }
   },
@@ -3883,6 +4147,13 @@
         "sellCredits": 8504999999.999999,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 12150000000.0,
+        "income": 126720.0,
+        "craftingSeconds": 20034.0,
+        "sellCredits": 8504999999.999999,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 2632500000,
         "income": 21600,
@@ -3906,6 +4177,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R6_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R6_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R6_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R6_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R6_SCOURGE.png"
     }
   },
@@ -3998,6 +4270,13 @@
         "sellCredits": 9450000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 13500000000.0,
+        "income": 139392.0,
+        "craftingSeconds": 21929.4,
+        "sellCredits": 9450000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 2925000000,
         "income": 23760,
@@ -4021,6 +4300,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/TRAK-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/TRAK-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/TRAK-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/TRAK-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/TRAK-R_SCOURGE.png"
     }
   },
@@ -4113,6 +4393,13 @@
         "sellCredits": 4725000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 6750000000.0,
+        "income": 76032.0,
+        "craftingSeconds": 12452.4,
+        "sellCredits": 4725000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 1462500000,
         "income": 12960,
@@ -4136,6 +4423,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/ORB-WALKER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/ORB-WALKER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/ORB-WALKER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ORB-WALKER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/ORB-WALKER_SCOURGE.png"
     }
   },
@@ -4228,6 +4516,13 @@
         "sellCredits": 5670000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 8100000000.0,
+        "income": 88704.0,
+        "craftingSeconds": 14347.8,
+        "sellCredits": 5670000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 1755000000,
         "income": 15120,
@@ -4251,6 +4546,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/UTIL-TEC_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/UTIL-TEC_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/UTIL-TEC_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/UTIL-TEC_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/UTIL-TEC_SCOURGE.png"
     }
   },
@@ -4343,6 +4639,13 @@
         "sellCredits": 18900000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 27000000000.0,
+        "income": 253440.0,
+        "craftingSeconds": 38988.0,
+        "sellCredits": 18900000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 5850000000,
         "income": 43200,
@@ -4366,6 +4669,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B1_HEAVY_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B1_HEAVY_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B1_HEAVY_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B1_HEAVY_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B1_HEAVY_SCOURGE.png"
     }
   },
@@ -4458,6 +4762,13 @@
         "sellCredits": 12285000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 17550000000.0,
+        "income": 177408.0,
+        "craftingSeconds": 27615.6,
+        "sellCredits": 12285000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 3802500000,
         "income": 30240,
@@ -4481,6 +4792,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B2_SUPER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B2_SUPER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B2_SUPER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B2_SUPER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B2_SUPER_SCOURGE.png"
     }
   },
@@ -4573,6 +4885,13 @@
         "sellCredits": 10395000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 14850000000.0,
+        "income": 152064.0,
+        "craftingSeconds": 23824.8,
+        "sellCredits": 10395000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 3217500000,
         "income": 25920,
@@ -4596,6 +4915,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B2_HEAVY_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B2_HEAVY_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B2_HEAVY_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B2_HEAVY_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B2_HEAVY_SCOURGE.png"
     }
   },
@@ -4688,6 +5008,13 @@
         "sellCredits": 16064999999.999998,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 22950000000.0,
+        "income": 228096.0,
+        "craftingSeconds": 35197.2,
+        "sellCredits": 16064999999.999998,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 4972500000,
         "income": 38880,
@@ -4711,6 +5038,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/STRIKE-ORB_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/STRIKE-ORB_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/STRIKE-ORB_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/STRIKE-ORB_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/STRIKE-ORB_SCOURGE.png"
     }
   },
@@ -4803,6 +5131,13 @@
         "sellCredits": 7559999999.999999,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 10800000000.0,
+        "income": 114048.0,
+        "craftingSeconds": 18138.6,
+        "sellCredits": 7559999999.999999,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 2340000000,
         "income": 19440,
@@ -4826,6 +5161,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/HAUL-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/HAUL-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/HAUL-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/HAUL-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/HAUL-R_SCOURGE.png"
     }
   },
@@ -4918,6 +5254,13 @@
         "sellCredits": 13230000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 18900000000.0,
+        "income": 190080.0,
+        "craftingSeconds": 29511.0,
+        "sellCredits": 13230000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 4095000000,
         "income": 32400,
@@ -4941,6 +5284,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/LNG-SHOT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/LNG-SHOT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/LNG-SHOT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LNG-SHOT_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/LNG-SHOT_SCOURGE.png"
     }
   },
@@ -5033,6 +5377,13 @@
         "sellCredits": 1339800000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 1914000000000.0,
+        "income": 769824.0,
+        "craftingSeconds": 62490.96,
+        "sellCredits": 1339800000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 414700000000,
         "income": 131220,
@@ -5056,6 +5407,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/PROTO-ROLLER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/PROTO-ROLLER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/PROTO-ROLLER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/PROTO-ROLLER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/PROTO-ROLLER_SCOURGE.png"
     }
   },
@@ -5148,6 +5500,13 @@
         "sellCredits": 1766100000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2523000000000.0,
+        "income": 985248.0,
+        "craftingSeconds": 79675.92,
+        "sellCredits": 1766100000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 546650000000,
         "income": 167940,
@@ -5171,6 +5530,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/MECHA-DROID_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/MECHA-DROID_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/MECHA-DROID_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MECHA-DROID_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/MECHA-DROID_SCOURGE.png"
     }
   },
@@ -5263,6 +5623,13 @@
         "sellCredits": 2253300000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 3219000000000.0,
+        "income": 1188000.0,
+        "craftingSeconds": 95850.0,
+        "sellCredits": 2253300000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 697450000000,
         "income": 202500,
@@ -5286,6 +5653,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/MONO-WALKER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/MONO-WALKER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/MONO-WALKER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MONO-WALKER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/MONO-WALKER_SCOURGE.png"
     }
   },
@@ -5378,6 +5746,13 @@
         "sellCredits": 1705200000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2436000000000.0,
+        "income": 1029600.0,
+        "craftingSeconds": 83214.0,
+        "sellCredits": 1705200000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 527800000000,
         "income": 175500,
@@ -5401,6 +5776,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/BB9_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/BB9_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/BB9_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BB9_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/BB9_SCOURGE.png"
     }
   },
@@ -5493,6 +5869,13 @@
         "sellCredits": 2253300000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 3219000000000.0,
+        "income": 1188000.0,
+        "craftingSeconds": 95850.0,
+        "sellCredits": 2253300000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 697450000000,
         "income": 202500,
@@ -5516,6 +5899,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/R7_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/R7_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/R7_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/R7_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/R7_SCOURGE.png"
     }
   },
@@ -5608,6 +5992,13 @@
         "sellCredits": 1887900000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2697000000000.0,
+        "income": 1032768.0,
+        "craftingSeconds": 83466.72,
+        "sellCredits": 1887900000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 584350000000,
         "income": 176040,
@@ -5631,6 +6022,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/B2-RP_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/B2-RP_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/B2-RP_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/B2-RP_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/B2-RP_SCOURGE.png"
     }
   },
@@ -5723,6 +6115,13 @@
         "sellCredits": 1827000000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2610000000000.0,
+        "income": 997920.0,
+        "craftingSeconds": 80686.8,
+        "sellCredits": 1827000000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 565500000000,
         "income": 170100,
@@ -5746,6 +6145,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/CYCLO-GRAV_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/CYCLO-GRAV_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/CYCLO-GRAV_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/CYCLO-GRAV_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/CYCLO-GRAV_SCOURGE.png"
     }
   },
@@ -5838,6 +6238,13 @@
         "sellCredits": 2253300000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 3219000000000.0,
+        "income": 1188000.0,
+        "craftingSeconds": 95850.0,
+        "sellCredits": 2253300000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 697450000000,
         "income": 202500,
@@ -5861,6 +6268,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/OPTI-STRIKE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/OPTI-STRIKE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/OPTI-STRIKE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/OPTI-STRIKE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/OPTI-STRIKE_SCOURGE.png"
     }
   },
@@ -5953,6 +6361,13 @@
         "sellCredits": 21168000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 30240000000000.0,
+        "income": 2904000.0,
+        "craftingSeconds": 187920.0,
+        "sellCredits": 21168000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 6552000000000,
         "income": 492800,
@@ -5976,6 +6391,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/SNOW_MOUSE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/SNOW_MOUSE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/SNOW_MOUSE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SNOW_MOUSE_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/SNOW_MOUSE_SCOURGE.png"
     }
   },
@@ -6068,6 +6484,13 @@
         "sellCredits": 23990400000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 34272000000000.0,
+        "income": 3366000.0,
+        "craftingSeconds": 205560.0,
+        "sellCredits": 23990400000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 7425600000000,
         "income": 571200,
@@ -6091,6 +6514,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/RIC_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/RIC_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/RIC_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/RIC_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/RIC_SCOURGE.png"
     }
   },
@@ -6183,6 +6607,13 @@
         "sellCredits": 35280000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 50400000000000.0,
+        "income": 4752000.0,
+        "craftingSeconds": 258480.0,
+        "sellCredits": 35280000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 10920000000000,
         "income": 806400,
@@ -6206,6 +6637,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/LOADLIFTER_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/LOADLIFTER_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/LOADLIFTER_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LOADLIFTER_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/LOADLIFTER_SCOURGE.png"
     }
   },
@@ -6298,6 +6730,13 @@
         "sellCredits": 29635200000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 42336000000000.0,
+        "income": 4290000.0,
+        "craftingSeconds": 240840.0,
+        "sellCredits": 29635200000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 9172800000000,
         "income": 728000,
@@ -6321,6 +6760,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/LEP_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/LEP_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/LEP_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LEP_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/LEP_SCOURGE.png"
     }
   },
@@ -6413,6 +6853,13 @@
         "sellCredits": 26812800000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 38304000000000.0,
+        "income": 3828000.0,
+        "craftingSeconds": 223200.0,
+        "sellCredits": 26812800000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 8299200000000,
         "income": 649600,
@@ -6436,6 +6883,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/RIC-1200_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/RIC-1200_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/RIC-1200_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/RIC-1200_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/RIC-1200_SCOURGE.png"
     }
   },
@@ -6528,6 +6976,13 @@
         "sellCredits": 26812800000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 38304000000000.0,
+        "income": 3828000.0,
+        "craftingSeconds": 223200.0,
+        "sellCredits": 26812800000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 8299200000000,
         "income": 649600,
@@ -6551,6 +7006,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/DRFT-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/DRFT-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/DRFT-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/DRFT-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/DRFT-R_SCOURGE.png"
     }
   },
@@ -6643,6 +7099,13 @@
         "sellCredits": 21168000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 30240000000000.0,
+        "income": 2904000.0,
+        "craftingSeconds": 187920.0,
+        "sellCredits": 21168000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 6552000000000,
         "income": 492800,
@@ -6666,6 +7129,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/CYCLENS_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/CYCLENS_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/CYCLENS_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/CYCLENS_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/CYCLENS_SCOURGE.png"
     }
   },
@@ -6758,6 +7222,13 @@
         "sellCredits": 35280000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 50400000000000.0,
+        "income": 4752000.0,
+        "craftingSeconds": 258480.0,
+        "sellCredits": 35280000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 10920000000000,
         "income": 806400,
@@ -6781,6 +7252,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/MO-TRAK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/MO-TRAK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/MO-TRAK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MO-TRAK_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/MO-TRAK_SCOURGE.png"
     }
   },
@@ -6873,6 +7345,13 @@
         "sellCredits": 29635200000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 42336000000000.0,
+        "income": 4290000.0,
+        "craftingSeconds": 240840.0,
+        "sellCredits": 29635200000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 9172800000000,
         "income": 728000,
@@ -6896,6 +7375,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/TRI-TEK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/TRI-TEK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/TRI-TEK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/TRI-TEK_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/TRI-TEK_SCOURGE.png"
     }
   },
@@ -6988,6 +7468,13 @@
         "sellCredits": 26812800000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 38304000000000.0,
+        "income": 3828000.0,
+        "craftingSeconds": 223200.0,
+        "sellCredits": 26812800000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 8299200000000,
         "income": 649600,
@@ -7011,6 +7498,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/IG_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/IG_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/IG_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/IG_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/IG_SCOURGE.png"
     }
   },
@@ -7103,6 +7591,13 @@
         "sellCredits": 35280000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 50400000000000.0,
+        "income": 4752000.0,
+        "craftingSeconds": 258480.0,
+        "sellCredits": 35280000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 10920000000000,
         "income": 806400,
@@ -7126,6 +7621,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/KX_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/KX_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/KX_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/KX_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/KX_SCOURGE.png"
     }
   },
@@ -7574,6 +8070,13 @@
         "sellCredits": 8190000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 11700000.0,
+        "income": 12165.12,
+        "craftingSeconds": 5628.96,
+        "sellCredits": 8190000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 10400000,
         "income": 2073.6,
@@ -7597,6 +8100,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/WHL-EX_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/WHL-EX_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/WHL-EX_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/WHL-EX_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/WHL-EX_SCOURGE.png"
     }
   },
@@ -7690,6 +8194,13 @@
         "sellCredits": 8190000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 11700000.0,
+        "income": 12165.12,
+        "craftingSeconds": 5628.96,
+        "sellCredits": 8190000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 10400000,
         "income": 2073.6,
@@ -7713,6 +8224,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/ZRO-TEC_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/ZRO-TEC_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/ZRO-TEC_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ZRO-TEC_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/ZRO-TEC_SCOURGE.png"
     }
   },
@@ -7806,6 +8318,13 @@
         "sellCredits": 8190000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 11700000.0,
+        "income": 12165.12,
+        "craftingSeconds": 5628.96,
+        "sellCredits": 8190000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 10400000,
         "income": 2073.6,
@@ -7829,6 +8348,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/BTL-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/BTL-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/BTL-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BTL-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/BTL-R_SCOURGE.png"
     }
   },
@@ -7922,6 +8442,13 @@
         "sellCredits": 42840000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 61200000000.0,
+        "income": 456192.0,
+        "craftingSeconds": 69314.4,
+        "sellCredits": 42840000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 13260000000,
         "income": 77760,
@@ -7945,6 +8472,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/N-UL_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/N-UL_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/N-UL_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/N-UL_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/N-UL_SCOURGE.png"
     }
   },
@@ -8038,6 +8566,13 @@
         "sellCredits": 42840000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 61200000000.0,
+        "income": 456192.0,
+        "craftingSeconds": 69314.4,
+        "sellCredits": 42840000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 13260000000,
         "income": 77760,
@@ -8061,6 +8596,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/SCRP-R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/SCRP-R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/SCRP-R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SCRP-R_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/SCRP-R_SCOURGE.png"
     }
   },
@@ -8154,6 +8690,13 @@
         "sellCredits": 41737500000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 59625000000.0,
+        "income": 437184.0,
+        "craftingSeconds": 66471.3,
+        "sellCredits": 41737500000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 12918750000,
         "income": 74520,
@@ -8177,6 +8720,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/ARM-CORE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/ARM-CORE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/ARM-CORE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ARM-CORE_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/ARM-CORE_SCOURGE.png"
     }
   },
@@ -8270,6 +8814,13 @@
         "sellCredits": 41580000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 59400000000.0,
+        "income": 456192.0,
+        "craftingSeconds": 69314.4,
+        "sellCredits": 41580000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 12870000000,
         "income": 77760,
@@ -8293,6 +8844,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/OPT-AR_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/OPT-AR_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/OPT-AR_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/OPT-AR_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/OPT-AR_SCOURGE.png"
     }
   },
@@ -8386,6 +8938,13 @@
         "sellCredits": 4384799999999.9995,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6264000000000.0,
+        "income": 1782000.0,
+        "craftingSeconds": 133740.0,
+        "sellCredits": 4384799999999.9995,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1357200000000,
         "income": 303750,
@@ -8409,6 +8968,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/RO-TOR_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/RO-TOR_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/RO-TOR_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/RO-TOR_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/RO-TOR_SCOURGE.png"
     }
   },
@@ -8502,6 +9062,13 @@
         "sellCredits": 4872000000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6960000000000.0,
+        "income": 1900800.0,
+        "craftingSeconds": 137520.0,
+        "sellCredits": 4872000000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1508000000000,
         "income": 324000,
@@ -8525,6 +9092,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/FUS-3_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/FUS-3_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/FUS-3_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/FUS-3_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/FUS-3_SCOURGE.png"
     }
   },
@@ -8618,6 +9186,13 @@
         "sellCredits": 4872000000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6960000000000.0,
+        "income": 1900800.0,
+        "craftingSeconds": 137520.0,
+        "sellCredits": 4872000000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1508000000000,
         "income": 324000,
@@ -8641,6 +9216,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/QIK-BIT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/QIK-BIT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/QIK-BIT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/QIK-BIT_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/QIK-BIT_SCOURGE.png"
     }
   },
@@ -8734,6 +9310,13 @@
         "sellCredits": 4872000000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6960000000000.0,
+        "income": 1900800.0,
+        "craftingSeconds": 137520.0,
+        "sellCredits": 4872000000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1508000000000,
         "income": 324000,
@@ -8757,6 +9340,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/ORB-XL_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/ORB-XL_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/ORB-XL_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ORB-XL_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/ORB-XL_SCOURGE.png"
     }
   },
@@ -8850,6 +9434,13 @@
         "sellCredits": 42336000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 60480000000000.0,
+        "income": 8316000.0,
+        "craftingSeconds": 394560.0,
+        "sellCredits": 42336000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 13104000000000,
         "income": 1411200,
@@ -8873,6 +9464,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/RIV-3T_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/RIV-3T_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/RIV-3T_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/RIV-3T_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/RIV-3T_SCOURGE.png"
     }
   },
@@ -8966,6 +9558,13 @@
         "sellCredits": 37632000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 53760000000000.0,
+        "income": 7524000.0,
+        "craftingSeconds": 364320.0,
+        "sellCredits": 37632000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 11648000000000,
         "income": 1276800,
@@ -8989,6 +9588,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/LUG-G_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/LUG-G_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/LUG-G_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LUG-G_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/LUG-G_SCOURGE.png"
     }
   },
@@ -9082,6 +9682,13 @@
         "sellCredits": 39984000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 57120000000000.0,
+        "income": 7722000.0,
+        "craftingSeconds": 371880.0,
+        "sellCredits": 39984000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 12376000000000,
         "income": 1310400,
@@ -9105,6 +9712,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/LOW-MO_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/LOW-MO_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/LOW-MO_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LOW-MO_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/LOW-MO_SCOURGE.png"
     }
   },
@@ -9198,6 +9806,13 @@
         "sellCredits": 42336000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 60480000000000.0,
+        "income": 7920000.0,
+        "craftingSeconds": 379440.0,
+        "sellCredits": 42336000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 13104000000000,
         "income": 1344000,
@@ -9221,6 +9836,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/AXI-POD_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/AXI-POD_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/AXI-POD_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/AXI-POD_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/AXI-POD_SCOURGE.png"
     }
   },
@@ -9314,6 +9930,13 @@
         "sellCredits": 37632000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 53760000000000.0,
+        "income": 7524000.0,
+        "craftingSeconds": 364320.0,
+        "sellCredits": 37632000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 11648000000000,
         "income": 1276800,
@@ -9337,6 +9960,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/SRV-O_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/SRV-O_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/SRV-O_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SRV-O_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/SRV-O_SCOURGE.png"
     }
   },
@@ -9430,6 +10054,13 @@
         "sellCredits": 42336000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 60480000000000.0,
+        "income": 7920000.0,
+        "craftingSeconds": 379440.0,
+        "sellCredits": 42336000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 13104000000000,
         "income": 1344000,
@@ -9453,6 +10084,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/X-ONK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/X-ONK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/X-ONK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/X-ONK_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/X-ONK_SCOURGE.png"
     }
   },
@@ -9569,6 +10201,15 @@
         "sellCredits": 4536000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 6480000.0,
+        "income": 2365.44,
+        "craftingSeconds": 1964.52,
+        "protocolCpsBonusPercent": 72.0,
+        "protocolCraftingBonusPercent": 1080.0,
+        "sellCredits": 4536000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 5760000,
         "income": 403.2,
@@ -9592,6 +10233,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/SA-5_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/SA-5_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/SA-5_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SA-5_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/SA-5_SCOURGE.png"
     },
     "acquisition": "World Mission Protocol Crates",
@@ -9713,6 +10355,15 @@
         "sellCredits": 22050000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 31500000000.0,
+        "income": 44352.0,
+        "craftingSeconds": 7713.9,
+        "protocolCpsBonusPercent": 108.0,
+        "protocolCraftingBonusPercent": 1620.0,
+        "sellCredits": 22050000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 6825000000,
         "income": 7560,
@@ -9736,6 +10387,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/LOM_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/LOM_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/LOM_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LOM_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/LOM_SCOURGE.png"
     },
     "acquisition": "World Mission Protocol Crates",
@@ -9857,6 +10509,15 @@
         "sellCredits": 2253300000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 3219000000000.0,
+        "income": 712800.0,
+        "craftingSeconds": 57942.0,
+        "protocolCpsBonusPercent": 144.0,
+        "protocolCraftingBonusPercent": 2160.0,
+        "sellCredits": 2253300000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 697450000000,
         "income": 121500,
@@ -9880,6 +10541,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/PZ_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/PZ_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/PZ_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/PZ_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/PZ_SCOURGE.png"
     },
     "acquisition": "World Mission Protocol Crates",
@@ -10001,6 +10663,15 @@
         "sellCredits": 47040000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 67200000000000.0,
+        "income": 2640000.0,
+        "craftingSeconds": 177840.0,
+        "protocolCpsBonusPercent": 180.0,
+        "protocolCraftingBonusPercent": 2700.0,
+        "sellCredits": 47040000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 14560000000000,
         "income": 448000,
@@ -10024,6 +10695,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/TDA_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/TDA_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/TDA_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/TDA_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/TDA_SCOURGE.png"
     },
     "acquisition": "World Mission Protocol Crates",
@@ -10121,6 +10793,13 @@
         "sellCredits": 4032000.0,
         "sellUpgradeChips": 24.0
       },
+      "KYBER_RED": {
+        "cost": 5760000.0,
+        "income": 11827.2,
+        "craftingSeconds": 5502.6,
+        "sellCredits": 4032000.0,
+        "sellUpgradeChips": 24.0
+      },
       "SCOURGE": {
         "cost": 5120000,
         "income": 2016,
@@ -10144,6 +10823,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/EG-58_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/EG-58_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/EG-58_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/EG-58_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/EG-58_SCOURGE.png"
     },
     "acquisition": {
@@ -10242,6 +10922,13 @@
         "sellCredits": 8504999999.999999,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 12150000000.0,
+        "income": 126720.0,
+        "craftingSeconds": 20034.0,
+        "sellCredits": 8504999999.999999,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 2632500000,
         "income": 21600,
@@ -10265,6 +10952,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/EGL_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/EGL_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/EGL_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/EGL_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/EGL_SCOURGE.png"
     },
     "acquisition": {
@@ -10363,6 +11051,13 @@
         "sellCredits": 13230000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 18900000000.0,
+        "income": 190080.0,
+        "craftingSeconds": 29511.0,
+        "sellCredits": 13230000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 4095000000,
         "income": 32400,
@@ -10386,6 +11081,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/KT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/KT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/KT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/KT_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/KT_SCOURGE.png"
     },
     "acquisition": {
@@ -10484,6 +11180,13 @@
         "sellCredits": 20790000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 29700000000.0,
+        "income": 291456.0,
+        "craftingSeconds": 44674.2,
+        "sellCredits": 20790000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 6435000000,
         "income": 49680,
@@ -10507,6 +11210,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/MPH_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/MPH_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/MPH_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MPH_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/MPH_SCOURGE.png"
     },
     "acquisition": {
@@ -10605,6 +11309,13 @@
         "sellCredits": 1705200000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2436000000000.0,
+        "income": 1029600.0,
+        "craftingSeconds": 83214.0,
+        "sellCredits": 1705200000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 527800000000,
         "income": 175500,
@@ -10628,6 +11339,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/JO9-4MN_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/JO9-4MN_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/JO9-4MN_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/JO9-4MN_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/JO9-4MN_SCOURGE.png"
     },
     "acquisition": {
@@ -10726,6 +11438,13 @@
         "sellCredits": 1887900000000.0,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 2697000000000.0,
+        "income": 1108800.0,
+        "craftingSeconds": 89532.0,
+        "sellCredits": 1887900000000.0,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 584350000000,
         "income": 189000,
@@ -10749,6 +11468,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/PLNK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/PLNK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/PLNK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/PLNK_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/PLNK_SCOURGE.png"
     },
     "acquisition": {
@@ -10847,6 +11567,13 @@
         "sellCredits": 28224000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 40320000000000.0,
+        "income": 4092000.0,
+        "craftingSeconds": 233280.0,
+        "sellCredits": 28224000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 8736000000000,
         "income": 694400,
@@ -10870,6 +11597,7 @@
       "KYBER_BLUE": "assets/droids/rendered-v3/ECG_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/rendered-v3/ECG_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/kyber-yellow/ECG_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ECG_KYBER_RED.png",
       "SCOURGE": "assets/droids/rendered-v3/ECG_SCOURGE.png"
     },
     "acquisition": {
@@ -10894,9 +11622,11 @@
     "portraits": {
       "DEFAULT": "assets/droids/rendered-v3/WG-22_DEFAULT.png"
     },
+    "novaCrystalCost": 100,
+    "novaAvailableAt": "2026-11-09T20:00:00Z",
     "acquisition": {
       "method": "event",
-      "description": "Earn 200 personal Gonk Army points to unlock WG-22. It does not spawn on the Sandcrawler conveyor.",
+      "description": "Earn 200 personal Gonk Army points or buy WG-22 for 100 Nova Crystals from 9 November 2026 at 20:00 UTC.",
       "obtainFromAstromech": false
     },
     "special": {
@@ -10924,10 +11654,12 @@
       "DEFAULT": "assets/droids/rendered-v3/SCOURGE_PRIME_DEFAULT.png"
     },
     "availableAt": "2026-10-31T14:00:00Z",
+    "novaCrystalCost": 100,
+    "novaAvailableAt": "2026-11-30T20:00:00Z",
     "acquisition": {
       "method": "event",
       "label": "Scourge boss reward",
-      "description": "Earn 120,000 personal progress in the Scourge boss event to unlock Scourge Prime. Available from 31 October 2026 at 14:00 UTC. Not a conveyor or Astromech mission drop.",
+      "description": "Earn 120,000 personal progress in the Scourge boss event or buy Scourge Prime for 100 Nova Crystals from 30 November 2026 at 20:00 UTC.",
       "obtainFromAstromech": false
     },
     "special": {
@@ -11028,6 +11760,13 @@
         "sellCredits": 42336000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 60480000000000.0,
+        "income": 7920000.0,
+        "craftingSeconds": 379440.0,
+        "sellCredits": 42336000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 13104000000000.0,
         "income": 1344000.0,
@@ -11051,6 +11790,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/AX-L_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/AX-L_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/AX-L_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/AX-L_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/AX-L_SCOURGE.png"
     }
   },
@@ -11144,6 +11884,13 @@
         "sellCredits": 37800000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 54000000000.0,
+        "income": 405504.0,
+        "craftingSeconds": 61732.8,
+        "sellCredits": 37800000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 11700000000.0,
         "income": 69120.0,
@@ -11167,6 +11914,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/BI-BIT_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/BI-BIT_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/BI-BIT_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/BI-BIT_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/BI-BIT_SCOURGE.png"
     }
   },
@@ -11260,6 +12008,13 @@
         "sellCredits": 4384799999999.9995,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6264000000000.0,
+        "income": 1782000.0,
+        "craftingSeconds": 133740.0,
+        "sellCredits": 4384799999999.9995,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1357200000000.0,
         "income": 303750.0,
@@ -11283,6 +12038,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/HV-EE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/HV-EE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/HV-EE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/HV-EE_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/HV-EE_SCOURGE.png"
     }
   },
@@ -11376,6 +12132,13 @@
         "sellCredits": 39984000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 57120000000000.0,
+        "income": 7722000.0,
+        "craftingSeconds": 371880.0,
+        "sellCredits": 39984000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 12376000000000.0,
         "income": 1310400.0,
@@ -11399,6 +12162,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/MO-TRO_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/MO-TRO_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/MO-TRO_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/MO-TRO_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/MO-TRO_SCOURGE.png"
     }
   },
@@ -11516,6 +12280,15 @@
         "protocolCpsBonusPercent": 225.0,
         "protocolCraftingBonusPercent": 3375.0
       },
+      "KYBER_RED": {
+        "cost": 53760000000000.0,
+        "income": 4620000.0,
+        "craftingSeconds": 253440.0,
+        "sellCredits": 37632000000000.0,
+        "sellUpgradeChips": 210.0,
+        "protocolCpsBonusPercent": 225.0,
+        "protocolCraftingBonusPercent": 3375.0
+      },
       "SCOURGE": {
         "cost": 11648000000000.0,
         "income": 784000.0,
@@ -11541,6 +12314,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/KL-NK_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/KL-NK_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/KL-NK_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/KL-NK_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/KL-NK_SCOURGE.png"
     }
   },
@@ -11634,6 +12408,13 @@
         "sellCredits": 35868000000000.0,
         "sellUpgradeChips": 210.0
       },
+      "KYBER_RED": {
+        "cost": 51240000000000.0,
+        "income": 7326000.0,
+        "craftingSeconds": 356760.0,
+        "sellCredits": 35868000000000.0,
+        "sellUpgradeChips": 210.0
+      },
       "SCOURGE": {
         "cost": 11102000000000.0,
         "income": 1243200.0,
@@ -11657,6 +12438,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/SKM-MR_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/SKM-MR_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/SKM-MR_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/SKM-MR_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/SKM-MR_SCOURGE.png"
     }
   },
@@ -11750,6 +12532,13 @@
         "sellCredits": 4202099999999.9995,
         "sellUpgradeChips": 102.0
       },
+      "KYBER_RED": {
+        "cost": 6003000000000.0,
+        "income": 1710720.0,
+        "craftingSeconds": 131472.0,
+        "sellCredits": 4202099999999.9995,
+        "sellUpgradeChips": 102.0
+      },
       "SCOURGE": {
         "cost": 1300650000000.0,
         "income": 291600.0,
@@ -11773,6 +12562,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/TOR-Q_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/TOR-Q_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/TOR-Q_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/TOR-Q_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/TOR-Q_SCOURGE.png"
     }
   },
@@ -11866,6 +12656,13 @@
         "sellCredits": 39375000000.0,
         "sellUpgradeChips": 48.0
       },
+      "KYBER_RED": {
+        "cost": 56250000000.0,
+        "income": 422400.0,
+        "craftingSeconds": 64260.0,
+        "sellCredits": 39375000000.0,
+        "sellUpgradeChips": 48.0
+      },
       "SCOURGE": {
         "cost": 12187500000.0,
         "income": 72000.0,
@@ -11889,6 +12686,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/STRD-3_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/STRD-3_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/STRD-3_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/STRD-3_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/STRD-3_SCOURGE.png"
     }
   },
@@ -11982,6 +12780,13 @@
         "sellCredits": 756000.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 1080000.0,
+        "income": 3041.28,
+        "craftingSeconds": 2217.24,
+        "sellCredits": 756000.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 960000.0,
         "income": 518.4,
@@ -12005,6 +12810,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/LFT-3R_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/LFT-3R_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/LFT-3R_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/LFT-3R_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/LFT-3R_SCOURGE.png"
     }
   },
@@ -12098,6 +12904,13 @@
         "sellCredits": 655200.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 936000.0,
+        "income": 2703.36,
+        "craftingSeconds": 2090.88,
+        "sellCredits": 655200.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 832000.0,
         "income": 460.8,
@@ -12121,6 +12934,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/ION_PROBE_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/ION_PROBE_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/ION_PROBE_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/ION_PROBE_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/ION_PROBE_SCOURGE.png"
     }
   },
@@ -12214,6 +13028,13 @@
         "sellCredits": 705600.0,
         "sellUpgradeChips": 22.0
       },
+      "KYBER_RED": {
+        "cost": 1008000.0,
+        "income": 2872.32,
+        "craftingSeconds": 2154.06,
+        "sellCredits": 705600.0,
+        "sellUpgradeChips": 22.0
+      },
       "SCOURGE": {
         "cost": 896000.0,
         "income": 489.6,
@@ -12237,6 +13058,7 @@
       "KYBER_BLUE": "assets/droids/fusion-2026-12/QUAD_SENTRY_KYBER_BLUE.png",
       "KYBER_PURPLE": "assets/droids/fusion-2026-12/QUAD_SENTRY_KYBER_PURPLE.png",
       "KYBER_YELLOW": "assets/droids/fusion-2026-12/QUAD_SENTRY_KYBER_YELLOW.png",
+      "KYBER_RED": "assets/droids/kyber-red/QUAD_SENTRY_KYBER_RED.png",
       "SCOURGE": "assets/droids/fusion-2026-12/QUAD_SENTRY_SCOURGE.png"
     }
   },
@@ -12255,9 +13077,11 @@
     "portraits": {
       "DEFAULT": "assets/droids/winter-2026/B2EMO.png"
     },
+    "novaCrystalCost": 100,
+    "novaAvailableAt": "2027-01-03T21:00:00Z",
     "acquisition": {
       "method": "event",
-      "description": "Unlock from the first B2EMO Winter Event reward stage.",
+      "description": "Complete the first B2EMO Winter Event stage or buy B2EMO for 100 Nova Crystals from 3 January 2027 at 21:00 UTC.",
       "obtainFromAstromech": false,
       "label": "B2EMO Winter Event reward"
     },
@@ -12284,9 +13108,11 @@
     "portraits": {
       "DEFAULT": "assets/droids/winter-2026/B1_MERCENARY.png"
     },
+    "novaCrystalCost": 100,
+    "novaAvailableAt": "2027-02-02T21:00:00Z",
     "acquisition": {
       "method": "event",
-      "description": "Claim the free day-20 Winter Advent Calendar reward. Requires a free companion slot.",
+      "description": "Claim the free day-20 Winter Advent Calendar reward with a free companion slot, or buy B1 Mercenary for 100 Nova Crystals from 2 February 2027 at 21:00 UTC.",
       "obtainFromAstromech": false,
       "label": "Winter Calendar day 20"
     },
@@ -12295,7 +13121,36 @@
       "onlyDefaultVariant": true,
       "cannotSell": true,
       "maxQuantity": 1,
-      "passive": "2x Cantina Rewards (Companion)"
+      "passive": "2x Kyber Crystals (Companion)"
+    }
+  },
+  {
+    "name": "BOSS B9",
+    "rarity": "ICONIC",
+    "type": "ASTROMECH",
+    "variants": {
+      "DEFAULT": {
+        "cost": 180000000,
+        "income": 50
+      }
+    },
+    "craftingXp": 18000000,
+    "additionalPowerScale": 0,
+    "portraits": {
+      "DEFAULT": "assets/droids/syndicate-2026/BOSS_B9.png"
+    },
+    "acquisition": {
+      "method": "syndicate",
+      "description": "Reach Reputation level 40 (Underboss) to unlock Boss B9.",
+      "obtainFromAstromech": false,
+      "label": "Underboss · Reputation level 40"
+    },
+    "special": {
+      "incomePercent": 0.15,
+      "onlyDefaultVariant": true,
+      "cannotSell": true,
+      "maxQuantity": 1,
+      "passive": "2x Syndicate Tokens from contracts (Companion)"
     }
   }
 ]

@@ -1,5 +1,5 @@
-import {traitIcon} from './trait-picker.js?v=2026-11-08-shared';
-import {TRAITS,traitEligible} from './traits.js?v=2026-12-04-iconics';
+import {traitIcon} from './trait-picker.js?v=2026-12-23-syndicate';
+import {TRAITS,traitEligible} from './traits.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 export const COMPANION_TRAIT_GOALS={scrap:'Scrap Farming',credits:'Credit Gain',pickaxe:'Pickaxe Gain',crafting:'Depot Crafting',health:'Health',chips:'Upgrade Chips'};
 export function companionTraitOptions(droid,goal,{fusion=false,tier='Rainbow'}={}){

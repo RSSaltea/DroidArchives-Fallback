@@ -1,4 +1,4 @@
-import {rebirthVariantReady} from './droid-rules.js?v=2026-12-04-iconics';
+import {rebirthVariantReady} from './droid-rules.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 
 export function fusionShoppingList({recipes,requirements=[],units=[],owned=units,targets=null}){

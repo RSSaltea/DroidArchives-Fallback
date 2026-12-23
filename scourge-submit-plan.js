@@ -1,5 +1,5 @@
-import {planOptimiseRoute,shortenOptimiseWalk} from './optimise-route.js?v=2026-12-12-identical-copies';
-import {validateOptimisePlan} from './optimise-plan-validation.js?v=2026-11-07-scourge-fusion';
+import {planOptimiseRoute,shortenOptimiseWalk} from './optimise-route.js?v=2026-12-23-syndicate';
+import {validateOptimisePlan} from './optimise-plan-validation.js?v=2026-12-23-syndicate';
 
 // This target deliberately bypasses the income, shopping and fusion allocators.
 export function planScourgeSubmissions(initial,rules){

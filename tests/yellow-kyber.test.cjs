@@ -2,9 +2,9 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const acorn=require('../tools/node_modules/acorn'),droids=require('../data/droids.json'),fusion=require('../data/fusion.json');
 test('Yellow is ordered after Purple, before Scourge, with complete portraits and power',async()=>{
  const rules=await import('../droid-rules.js'),{companionAttributeValue}=await import('../crafting.js');
- assert.deepEqual(rules.OWNED_VARIANTS.slice(-3),['KYBER_PURPLE','KYBER_YELLOW','SCOURGE']);
+ assert.deepEqual(rules.OWNED_VARIANTS.filter(v=>v!=='KYBER_RED').slice(-3),['KYBER_PURPLE','KYBER_YELLOW','SCOURGE']);
  for(const d of droids.filter(d=>d.variants.KYBER)){
-  assert.deepEqual(Object.keys(d.variants).slice(-3),['KYBER_PURPLE','KYBER_YELLOW','SCOURGE']);
+  assert.deepEqual(Object.keys(d.variants).slice(-4),['KYBER_PURPLE','KYBER_YELLOW','KYBER_RED','SCOURGE']);
   assert(Math.abs(d.variants.KYBER_YELLOW.income-d.variants.KYBER.income*4.2)<.01,d.name);
   const b=fs.readFileSync(d.portraits.KYBER_YELLOW);assert.equal(b.readUInt32BE(16),512);assert.equal(b.readUInt32BE(20),512);assert.equal(b[25],6);
   assert.equal(rules.upgradeChipRate(d,'KYBER_YELLOW'),rules.upgradeChipRate(d,'KYBER')*9/8);
@@ -16,7 +16,7 @@ test('Yellow is ordered after Purple, before Scourge, with complete portraits an
 test('fusion coverage names the held fusion and prices upgrades using its rarity',async()=>{
  const rules=await import('../droid-rules.js'),source=fs.readFileSync('app.js','utf8'),ast=acorn.parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const state={droids,fusion,owned:[{name:'X-ONK',variant:'GOLD',qty:1,built:true}]};
- const context=vm.createContext({...rules,VARIANTS:rules.ALL_VARIANTS,state,novaLevelFor:()=>0,requirementLocations:()=>new Map([['GONK:GOLD','X-ONK / Worker 2']]),escapeAttr:s=>s,variantText:s=>s,fmt:n=>String(n),activationNeeded:(a,b)=>b==='KYBER'&&!rules.isActiveKyber(a)});
+ const context=vm.createContext({...rules,...require('../syndicate-shop.js'),VARIANTS:rules.ALL_VARIANTS,state,novaLevelFor:()=>0,requirementLocations:()=>new Map([['GONK:GOLD','X-ONK / Worker 2']]),escapeAttr:s=>s,variantText:s=>s,fmt:n=>String(n),activationNeeded:(a,b)=>b==='KYBER'&&!rules.isActiveKyber(a)});
  for(const name of ['rowIsBuilding','fusionRecipes','fusionDroid','fusionKey','fusionRecipeFor','variantStep','fusionPower','lowestVariant','fusionResultVariant','droidRarity','fusionOutcome','rebirthNames','bestOwnedVariant','hasRequirement','chipsToVariant','requirementStatus','requirementWhere']){
   const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name||n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name===name));assert(node,name);vm.runInContext(source.slice(node.start,node.end),context);
  }

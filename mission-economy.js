@@ -1,5 +1,5 @@
-import { traitAmount, traitSum } from './traits.js?v=2026-12-04-iconics';
-import {ALL_VARIANTS,baseVariant} from './droid-rules.js?v=2026-12-04-iconics';
+import { traitAmount, traitSum } from './traits.js?v=2026-12-23-syndicate';
+import {ALL_VARIANTS,baseVariant} from './droid-rules.js?v=2026-12-23-syndicate';
 // Curated from v1.35 AstromechMissions and depot completion code.
 // Credit rewards are seconds of generation, not fixed amounts.
 export const MISSION_SHIPS=[

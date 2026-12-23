@@ -86,6 +86,7 @@ void main(){
   // Reference-calibrated display colours; these are not claimed to be Unreal linear values.
   c=variant==13?vec3(1.,.707977,0.)*radiance:variant==8?vec3(.134,1.,0.)*radiance:variant==9?vec3(0.,.636,1.)*radiance*1.736:vec3(.519,.075,1.)*radiance*2.027;
   if(variant==7)c=vec3(.34+.45*clamp(radiance,0.,1.));
+  if(variant==14)c=vec3(1.,.06,.08)*radiance*1.25+vec3(.22)*smoothstep(.65,1.65,radiance);
  }
  gl_FragColor=vec4(c,base.a);
 }`;

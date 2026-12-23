@@ -1,6 +1,6 @@
 import {escapeHtml as escape} from './ui-text.js?v=2026-11-08-shared';
-import {TRAITS,normaliseTrait} from './traits.js?v=2026-12-04-iconics';
-import {traitBonusText,traitIcon} from './trait-picker.js?v=2026-11-08-shared';
+import {TRAITS,normaliseTrait} from './traits.js?v=2026-12-23-syndicate';
+import {traitBonusText,traitIcon} from './trait-picker.js?v=2026-12-23-syndicate';
 export function recordedTrait(unit){
   if(unit?.blueprint)return null;
   const value=normaliseTrait(unit?.trait),trait=value&&TRAITS.find(t=>t.id===value.id);

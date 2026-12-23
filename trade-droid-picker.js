@@ -1,7 +1,7 @@
-import {isIconic} from './droid-rules.js?v=2026-12-04-iconics';
+import {isIconic} from './droid-rules.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
-import {tradeVariantLabel} from './trade-rules.js?v=2026-11-08-shared';
-import {TRAITS,normaliseTrait,traitEligible,traitLabel,traitOptionLabel} from './traits.js?v=2026-12-04-iconics';
+import {tradeVariantLabel} from './trade-rules.js?v=2026-12-23-syndicate';
+import {TRAITS,normaliseTrait,traitEligible,traitLabel,traitOptionLabel} from './traits.js?v=2026-12-23-syndicate';
 const words=v=>String(v??'').replaceAll('_',' ');
 
 export function tradeBlockReason(unit,droid){

@@ -1,0 +1,55 @@
+{
+  "id": "holiday-boosted-2027-01-02",
+  "name": "Holiday Boosted Weekend",
+  "category": "Weekend event",
+  "description": "Earn double Credits, Upgrade Chips and Kyber Crystals. Play for an hour to earn a Gold Present.",
+  "startsAt": "2027-01-02T21:00:00Z",
+  "endsAt": "2027-01-03T21:00:00Z",
+  "durationHours": 24,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/holiday-boosted/banner.png",
+  "details": [
+    "Throw a Gold Present on the ground to open it. Your first roll has a 40% chance of a cosmetic you still need.",
+    "Each miss adds 20 percentage points. The fourth present guarantees a cosmetic if you still need one. The chance resets to 40% after a win."
+  ],
+  "rewardGroups": [
+    {
+      "title": "Weekend bonuses",
+      "columns": ["Track", "Credits, Chips & Kyber", "Gold Present"],
+      "rows": [
+        ["Free", "2×", "Every 60 min"],
+        ["Event Pass (300 V-Bucks)", "3×", "Every 30 min"]
+      ]
+    },
+    {
+      "title": "Gold Present odds",
+      "columns": ["Reward", "Initial odds", "How it works"],
+      "rows": [
+        ["Exclusive cosmetic", "40%", "Equal odds for each missing cosmetic."],
+        ["Currency bundle", "49%", "Falls to 29%, 9%, then 0% after misses. 89% once you own all four cosmetics."],
+        ["Lobby boost", "10%", "Equal odds for each boost on sale."],
+        ["Shop bundle", "1%", "An unowned bundle, or 250 Nova Crystals if you have them all."]
+      ]
+    },
+    {
+      "title": "Exclusive cosmetics",
+      "columns": ["Reward", "Type"],
+      "rows": [
+        ["IG-NTCR4K", "Droid costume"],
+        ["MISTER H26", "Droid costume"],
+        ["CB-D33R", "Droid costume"],
+        ["Holiday Gift Paint", "Base paint"]
+      ]
+    }
+  ],
+  "rewardImages": {
+    "Event Pass (300 V-Bucks)": "assets/events/holiday-boosted/pass.png",
+    "Every 60 min": "assets/events/holiday-boosted/gold-present.png",
+    "Every 30 min": "assets/events/holiday-boosted/gold-present.png",
+    "Holiday Gift Paint": "assets/events/holiday-boosted/paint.png",
+    "IG-NTCR4K": "assets/events/winter-2026/IG_NTCR4K.png",
+    "MISTER H26": "assets/events/winter-2026/Mister_H26.png",
+    "CB-D33R": "assets/events/winter-2026/CB_D33R.png"
+  }
+}

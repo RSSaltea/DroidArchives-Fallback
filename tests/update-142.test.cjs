@@ -2,12 +2,12 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const droids=require('../data/droids.json'),shop=require('../data/nova-shop.json'),cantina=require('../data/cantina-shop.json');
 test('all six cycles reach 50 with canonical droids and explicit Kyber minima',()=>{
  for(let n=1;n<=6;n++){
-  const rows=require(`../data/rebirth-cycles/cycle-${n}.json`);assert.equal(rows.length,50);assert.equal(rows.at(-1).creditsCost,2.1e18);
+  const rows=require(`../data/rebirth-cycles/cycle-${n}.json`).filter(row=>row.to<=50);assert.equal(rows.length,50);assert.equal(rows.at(-1).creditsCost,2.1e18);
   for(const r of rows)for(const q of r.requiredDroids)assert(droids.some(d=>d.name===q.droidName),q.droidName);
   assert(rows.slice(40).some(r=>r.requiredDroids.some(q=>q.variant==='KYBER_YELLOW')));
  }
- assert.equal(shop.rebirthRewards.at(-1).regularNovaCrystals,500);
- assert.equal(shop.rebirthRewards.at(-1).novaCrystals,904);
+ assert.equal(shop.rebirthRewards.find(row=>row.rebirth===50).regularNovaCrystals,500);
+ assert.equal(shop.rebirthRewards.find(row=>row.rebirth===50).novaCrystals,904);
 });
 test('Kyber colours are minimum requirements; dormant and Scourge cannot substitute',async()=>{
  const {rebirthVariantReady:r}=await import('../droid-rules.js');

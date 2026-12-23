@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
   const url=`http://127.0.0.1:${server.address().port}/${shell}?companion=1`;
   await page.goto(url+'#/base');await page.waitForFunction(()=>window.yellowFixture?.state.droids?.length>100);
   await page.evaluate(()=>yellowFixture.showVariantChoice('MOUSE','WORKER',()=>{},0));
-  assert.deepEqual((await page.locator('.variant-choice [data-variant]').evaluateAll(rows=>rows.map(r=>r.dataset.variant))).slice(-3),['KYBER_PURPLE','KYBER_YELLOW','SCOURGE']);
+  assert.deepEqual((await page.locator('.variant-choice [data-variant]').evaluateAll(rows=>rows.map(r=>r.dataset.variant))).filter(v=>v!=='KYBER_RED').slice(-3),['KYBER_PURPLE','KYBER_YELLOW','SCOURGE']);
   await page.locator('[data-variant="KYBER_YELLOW"]').click();assert.equal(await page.evaluate(()=>yellowFixture.state.owned.find(d=>d.name==='MOUSE').variant),'KYBER_YELLOW');
   await page.reload();await page.waitForFunction(()=>window.yellowFixture?.state.droids?.length>100);assert.equal(await page.evaluate(()=>yellowFixture.state.owned.find(d=>d.name==='MOUSE').variant),'KYBER_YELLOW');
   await page.goto(url+'#/droid/mouse');await page.locator('[data-v="KYBER_YELLOW"]').click();await page.waitForSelector('img[src*="kyber-yellow"]');

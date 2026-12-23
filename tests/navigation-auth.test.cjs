@@ -1,5 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync('app.js','utf8');
+function installTradeRules(context){
+ context.rebirthCandidateRank=require('../rebirth-fusion-plan.js').rebirthCandidateRank;
+ vm.createContext(context);
+ vm.runInContext(source.slice(source.indexOf('function rebirthProtectionRank('),source.indexOf('function rebirthProtectedKeys(')),context);
+ vm.runInContext(source.slice(source.indexOf('function tradeRebirthWarning('),source.indexOf('function tradeRebirthNeeds()')),context);
+}
 test('auth focus and token refresh do not reload the profile; a different account does',async()=>{
  let callback,loads=0,verifications=0;
  const state={cloud:{user:{id:'one'},doc:{profiles:[]},enabled:false}};
@@ -25,15 +31,15 @@ test('cloud connection startup is shared and awaited before use',async()=>{
 });
 test('rebirth reservation keeps one highest-quality copy, includes fusion components and ignores past requirements',()=>{
  const units=[{name:'B2',variant:'GOLD',source:0,unit:0},{name:'B2',variant:'SCOURGE',source:1,unit:0},{name:'B2',variant:'SCOURGE',source:1,unit:1},{name:'R7',variant:'GOLD',source:2,unit:0},{name:'FUSION',variant:'GOLD',source:3,unit:0}];
- const context={futureRequirements:()=>[{droidName:'B2'},{droidName:'GONK'},{droidName:'KX'}],placements:()=>({placed:units,overflow:[]}),rebirthNames:n=>n==='FUSION'?['FUSION','GONK','KX']:[n],rowIsBuilding:()=>false,variantRank:v=>v==='SCOURGE'?10:1};
- vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function tradeReservedCopies()'),source.indexOf('function tradeRebirthNeeds()')),context);
+ const context={futureRequirements:()=>[{droidName:'B2'},{droidName:'GONK'},{droidName:'KX'}],placements:()=>({placed:units,overflow:[]}),rebirthNames:n=>n==='FUSION'?['FUSION','GONK','KX']:[n],rowIsBuilding:()=>false};
+ installTradeRules(context);
  assert.deepEqual([...context.tradeReservedCopies()],['1:0','3:0']);
 });
 
 test('trading keeps highest variant and working copy on ties; surplus has no rebirth warning',()=>{
  const units=[{name:'B2-RP',variant:'SCOURGE',source:0,unit:0,station:'LOUNGE'},{name:'B2-RP',variant:'SCOURGE',source:1,unit:0,station:'BATTLE'},{name:'B2-RP',variant:'BESKAR',source:2,unit:0,station:'BATTLE'}];
- const context={futureRequirements:()=>[{droidName:'B2-RP',variant:'BESKAR',at:38}],placements:()=>({placed:units,overflow:[]}),rebirthNames:n=>[n],rowIsBuilding:()=>false,variantRank:v=>v==='SCOURGE'?10:4};
- vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function tradeRebirthWarning('),source.indexOf('function tradeRebirthNeeds()')),context);
+ const context={futureRequirements:()=>[{droidName:'B2-RP',variant:'BESKAR',at:38}],placements:()=>({placed:units,overflow:[]}),rebirthNames:n=>[n],rowIsBuilding:()=>false};
+ installTradeRules(context);
  assert.deepEqual([...context.tradeReservedCopies()],['1:0']);
  assert.equal(context.tradeRebirthWarning(units[0]),'');assert.equal(context.tradeRebirthWarning(units[2]),'');assert.equal(context.tradeRebirthWarning(units[1]),'Needed for rebirth 38');
  assert.equal(context.tradeRebirthWarning({name:'B2-RP',baseCopy:{source:0,unit:0}}),'');

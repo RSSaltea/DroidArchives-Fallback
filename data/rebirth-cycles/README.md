@@ -6,7 +6,9 @@ Each Super Rebirth cycle has its own JSON file. Every rebirth entry contains:
 - `creditsCost`: the credits required for that rebirth.
 - `requiredDroids`: the three required droids and their variants.
 
-Valid variants are `DEFAULT`, `GOLD`, `DIAMOND`, `RAINBOW`, and `BESKAR`.
+Use the variant names in [droid-rules.js](../../droid-rules.js). For rebirth requirements, `KYBER` means any active colour or Scourge. A named colour accepts that colour or higher, excluding Scourge.
+
+All six paths contain 55 ranks. The site shows ranks 51 through 55 from the Red Kyber release time in [release-gate.js](../../release-gate.js). Update the corresponding credit bonuses in [base-progression.json](../base-progression.json) and rewards in [nova-shop.json](../nova-shop.json) when adding ranks.
 
 To add another cycle:
 

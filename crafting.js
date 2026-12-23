@@ -1,5 +1,5 @@
-import {placedProtocolBonus,variantPowerBonus,RARITY_POWER,ALL_VARIANTS as QUALITIES,PRODUCTIVE_STATIONS as REGIONS} from './droid-rules.js?v=2026-12-04-iconics';
-import { companionPerkActive, overclockFactor, traitSum } from './traits.js?v=2026-12-04-iconics';
+import {placedProtocolBonus,variantPowerBonus,RARITY_POWER,ALL_VARIANTS as QUALITIES,PRODUCTIVE_STATIONS as REGIONS} from './droid-rules.js?v=2026-12-23-syndicate';
+import { companionPerkActive, overclockFactor, traitSum } from './traits.js?v=2026-12-23-syndicate';
 // Passive crafting rules. Pickaxe hits, critical hits and rushes are additional.
 const level=value=>Math.max(0,Math.floor(Number(value)||0));
 export function companionAttributeValue(d,variant='DEFAULT'){

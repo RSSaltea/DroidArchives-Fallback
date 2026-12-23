@@ -3568,9 +3568,48 @@
       "xpMultPercent": 9040,
       "critAmountPercent": 30,
       "basePaint": "Elite Droidsmith"
+    },
+    {
+      "rebirth": 51,
+      "novaCrystals": 947,
+      "regularNovaCrystals": 500,
+      "creditMultPercent": 1894,
+      "xpMultPercent": 9470
+    },
+    {
+      "rebirth": 52,
+      "novaCrystals": 991,
+      "regularNovaCrystals": 500,
+      "creditMultPercent": 1982,
+      "xpMultPercent": 9910,
+      "critAmountPercent": 30
+    },
+    {
+      "rebirth": 53,
+      "novaCrystals": 1036,
+      "regularNovaCrystals": 550,
+      "creditMultPercent": 2072,
+      "xpMultPercent": 10360,
+      "offlineSpeedPercent": 10
+    },
+    {
+      "rebirth": 54,
+      "novaCrystals": 1082,
+      "regularNovaCrystals": 550,
+      "creditMultPercent": 2164,
+      "xpMultPercent": 10820,
+      "critAmountPercent": 30
+    },
+    {
+      "rebirth": 55,
+      "novaCrystals": 1129,
+      "regularNovaCrystals": 600,
+      "creditMultPercent": 2258,
+      "xpMultPercent": 11290,
+      "critAmountPercent": 35
     }
   ],
-  "rebirthRewardsNote": "Rebirth is the completed rank. regularNovaCrystals is paid on reaching that rank; novaCrystals is the separate Super Rebirth payout at that rank. Regular rewards and ranks 31-35 updated from player-provided reward table and in-game screenshots, 14 September 2026. Credit and XP percentages for ranks 31-35 supplied by a player, 16 September 2026. Ranks 36ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“40 added from v1.32.0 configuration; SRB bonuses use the verified 2% credits and 10% XP per Nova Crystal formulas.",
-  "pricesReviewedAt": "2026-09-26",
-  "categoriesReviewedAt": "2026-11-07"
+  "rebirthRewardsNote": "Super Rebirth grants 2% credits and 10% XP per Nova Crystal awarded for that reset. Ranks 51 to 55 unlock with Red Kyber on 26 December 2026 at 21:00 UTC.",
+  "pricesReviewedAt": "2026-12-23",
+  "categoriesReviewedAt": "2026-12-23"
 }

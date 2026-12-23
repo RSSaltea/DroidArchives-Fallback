@@ -1,4 +1,4 @@
-import {OWNED_VARIANTS,rebirthVariantReady,variantLabel,baseVariant,variantRank} from './droid-rules.js?v=2026-12-04-iconics';
+import {OWNED_VARIANTS,rebirthVariantReady,variantLabel,baseVariant,variantRank} from './droid-rules.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 
 // Requirements and recipes come from the same loaded sources as the Rebirth page.

@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const event=require('../data/events/b2emo-winter.json');
 test('Winter event follows the confirmed December schedule and has all artwork layers',async()=>{
  const {scheduledEventStatus,eventSections}=await import('../event-schedule.js');
- assert.equal(Date.parse(event.startsAt)/1000,1796504400);
+ assert.equal(Date.parse(event.startsAt)/1000,1796418000);
  assert.equal(Date.parse(event.endsAt)/1000,1796590800);
  assert.equal(scheduledEventStatus(event,Date.parse(event.startsAt)-1).state,'upcoming');
  assert.equal(scheduledEventStatus(event,Date.parse(event.startsAt)).state,'active');

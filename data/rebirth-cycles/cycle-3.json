@@ -898,5 +898,95 @@
         "variant": "KYBER_YELLOW"
       }
     ]
+  },
+  {
+    "to": 51,
+    "creditsCost": 3500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "KL-NK",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "SEN-TRI",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "CYCLO-GRAV",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 52,
+    "creditsCost": 5800000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "N-UL",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "RIC",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "LEP",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 53,
+    "creditsCost": 9500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "OPT-AR",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "B2 HEAVY",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "TRAK-R",
+        "variant": "KYBER_RED"
+      }
+    ]
+  },
+  {
+    "to": 54,
+    "creditsCost": 15500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "RO-TOR",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "GROUNDMECH",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "B2 SUPER",
+        "variant": "KYBER_RED"
+      }
+    ]
+  },
+  {
+    "to": 55,
+    "creditsCost": 26000000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "QIK-BIT",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "LOADLIFTER",
+        "variant": "KYBER_RED"
+      },
+      {
+        "droidName": "DRFT-R",
+        "variant": "KYBER_RED"
+      }
+    ]
   }
 ]

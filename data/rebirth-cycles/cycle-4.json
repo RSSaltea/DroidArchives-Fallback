@@ -898,5 +898,95 @@
         "variant": "KYBER_YELLOW"
       }
     ]
+  },
+  {
+    "to": 51,
+    "creditsCost": 3500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "LOW-MO",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "LEP",
+        "variant": "KYBER_PURPLE"
+      },
+      {
+        "droidName": "B2 HEAVY",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 52,
+    "creditsCost": 5800000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "AX-L",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "TRI-TEK",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "MO-TRAK",
+        "variant": "KYBER_YELLOW"
+      }
+    ]
+  },
+  {
+    "to": 53,
+    "creditsCost": 9500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "HV-EE",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "IG",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "MONO-WALKER",
+        "variant": "KYBER_RED"
+      }
+    ]
+  },
+  {
+    "to": 54,
+    "creditsCost": 15500000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "STRD-3",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "TRAK-R",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "B2 SUPER",
+        "variant": "KYBER_RED"
+      }
+    ]
+  },
+  {
+    "to": 55,
+    "creditsCost": 26000000000000000000,
+    "requiredDroids": [
+      {
+        "droidName": "N-UL",
+        "variant": "KYBER_YELLOW"
+      },
+      {
+        "droidName": "PZ",
+        "variant": "KYBER_RED"
+      },
+      {
+        "droidName": "RIC-1200",
+        "variant": "KYBER_RED"
+      }
+    ]
   }
 ]

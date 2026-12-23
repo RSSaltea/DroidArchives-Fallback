@@ -1,8 +1,8 @@
-import {CHIP_COSTS,ALL_VARIANTS as ranks,RARITY_POWER as crystals,KYBER_TRADE_COLOUR as colour,isIconic} from './droid-rules.js?v=2026-12-04-iconics';
+import {CHIP_COSTS,ALL_VARIANTS as ranks,RARITY_POWER as crystals,KYBER_TRADE_COLOUR as colour,isIconic} from './droid-rules.js?v=2026-12-23-syndicate';
 // In-game trade valuation: each currency's positive difference is charged
 // independently to the player receiving the higher value in that currency.
 export function tradeValue(d,variant){
- if(!d||isIconic(d)||!variant||variant==='KYBER_ACTIVE')return null;
+ if(!d||isIconic(d)||!variant||(variant.startsWith('KYBER_')&&!colour[variant]))return null;
  const row=d.variants?.[variant],tier=variant==='SCOURGE'||variant.startsWith('KYBER_')?'KYBER':variant;
  const rank=ranks.indexOf(tier);
  if(!row||!Number.isFinite(row.cost)||rank<0||!CHIP_COSTS[d.rarity])return null;

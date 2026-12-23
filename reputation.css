@@ -1,0 +1,68 @@
+.rep-page{display:grid;gap:20px;min-width:0;--rep-green:var(--accent,var(--green))}
+.rep-page .rep-panel{display:grid;gap:16px;min-width:0;padding:24px}
+.rep-page [data-rep-progress]{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.rep-page .rep-heading,.rep-page .rep-boss,.rep-page .rep-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rep-page .rep-heading{justify-content:space-between}
+.rep-heading>div:first-child{flex:1 1 380px}
+.rep-page .rep-heading h1,.rep-page .rep-heading h2,.rep-page p,.rep-page ol,.rep-page ul{margin:0}
+.rep-heading :is(h1,h2){display:flex;gap:10px;align-items:center}
+.rep-heading h1 img{width:54px}
+.rep-heading h2 img{width:24px;height:24px}
+.rep-page .rep-heading p{margin-top:12px;max-width:82ch}
+.rep-page p,.rep-page small,.rep-page .rep-progress span,.rep-page .rep-ranks span,.rep-boss span{color:var(--muted);line-height:1.55}
+.rep-page .rep-heading a,.rep-boss a,.rep-page .rep-payout span{display:inline-flex;align-items:center;gap:8px}
+.rep-page img{object-fit:contain;flex:none}
+.rep-heading a img{width:22px;height:22px}
+.rep-page .rep-controls{display:grid;align-items:end;gap:16px;grid-template-columns:repeat(3,minmax(110px,180px)) minmax(200px,1fr)}
+.rep-page .rep-controls label{display:grid;gap:8px;font-weight:600;font-size:13px;min-width:0}
+.rep-page .form-control{box-sizing:border-box;min-height:38px;width:100%;padding:8px 12px;min-width:0}
+.rep-page .rep-progress{display:grid;gap:6px;align-self:center;min-width:0}
+.rep-progress progress{border:0;width:100%;height:6px;accent-color:var(--rep-green)}
+.rep-page .rep-ranks{list-style:none;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rep-page .rep-ranks li{display:flex;gap:8px;align-items:start}
+.rep-ranks li>div,.rep-page .rep-job{display:grid;gap:4px}
+.rep-ranks span,.rep-progress span,.rep-job small{font-size:12px}
+.rep-ranks li[aria-current] strong,.rep-page tr[aria-current]>*{color:var(--rep-green)}
+.rep-page summary{cursor:pointer;font-weight:600;width:fit-content;line-height:1.6}
+.rep-page summary:hover{color:var(--rep-green)}
+.rep-levels>div{margin-top:12px;max-height:340px;overflow:auto;max-width:690px}
+.rep-levels table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.rep-levels :is(th,td){padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.rep-levels th:first-child{text-align:left}
+.rep-levels thead th{position:sticky;top:0;background:var(--panel)}
+.rep-page .rep-boss{border-top:1px solid var(--line);padding-top:16px}
+.rep-boss a{font-weight:700;white-space:nowrap}
+.rep-boss a img{width:48px;height:48px}
+.rep-boss span{flex:1 1 250px}
+.rep-filters{min-width:0;flex:0 1 410px}
+.rep-filters input{flex:2 1 175px}
+.rep-filters select{flex:1 1 145px}
+.rep-page .rep-info p{margin-top:12px}
+.rep-page .rep-contracts{padding:0;list-style:none;display:grid}
+.rep-contracts li{display:grid;gap:16px;grid-template-columns:minmax(175px,1fr) minmax(0,2fr) minmax(235px,auto);align-items:center;padding:12px 0;border-top:1px solid var(--line);line-height:1.5}
+.rep-contracts li:last-child{padding-bottom:0}
+.rep-page .rep-payout{display:flex;align-items:center;justify-content:flex-end;gap:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.rep-page .rep-payout span{white-space:nowrap;gap:5px}
+.rep-payout span:first-child{color:var(--rep-green)}
+.rep-payout img{width:20px;height:20px}
+@media(max-width:980px){
+  .rep-page .rep-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rep-progress{grid-column:1/-1}
+  .rep-page .rep-ranks{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+}
+@media(max-width:740px){
+  .rep-page .rep-panel{padding:16px}
+  .rep-page .rep-controls,.rep-page .rep-ranks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rep-page .rep-controls label:last-of-type{grid-column:1/-1}
+  .rep-page .form-control,.rep-page .rep-heading a{min-height:42px}
+  .rep-page summary{padding:8px 0}
+  .rep-contracts li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .rep-page .rep-job{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .rep-page .rep-payout{justify-content:flex-start;flex-wrap:wrap;gap:8px 16px}
+}
+@media(max-width:410px){
+  .rep-page .rep-ranks{grid-template-columns:minmax(0,1fr)}
+  .rep-ranks li>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+  .rep-ranks li small{flex-basis:100%}
+  .rep-levels :is(th,td){padding:8px}
+}

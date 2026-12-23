@@ -1,0 +1,23 @@
+{
+  "id": "new-year-2027",
+  "name": "New Year's Celebration",
+  "category": "Holiday event",
+  "description": "Each ball drop starts a conveyor surge. Every available non-Iconic Worker, Battle and Astromech droid comes through once, in random order. Each rolls Stellar, Kyber or Scourge.",
+  "startsAt": "2027-01-01T00:00:00Z",
+  "endsAt": "2027-01-02T00:00:00Z",
+  "durationHours": 24,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/new-year/ball.png",
+  "ballDrops": {
+    "countdownFrom": "2026-12-27T21:00:00Z",
+    "intervalSeconds": 3600,
+    "dropSeconds": 10,
+    "giftSeconds": 300,
+    "finalDropAt": "2027-01-01T23:56:05Z"
+  },
+  "rewardImages": {
+    "New Year Crate": "assets/events/new-year/crate.png",
+    "New Year's 2027 Paint": "assets/events/holiday-boosted/paint.png"
+  }
+}

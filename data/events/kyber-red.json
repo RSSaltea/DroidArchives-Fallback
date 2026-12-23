@@ -1,0 +1,41 @@
+{
+  "id": "kyber-red-2026",
+  "name": "Red Kyber",
+  "category": "Weekend event",
+  "description": "Craft Kyber droids to earn Kyber Crystals and Nova Crystals. Any Kyber craft counts, even before activation.",
+  "startsAt": "2026-12-26T21:00:00Z",
+  "endsAt": "2026-12-27T21:00:00Z",
+  "durationHours": 24,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/kyber-red/banner.png",
+  "artworkStyle": "red",
+  "titleImage": "assets/events/kyber-red/title.png",
+  "details": [
+    "Collect 60 Red Kyber droids to unlock Kyber Red Paint for your Base.",
+    "The first wave of Kyber blueprints arrives 20 seconds into the event. Two per player join the conveyor queue every five minutes.",
+    "Red Kyber unlocks when the event starts and stays available afterwards. It has a 5% initial roll chance and earns 4.8× dormant Kyber income.",
+    "After 14 rolls without Red on the same droid, the next roll guarantees Red. Three identical Yellow Kyber droids fuse into Red.",
+    "Claim each stage reward before moving on. The first four stages give 60 Kyber Crystals and 300 Nova Crystals in total."
+  ],
+  "rewardGroups": [
+    {
+      "title": "Kyber crafting rewards",
+      "columns": ["Stage", "Crafts for stage", "Reward"],
+      "rows": [
+        ["1", "1", "10 Kyber Crystals"],
+        ["2", "5", "50 Nova Crystals"],
+        ["3", "15", "50 Kyber Crystals"],
+        ["4", "30", "250 Nova Crystals"],
+        ["Repeatable", "10", "5 Nova Crystals"]
+      ]
+    }
+  ],
+  "rewardImages": {
+    "10 Kyber Crystals": "assets/events/kyber-red/kyber-crystal.png",
+    "50 Kyber Crystals": "assets/events/kyber-red/kyber-crystal.png",
+    "50 Nova Crystals": "assets/events/nova-crystal.png",
+    "250 Nova Crystals": "assets/events/nova-crystal.png",
+    "5 Nova Crystals": "assets/events/nova-crystal.png"
+  }
+}

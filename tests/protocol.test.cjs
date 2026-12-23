@@ -28,6 +28,7 @@ function setup(){
  });
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../economy.js'),'utf8').replace(/^export /gm,''),ctx);
  vm.runInContext(src.slice(src.indexOf('const PROTOCOL_REGIONS='),src.indexOf('const SLOT_RULES=')),ctx);
+ require('./app-rule-source.cjs').installPlacementRules(ctx,fn);
  vm.runInContext(fn('stabiliseProjectedPlacements'),ctx);
  vm.runInContext(fn('normaliseProjectedForSteps'),ctx);
  vm.runInContext(validation,ctx);
@@ -36,10 +37,10 @@ function setup(){
  vm.runInContext(src.slice(src.indexOf('const optimisedRows='),src.indexOf('function optimisedPlacements(')),ctx);
  return {state,caps,run:code=>vm.runInContext(code,ctx),ctx};
 }
-test('new source stats, eight qualities and four activated Kyber forms, portraits and C-3PO type',()=>{
+test('new source stats, eight qualities and five activated Kyber forms, portraits and C-3PO type',()=>{
  assert.equal(data.find(d=>d.name==='C-3PO').type,'PROTOCOL');
  assert.equal(new Set(data.map(d=>d.name)).size,data.length);
- for(const name of ['SA-5','LOM','PZ','TDA']){const d=data.find(x=>x.name===name);assert.equal(d.type,'PROTOCOL');assert.equal(Object.keys(d.variants).length,13);for(const p of Object.values(d.portraits))assert(fs.existsSync(path.join(__dirname,'..',p)));}
+ for(const name of ['SA-5','LOM','PZ','TDA']){const d=data.find(x=>x.name===name);assert.equal(d.type,'PROTOCOL');assert.equal(Object.keys(d.variants).length,14);for(const p of Object.values(d.portraits))assert(fs.existsSync(path.join(__dirname,'..',p)));}
  assert.equal(data.find(d=>d.name==='SA-5').variants.STELLAR.protocolCpsBonusPercent,56);
  assert.equal(data.find(d=>d.name==='LOM').variants.DIAMOND.protocolCraftingBonusPercent,540);
 });

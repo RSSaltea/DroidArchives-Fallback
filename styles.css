@@ -146,7 +146,7 @@ h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-
 .article-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:34px}
 .infobox{background:#f1ede4;border:1px solid #bcb3a5;align-self:start;box-shadow:var(--shadow)}
 .info-title{background:var(--green2);color:white;padding:13px;text-align:center;font:700 20px 'Roboto Slab'}
-.info-image{height:260px;background:#e6e0d5;display:grid;place-items:center;overflow:hidden;padding:16px}
+.info-image{height:260px;background:#e6e0d5;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;padding:16px}
 .info-image img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:0}
 .info-rows{padding:6px 13px}
 .info-row{display:grid;grid-template-columns:43% 1fr;padding:9px 3px;border-bottom:1px solid #d8d0c3;font-size:13px}
@@ -1258,6 +1258,7 @@ html[data-ui-style] .companion-activity .btn.companion-activity-button.active,ht
 .quality-swatch[data-variant="KYBER_BLUE"]{--swatch:linear-gradient(135deg,#143d88,#88e3ff,#2376e9)}
 .quality-swatch[data-variant="KYBER_PURPLE"]{--swatch:linear-gradient(135deg,#4f1d7a,#e4a0ff,#a047d5)}
 .quality-swatch[data-variant="KYBER_YELLOW"]{--swatch:linear-gradient(135deg,#867000,#fff6a3,#ffe349)}
+.quality-swatch[data-variant="KYBER_RED"]{--swatch:linear-gradient(135deg,#8e1d31,#ff9995,#ff354f)}
 .rebirth-quality-buttons .quality-swatch[aria-pressed="true"]{background:var(--swatch);border-color:var(--green);box-shadow:0 0 0 2px var(--green);cursor:pointer}
 .quality-swatch span{display:grid;place-items:center;width:17px;height:17px;margin:auto;border-radius:50%;font-size:13px;font-weight:900;color:#fff}
 .quality-swatch[aria-pressed="true"] span{background:#101827e8}

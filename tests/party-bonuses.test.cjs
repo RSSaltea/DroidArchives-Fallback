@@ -26,13 +26,13 @@ test('party scrap credits affect both hit and break, including station minimums'
 });
 test('sale chips stack the Nova sell perk and party multiplier, with BB-8 still a separate doubling',async()=>{
  const {partyBonuses}=await import('../economy.js');
- const context=vm.createContext({partyBonuses,state:{party:{size:6}},baseVariant:v=>v,novaLevelFor:()=>4});
- vm.runInContext(source.slice(source.indexOf('const CHIP_SELL_VALUES='),source.indexOf('const bb8CompanionActive=')),context);
+ const context=vm.createContext({baseChipSellValue:require('../droid-rules.js').baseChipSellValue,partyBonuses,state:{party:{size:6}},baseVariant:v=>v,novaLevelFor:()=>4});
+ vm.runInContext(source.slice(source.indexOf('const chipSellBonusMultiplier='),source.indexOf('const bb8CompanionActive=')),context);
  const chips=vm.runInContext("chipSellValue({rarity:'MYTHIC'},'STELLAR')",context);
  assert.equal(chips,207*3*2);assert.equal(chips*2,2484);
 });
 test('party boosts scale seconds per crit swing without changing upgrade rankings',()=>{
- const context=vm.createContext({state:{rebirth:0,novaShop:shop},Math,critSetting:()=>0,novaUpgrade:id=>shop.upgrades.find(u=>u.id===id),localStorage:{getItem:()=>null}});
+ const context=vm.createContext({...require('../nova-levels.js'),state:{rebirth:0,novaShop:shop},Math,critSetting:()=>0,novaUpgrade:id=>shop.upgrades.find(u=>u.id===id),localStorage:{getItem:()=>null}});
  vm.runInContext(source.slice(source.indexOf('const PICKAXE_SECONDS_PER_LEVEL='),source.indexOf('// Pickaxe Mastery only decides')),context);
  const start=source.indexOf('const novaLevelCost='),end=source.indexOf('\n}',source.indexOf('function critUpgradeOptions',start))+2;
  vm.runInContext(source.slice(start,end),context);

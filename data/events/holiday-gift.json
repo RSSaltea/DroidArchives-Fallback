@@ -1,0 +1,38 @@
+{
+  "id": "holiday-gift-2026",
+  "name": "Holiday Gift",
+  "category": "Winter gift",
+  "description": "Log in during the holiday window to get a free crate delivered to your Base.",
+  "startsAt": "2026-12-24T00:00:00Z",
+  "endsAt": "2026-12-27T00:00:00Z",
+  "durationHours": 72,
+  "endedRetentionHours": 0,
+  "homepage": true,
+  "image": "assets/events/holiday-gift/crate.png",
+  "details": [
+    "One crate per player. Both rewards are guaranteed. The hat goes on droids without a hat."
+  ],
+  "rewardGroups": [
+    {
+      "title": "Inside the holiday crate",
+      "columns": [
+        "Reward",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Holly Jolly",
+          "Droid hat"
+        ],
+        [
+          "Droid Wonderland",
+          "Base paint"
+        ]
+      ]
+    }
+  ],
+  "rewardImages": {
+    "Holly Jolly": "assets/events/holiday-gift/santa-hat.png",
+    "Droid Wonderland": "assets/events/holiday-gift/paint.png"
+  }
+}

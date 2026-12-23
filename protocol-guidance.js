@@ -1,4 +1,4 @@
-import {isIconic,protocolBonusDetails,variantLabel} from './droid-rules.js?v=2026-12-04-iconics';
+import {isIconic,protocolBonusDetails,variantLabel} from './droid-rules.js?v=2026-12-23-syndicate';
 import {escapeHtml as esc} from './ui-text.js?v=2026-11-08-shared';
 
 export function protocolAdaptationText(d,variant,role,placed,droids,locationLabel){

@@ -100,7 +100,7 @@ begin
  return actor;
 end;$$;
 create or replace function public.droid_trade_validate(value jsonb, exact boolean) returns jsonb language plpgsql security definer set search_path='' as $$
-declare d jsonb; t jsonb; k text; variants text[]:=array['DEFAULT','GOLD','DIAMOND','RAINBOW','BESKAR','GALACTIC','STELLAR','KYBER','KYBER_ACTIVE','KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','SCOURGE'];
+declare d jsonb; t jsonb; k text; variants text[]:=array['DEFAULT','GOLD','DIAMOND','RAINBOW','BESKAR','GALACTIC','STELLAR','KYBER','KYBER_ACTIVE','KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','KYBER_RED','SCOURGE'];
 begin
  if value is null or jsonb_typeof(value)<>'object' then raise exception 'Choose a droid or trait.'; end if;
  for k in select jsonb_object_keys(value) loop
@@ -115,6 +115,7 @@ begin
  if coalesce(value->>'type','')<>'' and (value->>'type')<>all(array['ASTROMECH','BATTLE','WORKER','PROTOCOL']) then raise exception 'Invalid class.'; end if;
  if coalesce(value->>'rarity','')<>'' and (value->>'rarity')<>all(array['COMMON','RARE','EPIC','LEGENDARY','MYTHIC']) then raise exception 'Invalid rarity.'; end if;
  if coalesce(value->>'variant','')<>'' and not(value->>'variant'=any(variants)) then raise exception 'Invalid variant.'; end if;
+ if value->>'variant'='KYBER_RED' and now()<timestamptz '2026-12-26 21:00:00+00' then raise exception 'Red Kyber is not available yet.'; end if;
  if exact and not((d->'variants') ? (value->>'variant')) then raise exception 'This droid does not have that variant.'; end if;
  if value ? 'minimum' and jsonb_typeof(value->'minimum')<>'boolean' then raise exception 'Invalid variant comparison.'; end if;
  if coalesce(value->>'trait','')<>'' then
@@ -136,10 +137,10 @@ begin
   if coalesce(wanted->>k,'')<>'' and wanted->>k is distinct from offered->>k then return false; end if;
  end loop;
  if coalesce(w,'')='' then return true; end if;
- if w=o or (w='KYBER_ACTIVE' and o=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE'])) then return true; end if;
+ if w=o or (w='KYBER_ACTIVE' and o=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','KYBER_RED'])) then return true; end if;
  if not coalesce((wanted->>'minimum')::boolean,false) then return false; end if;
- if w=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE']) then w:='KYBER_ACTIVE'; end if;
- if o=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE']) then o:='KYBER_ACTIVE'; end if;
+ if w=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','KYBER_RED']) then w:='KYBER_ACTIVE'; end if;
+ if o=any(array['KYBER_GREEN','KYBER_BLUE','KYBER_PURPLE','KYBER_YELLOW','KYBER_RED']) then o:='KYBER_ACTIVE'; end if;
  return coalesce(array_position(ranks,o)>array_position(ranks,w),false);
 end;$$;
 
