@@ -5804,7 +5804,23 @@ showPatchNotesOnce=()=>{showUpdateDialogOnce();const link=document.querySelector
 todoPage=patchNotesPage;
 
 let lastRoutePath='';
-function donatePage(){app.innerHTML=`<div class="breadcrumbs"><a href="#/">Homepage</a> / Donate</div><section class="donate-hero"><div class="donate-hero-copy"><p class="eyebrow">Support the archives</p><h1>Buy me a coffee</h1><p>Droid Archives is a free community project. If it has helped you plan your base, track your collection, or prepare for rebirths, you can optionally support its continued development.</p><a class="donate-button" href="https://buymeacoffee.com/droidarchives" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Support Droid Archives</a></div><div class="donate-coffee" aria-hidden="true"><span>☕</span></div></section><section class="donate-content"><div class="donate-message"><p class="eyebrow">Thank you</p><h2>Your support helps keep this project going</h2><p>Donations help with the time and costs involved in maintaining droid data, images, calculators, profiles, and new features for the community.</p><div class="donate-disclaimer"><strong>Support only — no rewards or benefits</strong><p>Donating is completely voluntary. You will not receive in-game items, site features, account benefits, priority support, or anything else in return. Your donation only supports the continued upkeep and development of Droid Archives.</p></div><p class="donate-free"><strong>Droid Archives remains free for everyone.</strong></p></div><a class="donate-qr-card" href="https://buymeacoffee.com/droidarchives" target="_blank" rel="noopener noreferrer" aria-label="Open the Droid Archives Buy Me a Coffee page"><span>Scan to support</span><img src="assets/other/bmc_qr.png" alt="QR code for the Droid Archives Buy Me a Coffee page"><small>buymeacoffee.com/droidarchives</small></a></section>`}
+function donatePage(){
+  const address='buymeacoffee.com/droidarchives',url='https://'+address;
+  app.innerHTML=`<div class="breadcrumbs"><a href="#/">Homepage</a> / Donate</div>
+    <section class="donate-content" aria-labelledby="donate-heading">
+      <div class="donate-message">
+        <h1 id="donate-heading">Support Droid Archives</h1>
+        <p>If Droid Archives has saved you time, you can buy me a coffee. It helps me keep the planner and droid data up to date.</p>
+        <a class="btn donate-button" href="${url}" target="_blank" rel="noopener noreferrer">Donate on Buy Me a Coffee <span aria-hidden="true">↗</span></a>
+        <p class="donate-disclaimer">Droid Archives is free for everyone. Donations are optional and come with no in-game items, extra features, account perks or priority support.</p>
+      </div>
+      <a class="donate-qr-card" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open the Droid Archives Buy Me a Coffee page">
+        <strong>Scan to donate</strong>
+        <img src="assets/other/bmc_qr.png" alt="QR code for the Droid Archives Buy Me a Coffee page">
+        <small>${address}</small>
+      </a>
+    </section>`;
+}
 // ─── Slot choice log ────────────────────────────────────────────────────────
 // One row per observed placement: where the droid started, which slots were free
 // at that moment, and which one the game gave it. Kept in its own localStorage

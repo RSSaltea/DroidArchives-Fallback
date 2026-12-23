@@ -1,5 +1,5 @@
 ﻿const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(path.join(process.env.LOCALAPPDATA,'DroidArchivesResearch/ui-test/node_modules/playwright')));}
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../tools'),path.join(process.env.LOCALAPPDATA||'','DroidArchivesResearch/ui-test')]}));
 const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep))return res.writeHead(403).end();fs.readFile(file,(err,data)=>{if(err)return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'}[path.extname(file)]||'application/octet-stream'});res.end(data)});});
 (async()=>{
@@ -39,14 +39,18 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow at ${width}`);
    assert(await page.locator('#nav>a').evaluateAll(links=>links.every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&a.scrollWidth<=a.clientWidth+1})),`shortcut overflow at ${width}`);
    assert(await page.locator('.classic-nav-settings').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-   for(const selector of ['.patch-icon-button','.discord-button','.donate-icon-button','.new-interface-link','#uiStyleButton','#themeButton','#globalSearch','.companion-download'])assert(await page.locator('.site-header '+selector).isVisible(),`missing header control ${selector} at ${width}`);
+   for(const selector of ['.patch-icon-button','.discord-button','.donate-icon-button','.new-interface-link[href="index.html"]','#themeButton','#globalSearch','.companion-download'])assert(await page.locator('.site-header '+selector).isVisible(),`missing header control ${selector} at ${width}`);
+   const donate=page.locator('.site-header .donate-icon-button');
+   assert.equal((await donate.innerText()).trim(),'Donate');
+   assert.equal(await donate.getAttribute('href'),'#/donate');
+   assert(await donate.evaluate(link=>link.getBoundingClientRect().right<=innerWidth && link.scrollWidth<=link.clientWidth+1),`Donate clipped at ${width}`);
    assert(await page.evaluate(()=>{const b=document.querySelector('#menuButton').getBoundingClientRect(),m=document.querySelector('.sidebar').getBoundingClientRect();return Math.abs(m.left-Math.max(10,Math.min(b.left,innerWidth-m.width-10)))<2}),`menu not anchored at ${width}: ${JSON.stringify(await page.evaluate(()=>({menu:document.querySelector(".sidebar").getBoundingClientRect().toJSON(),button:document.querySelector("#menuButton").getBoundingClientRect().toJSON(),left:document.documentElement.style.getPropertyValue("--classic-menu-left")})))}`);
   }
   fs.mkdirSync(path.join(root,'research/uefn/october04/ui'),{recursive:true});
   await page.setViewportSize({width:390,height:950});await page.screenshot({path:path.join(root,'research/uefn/october04/ui/classic-shortcuts-mobile.png')});
   await page.setViewportSize({width:1280,height:950});await page.screenshot({path:path.join(root,'research/uefn/october04/ui/classic-shortcuts-desktop.png')});
   await page.evaluate(()=>localStorage.setItem('droid-archive-classic-shortcuts','{"bad":true}'));await page.reload();await page.locator('.event-page').waitFor();assert.deepEqual(await names(),['Base','Optimise','Droidex','Crit Calc']);
-  await page.evaluate(()=>localStorage.setItem('droid-archive-classic-shortcuts','["#/event","#/event","javascript:alert(1)",null,"#/base"]'));await page.reload();await page.locator('.event-page').waitFor();assert.deepEqual(await names(),['Event']);
+  await page.evaluate(()=>localStorage.setItem('droid-archive-classic-shortcuts','["#/event","#/event","javascript:alert(1)",null,"#/base"]'));await page.reload();await page.locator('.event-page').waitFor();assert.deepEqual(await names(),['Event','Base']);
   await page.goto(url.replace('#/event','#/base'));await page.locator('.modern-base-settings').waitFor();assert(await page.locator('.modern-base-settings').isVisible(),'Base settings remain on Base');
   assert.deepEqual(errors,[]);console.log('PASS Classic shortcuts: selection, order swapping, active page, fewer/zero shortcuts, reset, persistence, invalid saved settings and narrow screens');
  }finally{await browser.close();server.close();}

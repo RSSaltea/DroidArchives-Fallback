@@ -28,10 +28,10 @@ html[data-ui-style="next"] .brand small{display:block;font-size:10px;color:var(-
 html[data-ui-style="next"] .header-search{display:flex;align-items:center;gap:6px;flex:0 1 300px;min-width:0;height:32px;padding:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
 html[data-ui-style="next"] .header-search input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:13px;outline:none;padding:0}
 html[data-ui-style="next"] .header-cloud{margin-left:auto}
-html[data-ui-style="next"] .site-header>.patch-icon-button,html[data-ui-style="next"] .site-header>.discord-button,html[data-ui-style="next"] .site-header>.donate-icon-button{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);color:var(--text-soft);padding:0}
-html[data-ui-style="next"] .site-header>.patch-icon-button svg,html[data-ui-style="next"] .site-header>.discord-button svg,html[data-ui-style="next"] .site-header>.donate-icon-button svg{width:16px;height:16px;fill:currentColor}
+html[data-ui-style="next"] .site-header>.patch-icon-button,html[data-ui-style="next"] .site-header>.discord-button{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);color:var(--text-soft);padding:0}
+html[data-ui-style="next"] .site-header>.patch-icon-button svg,html[data-ui-style="next"] .site-header>.discord-button svg{width:16px;height:16px;fill:currentColor}
 html[data-ui-style="next"] .site-header>.patch-icon-button:hover,html[data-ui-style="next"] .site-header>.discord-button:hover,html[data-ui-style="next"] .site-header>.donate-icon-button:hover,html[data-ui-style="next"] .classic-link:hover{border-color:var(--accent);color:var(--text)}
-html[data-ui-style="next"] .classic-link{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);color:var(--text-soft);font-size:12px;font-weight:700;text-decoration:none}
+html[data-ui-style="next"] .site-header>.donate-icon-button,html[data-ui-style="next"] .classic-link{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);color:var(--text-soft);font-size:12px;font-weight:700;text-decoration:none}
 html[data-ui-style="next"][data-ui-fixed] .theme-button,html[data-ui-style="next"][data-ui-fixed] .menu-button,html[data-ui-style="next"][data-ui-fixed] .ui-style-button{display:none}
 
 /* Toolbar of page buttons */
@@ -51,6 +51,11 @@ html[data-ui-style="next"] .drawer-button[hidden]{display:none}
 html[data-ui-style="next"] .layout{display:block;max-width:1560px;margin:0 auto;min-height:calc(100vh - 140px)}
 html[data-ui-style="next"] main{padding:18px 14px 40px;min-width:0}
 html[data-ui-style="next"] footer{min-height:36px;padding:8px 14px;background:var(--bg-deep);border-top:1px solid var(--line);color:var(--muted);font-size:11px;gap:18px}
+/* The timer strip floats 76px above the bottom edge once the page scrolls. */
+html[data-ui-style="next"] body.has-rebirth-quick-bar:has(#app .archive-timers) .site-footer{padding-bottom:140px}
+@media(max-width:1280px){
+  html[data-ui-style="next"] body:has(#app .archive-timers) .site-footer{padding-bottom:140px}
+}
 html[data-ui-style="next"] footer button{background:var(--panel);border:1px solid var(--line);color:var(--text-soft);border-radius:var(--radius);padding:2px 8px;font-size:11px;cursor:pointer}
 
 /* Base settings drawer (the old sidebar's controls) */
@@ -85,6 +90,20 @@ html[data-ui-style="next"] #toast{background:var(--panel-2);color:var(--text);bo
   html[data-ui-style="next"] .tool-group{border-right:0;margin-right:0;padding-right:0}
   html[data-ui-style="next"] #nav a{height:28px;padding:0 9px;font-size:12px}
   html[data-ui-style="next"] main{padding:12px 10px 32px}
+}
+
+/* Keep the donation label on phones without adding another toolbar row. */
+@media(max-width:550px){
+  html[data-ui-style="next"] .site-header .brand>span:last-child,
+  html[data-ui-style="next"] .site-header>.donate-icon-button svg{display:none}
+  html[data-ui-style="next"] .site-header .brand-mark img{max-width:100%;object-fit:contain}
+  html[data-ui-style="next"] .site-header>.donate-icon-button,html[data-ui-style="next"] .classic-link{padding-inline:6px}
+}
+@media(max-width:380px){
+  html[data-ui-style="next"] .site-header{gap:4px;padding-inline:6px}
+  html[data-ui-style="next"] .site-header .brand{margin:0}
+  html[data-ui-style="next"] .site-header>.discord-button,html[data-ui-style="next"] .site-header>.patch-icon-button{flex-basis:32px}
+  html[data-ui-style="next"] .site-header>.donate-icon-button,html[data-ui-style="next"] .classic-link{padding-inline:4px;font-size:11px}
 }
 
 /* Typography: one sans family everywhere; numbers keep tabular digits */
@@ -253,7 +272,7 @@ html[data-ui-style="next"] .archive-timers.timers-float .spawn-timers{height:aut
   html[data-ui-style="next"] .tool-group{flex-wrap:wrap;justify-content:center;padding:0;margin:0 3px}
   html[data-ui-style="next"] .drawer-button{position:static;width:100%;justify-content:center;margin:2px 0 0;box-shadow:none}
   html[data-ui-style="next"] .header-search{display:none}
-  html[data-ui-style="next"] .brand{flex:0 0 auto;margin-right:auto}
+  html[data-ui-style="next"] .brand{flex:0 1 auto;min-width:0;margin-right:auto}
   html[data-ui-style="next"] .brand strong{white-space:nowrap}
   html[data-ui-style="next"] .archive-timers.timers-float{max-width:calc(100vw - 16px)!important}
   html[data-ui-style="next"] .archive-timers.timers-float .spawn-timers{flex-wrap:wrap!important;width:auto!important;max-width:calc(100vw - 26px)}
